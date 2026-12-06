@@ -28,15 +28,6 @@ With 10 % of the labels, UniMatch V2 + CroSS (65.03) is well above a fully super
 7 % fewer false positives at a score threshold of 0.5 (6,383 -> 5,938) while finding as many objects. In low light
 (visible image darkened to 25 %), the gains grow to +1.45 mIoU for UniMatch V2 and +1.16 AP50 for Unbiased Teacher.
 
-**Proof.** Every number above and in the paper (all five tables, the false-positive counts, the per-class gains quoted
-in the text and the per-frame statistics of Fig. 2, the video and the project page) is recomputed from the released
-per-run files and checked against the printed value in seconds, without a GPU:
-
-```bash
-python results_reported/verify_numbers.py                          # ends with ALL CHECKS PASSED
-python results_reported/verify_numbers.py --tex path/to/tables.tex  # also checks the paper's LaTeX macros
-```
-
 ---------------------------------------------------------------------------------------------------------------------
 
 ## 1. Repository layout
@@ -120,7 +111,7 @@ are held out. **M3FD** (no official split): test and validation sets are blocks,
 removed from training, and the nearest training frame is 11 frames from any validation or test frame. **FMB**: the
 official test set (280 pairs, short segments of the driving sequences) is kept; 122 validation pairs are cut out of the
 training sequences as segments with the same length distribution, and the labelled / unlabelled sets are drawn from the
-remaining 1,098 pairs. Zero overlap between all sets is checked by `verify_numbers.py`. The test set is used only for
+remaining 1,098 pairs. The sets do not overlap. The test set is used only for
 the single final evaluation.
 
 **FMB**: first convert the labels (writes `train/LabelTid` and `test/LabelTid`: 0..13, 255 = ignore; the random
@@ -186,15 +177,13 @@ supervised training on the labelled images and on all labels, a visible-camera-o
 prediction only, class-level contrast only, and the detection design variants (loss caps, queues, size target,
 placement of the terms).
 
-## 5. Logs as proof
+## 5. Training logs
 
-* `results_reported/` holds, for every run in the paper: `config.yaml`, the full training log, `metrics.json`,
-  validation results and the single test evaluation (`test/eval_results.json` for detection, `result.json` for
-  segmentation).
-* `logs/` holds every training run of the project (reported and development) with its configuration and log,
-  the console output of the job scripts, and per-frame test comparisons (`logs/per_frame_comparisons/`).
-* **LOGS.md** maps each run to the table that uses it.
-* `python results_reported/verify_numbers.py` recomputes the paper's numbers from these files.
+* `results_reported/` holds every run reported in the paper: `config.yaml`, the training log, `metrics.json`, the
+  validation results and the test evaluation (`test/eval_results.json` for detection, `result.json` for segmentation).
+* `logs/` holds every other training run of the project, the console output of the job scripts and the per-frame test
+  comparisons used for Fig. 2 and the video.
+* `LOGS.md` lists every run and the table that uses it.
 
 ## 6. Licences
 
