@@ -1,0 +1,12 @@
+[2026-11-28 23:04:15] start fmb_unimatch_s0: METHOD=unimatch SEED=0
+[2026-11-29 01:02:39] finished fmb_unimatch_s0
+[2026-11-29 01:02:41] start fmb_plgjcl_s0: METHOD=plgjcl SEED=0
+[2026-11-29 03:37:53] finished fmb_plgjcl_s0
+GO: PLGJCL 56.626049987123785 > UniMatch 56.44044485755804 (held-out)
+[2026-11-29 03:37:57] start fmb_tune_weight0.1_tau0.5: METHOD=plgjcl SEED=0 EPOCHS=40 OPTS=plg.weight=0.1 plg.tau=0.5
+[2026-11-29 04:57:06] finished fmb_tune_weight0.1_tau0.5
+[2026-11-29 04:57:08] start fmb_tune_weight0.05_tau0.5: METHOD=plgjcl SEED=0 EPOCHS=40 OPTS=plg.weight=0.05 plg.tau=0.5
+[2026-11-29 06:15:26] finished fmb_tune_weight0.05_tau0.5
+[2026-11-29 06:15:29] start fmb_tune_weight0.2_tau0.5: METHOD=plgjcl SEED=0 EPOCHS=40 OPTS=plg.weight=0.2 plg.tau=0.5
+[2026-11-29 07:34:09] finished fmb_tune_weight0.2_tau0.5
+[2026-11-29 07:34:12] start fmb_tune_weight0.1_tau0.3: METHOD=plgjcl SEED=0 EPOCHS=40 OPTS=plg.weight=0.1 plg.tau=0.3

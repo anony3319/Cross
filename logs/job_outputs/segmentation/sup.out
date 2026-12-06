@@ -1,0 +1,300 @@
+[2026-12-01 21:45:24,444][    INFO] Iters: 60, Total loss: 0.079
+[2026-12-01 21:45:26,797][    INFO] Iters: 75, Total loss: 0.079
+[2026-12-01 21:45:29,150][    INFO] Iters: 90, Total loss: 0.079
+[2026-12-01 21:45:31,504][    INFO] Iters: 105, Total loss: 0.080
+[2026-12-01 21:45:33,857][    INFO] Iters: 120, Total loss: 0.079
+[2026-12-01 21:45:34,798][    INFO] ===========> Epoch: 57, LR: 0.00033, Previous best: 51.08
+[2026-12-01 21:45:35,661][    INFO] Iters: 0, Total loss: 0.069
+[2026-12-01 21:45:38,011][    INFO] Iters: 15, Total loss: 0.075
+[2026-12-01 21:45:40,364][    INFO] Iters: 30, Total loss: 0.075
+[2026-12-01 21:45:42,721][    INFO] Iters: 45, Total loss: 0.075
+[2026-12-01 21:45:45,075][    INFO] Iters: 60, Total loss: 0.075
+[2026-12-01 21:45:47,482][    INFO] Iters: 75, Total loss: 0.076
+[2026-12-01 21:45:49,837][    INFO] Iters: 90, Total loss: 0.076
+[2026-12-01 21:45:52,190][    INFO] Iters: 105, Total loss: 0.077
+[2026-12-01 21:45:54,540][    INFO] Iters: 120, Total loss: 0.077
+[2026-12-01 21:45:55,504][    INFO] ===========> Epoch: 58, LR: 0.00031, Previous best: 51.08
+[2026-12-01 21:45:56,314][    INFO] Iters: 0, Total loss: 0.062
+[2026-12-01 21:45:58,664][    INFO] Iters: 15, Total loss: 0.080
+[2026-12-01 21:46:01,021][    INFO] Iters: 30, Total loss: 0.083
+[2026-12-01 21:46:03,374][    INFO] Iters: 45, Total loss: 0.080
+[2026-12-01 21:46:05,727][    INFO] Iters: 60, Total loss: 0.082
+[2026-12-01 21:46:08,082][    INFO] Iters: 75, Total loss: 0.081
+[2026-12-01 21:46:10,439][    INFO] Iters: 90, Total loss: 0.080
+[2026-12-01 21:46:12,795][    INFO] Iters: 105, Total loss: 0.081
+[2026-12-01 21:46:15,147][    INFO] Iters: 120, Total loss: 0.081
+[2026-12-01 21:46:16,098][    INFO] ===========> Epoch: 59, LR: 0.00030, Previous best: 51.08
+[2026-12-01 21:46:16,934][    INFO] Iters: 0, Total loss: 0.073
+[2026-12-01 21:46:19,289][    INFO] Iters: 15, Total loss: 0.073
+[2026-12-01 21:46:21,640][    INFO] Iters: 30, Total loss: 0.079
+[2026-12-01 21:46:23,993][    INFO] Iters: 45, Total loss: 0.078
+[2026-12-01 21:46:26,348][    INFO] Iters: 60, Total loss: 0.079
+[2026-12-01 21:46:28,703][    INFO] Iters: 75, Total loss: 0.078
+[2026-12-01 21:46:31,058][    INFO] Iters: 90, Total loss: 0.079
+[2026-12-01 21:46:33,414][    INFO] Iters: 105, Total loss: 0.080
+[2026-12-01 21:46:35,763][    INFO] Iters: 120, Total loss: 0.080
+[2026-12-01 21:46:43,149][    INFO] ***** Evaluation ***** >>>> Class [0 road] IoU: 87.61
+[2026-12-01 21:46:43,149][    INFO] ***** Evaluation ***** >>>> Class [1 sidewalk] IoU: 22.28
+[2026-12-01 21:46:43,149][    INFO] ***** Evaluation ***** >>>> Class [2 building] IoU: 81.89
+[2026-12-01 21:46:43,150][    INFO] ***** Evaluation ***** >>>> Class [3 traffic light] IoU: 11.71
+[2026-12-01 21:46:43,150][    INFO] ***** Evaluation ***** >>>> Class [4 traffic sign] IoU: 48.17
+[2026-12-01 21:46:43,150][    INFO] ***** Evaluation ***** >>>> Class [5 vegetation] IoU: 85.82
+[2026-12-01 21:46:43,150][    INFO] ***** Evaluation ***** >>>> Class [6 sky] IoU: 96.04
+[2026-12-01 21:46:43,150][    INFO] ***** Evaluation ***** >>>> Class [7 person] IoU: 49.81
+[2026-12-01 21:46:43,150][    INFO] ***** Evaluation ***** >>>> Class [8 car] IoU: 64.48
+[2026-12-01 21:46:43,150][    INFO] ***** Evaluation ***** >>>> Class [9 truck] IoU: 9.92
+[2026-12-01 21:46:43,150][    INFO] ***** Evaluation ***** >>>> Class [10 bus] IoU: 60.26
+[2026-12-01 21:46:43,150][    INFO] ***** Evaluation ***** >>>> Class [11 motorcycle] IoU: 0.00
+[2026-12-01 21:46:43,150][    INFO] ***** Evaluation ***** >>>> Class [12 bicycle] IoU: 0.00
+[2026-12-01 21:46:43,150][    INFO] ***** Evaluation ***** >>>> Class [13 pole] IoU: 39.60
+[2026-12-01 21:46:43,150][    INFO] ***** Evaluation original ***** >>>> MeanIoU: 50.58
+
+[2026-12-01 21:46:44,012][    INFO] ===========> Epoch: 60, LR: 0.00029, Previous best: 51.08
+[2026-12-01 21:46:44,842][    INFO] Iters: 0, Total loss: 0.073
+[2026-12-01 21:46:47,193][    INFO] Iters: 15, Total loss: 0.078
+[2026-12-01 21:46:49,538][    INFO] Iters: 30, Total loss: 0.080
+[2026-12-01 21:46:51,883][    INFO] Iters: 45, Total loss: 0.080
+[2026-12-01 21:46:54,227][    INFO] Iters: 60, Total loss: 0.081
+[2026-12-01 21:46:56,574][    INFO] Iters: 75, Total loss: 0.081
+[2026-12-01 21:46:58,926][    INFO] Iters: 90, Total loss: 0.080
+[2026-12-01 21:47:01,275][    INFO] Iters: 105, Total loss: 0.080
+[2026-12-01 21:47:03,622][    INFO] Iters: 120, Total loss: 0.080
+[2026-12-01 21:47:04,583][    INFO] ===========> Epoch: 61, LR: 0.00027, Previous best: 51.08
+[2026-12-01 21:47:05,433][    INFO] Iters: 0, Total loss: 0.082
+[2026-12-01 21:47:07,778][    INFO] Iters: 15, Total loss: 0.087
+[2026-12-01 21:47:10,129][    INFO] Iters: 30, Total loss: 0.084
+[2026-12-01 21:47:12,479][    INFO] Iters: 45, Total loss: 0.083
+[2026-12-01 21:47:14,828][    INFO] Iters: 60, Total loss: 0.082
+[2026-12-01 21:47:17,179][    INFO] Iters: 75, Total loss: 0.080
+[2026-12-01 21:47:19,532][    INFO] Iters: 90, Total loss: 0.079
+[2026-12-01 21:47:21,883][    INFO] Iters: 105, Total loss: 0.078
+[2026-12-01 21:47:24,233][    INFO] Iters: 120, Total loss: 0.079
+[2026-12-01 21:47:25,265][    INFO] ===========> Epoch: 62, LR: 0.00026, Previous best: 51.08
+[2026-12-01 21:47:26,105][    INFO] Iters: 0, Total loss: 0.079
+[2026-12-01 21:47:28,451][    INFO] Iters: 15, Total loss: 0.085
+[2026-12-01 21:47:30,802][    INFO] Iters: 30, Total loss: 0.080
+[2026-12-01 21:47:33,154][    INFO] Iters: 45, Total loss: 0.078
+[2026-12-01 21:47:35,505][    INFO] Iters: 60, Total loss: 0.079
+[2026-12-01 21:47:37,859][    INFO] Iters: 75, Total loss: 0.078
+[2026-12-01 21:47:40,212][    INFO] Iters: 90, Total loss: 0.077
+[2026-12-01 21:47:42,566][    INFO] Iters: 105, Total loss: 0.077
+[2026-12-01 21:47:44,917][    INFO] Iters: 120, Total loss: 0.077
+[2026-12-01 21:47:45,858][    INFO] ===========> Epoch: 63, LR: 0.00025, Previous best: 51.08
+[2026-12-01 21:47:46,695][    INFO] Iters: 0, Total loss: 0.070
+[2026-12-01 21:47:49,045][    INFO] Iters: 15, Total loss: 0.072
+[2026-12-01 21:47:51,396][    INFO] Iters: 30, Total loss: 0.074
+[2026-12-01 21:47:53,747][    INFO] Iters: 45, Total loss: 0.073
+[2026-12-01 21:47:56,097][    INFO] Iters: 60, Total loss: 0.074
+[2026-12-01 21:47:58,448][    INFO] Iters: 75, Total loss: 0.075
+[2026-12-01 21:48:00,800][    INFO] Iters: 90, Total loss: 0.076
+[2026-12-01 21:48:03,151][    INFO] Iters: 105, Total loss: 0.077
+[2026-12-01 21:48:05,503][    INFO] Iters: 120, Total loss: 0.076
+[2026-12-01 21:48:06,451][    INFO] ===========> Epoch: 64, LR: 0.00024, Previous best: 51.08
+[2026-12-01 21:48:07,283][    INFO] Iters: 0, Total loss: 0.116
+[2026-12-01 21:48:09,633][    INFO] Iters: 15, Total loss: 0.081
+[2026-12-01 21:48:11,987][    INFO] Iters: 30, Total loss: 0.076
+[2026-12-01 21:48:14,340][    INFO] Iters: 45, Total loss: 0.077
+[2026-12-01 21:48:16,695][    INFO] Iters: 60, Total loss: 0.079
+[2026-12-01 21:48:19,051][    INFO] Iters: 75, Total loss: 0.077
+[2026-12-01 21:48:21,406][    INFO] Iters: 90, Total loss: 0.077
+[2026-12-01 21:48:23,760][    INFO] Iters: 105, Total loss: 0.076
+[2026-12-01 21:48:26,109][    INFO] Iters: 120, Total loss: 0.076
+[2026-12-01 21:48:27,076][    INFO] ===========> Epoch: 65, LR: 0.00022, Previous best: 51.08
+[2026-12-01 21:48:27,876][    INFO] Iters: 0, Total loss: 0.088
+[2026-12-01 21:48:30,225][    INFO] Iters: 15, Total loss: 0.081
+[2026-12-01 21:48:32,579][    INFO] Iters: 30, Total loss: 0.079
+[2026-12-01 21:48:34,935][    INFO] Iters: 45, Total loss: 0.079
+[2026-12-01 21:48:37,289][    INFO] Iters: 60, Total loss: 0.079
+[2026-12-01 21:48:39,645][    INFO] Iters: 75, Total loss: 0.079
+[2026-12-01 21:48:41,997][    INFO] Iters: 90, Total loss: 0.078
+[2026-12-01 21:48:44,351][    INFO] Iters: 105, Total loss: 0.077
+[2026-12-01 21:48:46,702][    INFO] Iters: 120, Total loss: 0.077
+[2026-12-01 21:48:47,653][    INFO] ===========> Epoch: 66, LR: 0.00021, Previous best: 51.08
+[2026-12-01 21:48:48,507][    INFO] Iters: 0, Total loss: 0.062
+[2026-12-01 21:48:50,856][    INFO] Iters: 15, Total loss: 0.073
+[2026-12-01 21:48:53,207][    INFO] Iters: 30, Total loss: 0.077
+[2026-12-01 21:48:55,560][    INFO] Iters: 45, Total loss: 0.080
+[2026-12-01 21:48:57,911][    INFO] Iters: 60, Total loss: 0.079
+[2026-12-01 21:49:00,264][    INFO] Iters: 75, Total loss: 0.077
+[2026-12-01 21:49:02,620][    INFO] Iters: 90, Total loss: 0.076
+[2026-12-01 21:49:04,975][    INFO] Iters: 105, Total loss: 0.076
+[2026-12-01 21:49:07,325][    INFO] Iters: 120, Total loss: 0.076
+[2026-12-01 21:49:08,272][    INFO] ===========> Epoch: 67, LR: 0.00019, Previous best: 51.08
+[2026-12-01 21:49:09,128][    INFO] Iters: 0, Total loss: 0.100
+[2026-12-01 21:49:11,478][    INFO] Iters: 15, Total loss: 0.080
+[2026-12-01 21:49:13,830][    INFO] Iters: 30, Total loss: 0.078
+[2026-12-01 21:49:16,183][    INFO] Iters: 45, Total loss: 0.075
+[2026-12-01 21:49:18,536][    INFO] Iters: 60, Total loss: 0.075
+[2026-12-01 21:49:20,892][    INFO] Iters: 75, Total loss: 0.074
+[2026-12-01 21:49:23,246][    INFO] Iters: 90, Total loss: 0.075
+[2026-12-01 21:49:25,600][    INFO] Iters: 105, Total loss: 0.075
+[2026-12-01 21:49:27,952][    INFO] Iters: 120, Total loss: 0.074
+[2026-12-01 21:49:28,905][    INFO] ===========> Epoch: 68, LR: 0.00018, Previous best: 51.08
+[2026-12-01 21:49:29,757][    INFO] Iters: 0, Total loss: 0.077
+[2026-12-01 21:49:32,106][    INFO] Iters: 15, Total loss: 0.075
+[2026-12-01 21:49:34,460][    INFO] Iters: 30, Total loss: 0.076
+[2026-12-01 21:49:36,813][    INFO] Iters: 45, Total loss: 0.075
+[2026-12-01 21:49:39,167][    INFO] Iters: 60, Total loss: 0.075
+[2026-12-01 21:49:41,522][    INFO] Iters: 75, Total loss: 0.075
+[2026-12-01 21:49:43,876][    INFO] Iters: 90, Total loss: 0.074
+[2026-12-01 21:49:46,230][    INFO] Iters: 105, Total loss: 0.074
+[2026-12-01 21:49:48,581][    INFO] Iters: 120, Total loss: 0.075
+[2026-12-01 21:49:49,531][    INFO] ===========> Epoch: 69, LR: 0.00017, Previous best: 51.08
+[2026-12-01 21:49:50,384][    INFO] Iters: 0, Total loss: 0.068
+[2026-12-01 21:49:52,732][    INFO] Iters: 15, Total loss: 0.076
+[2026-12-01 21:49:55,084][    INFO] Iters: 30, Total loss: 0.075
+[2026-12-01 21:49:57,438][    INFO] Iters: 45, Total loss: 0.076
+[2026-12-01 21:49:59,798][    INFO] Iters: 60, Total loss: 0.075
+[2026-12-01 21:50:02,154][    INFO] Iters: 75, Total loss: 0.076
+[2026-12-01 21:50:04,509][    INFO] Iters: 90, Total loss: 0.076
+[2026-12-01 21:50:06,866][    INFO] Iters: 105, Total loss: 0.075
+[2026-12-01 21:50:09,216][    INFO] Iters: 120, Total loss: 0.075
+[2026-12-01 21:50:16,781][    INFO] ***** Evaluation ***** >>>> Class [0 road] IoU: 88.20
+[2026-12-01 21:50:16,781][    INFO] ***** Evaluation ***** >>>> Class [1 sidewalk] IoU: 22.54
+[2026-12-01 21:50:16,781][    INFO] ***** Evaluation ***** >>>> Class [2 building] IoU: 82.19
+[2026-12-01 21:50:16,781][    INFO] ***** Evaluation ***** >>>> Class [3 traffic light] IoU: 8.76
+[2026-12-01 21:50:16,781][    INFO] ***** Evaluation ***** >>>> Class [4 traffic sign] IoU: 44.01
+[2026-12-01 21:50:16,781][    INFO] ***** Evaluation ***** >>>> Class [5 vegetation] IoU: 85.55
+[2026-12-01 21:50:16,781][    INFO] ***** Evaluation ***** >>>> Class [6 sky] IoU: 96.08
+[2026-12-01 21:50:16,781][    INFO] ***** Evaluation ***** >>>> Class [7 person] IoU: 46.57
+[2026-12-01 21:50:16,781][    INFO] ***** Evaluation ***** >>>> Class [8 car] IoU: 65.15
+[2026-12-01 21:50:16,781][    INFO] ***** Evaluation ***** >>>> Class [9 truck] IoU: 6.30
+[2026-12-01 21:50:16,781][    INFO] ***** Evaluation ***** >>>> Class [10 bus] IoU: 49.02
+[2026-12-01 21:50:16,781][    INFO] ***** Evaluation ***** >>>> Class [11 motorcycle] IoU: 0.00
+[2026-12-01 21:50:16,781][    INFO] ***** Evaluation ***** >>>> Class [12 bicycle] IoU: 0.00
+[2026-12-01 21:50:16,781][    INFO] ***** Evaluation ***** >>>> Class [13 pole] IoU: 41.57
+[2026-12-01 21:50:16,781][    INFO] ***** Evaluation original ***** >>>> MeanIoU: 48.92
+
+[2026-12-01 21:50:17,558][    INFO] ===========> Epoch: 70, LR: 0.00015, Previous best: 51.08
+[2026-12-01 21:50:18,460][    INFO] Iters: 0, Total loss: 0.077
+[2026-12-01 21:50:20,801][    INFO] Iters: 15, Total loss: 0.076
+[2026-12-01 21:50:23,146][    INFO] Iters: 30, Total loss: 0.076
+[2026-12-01 21:50:25,492][    INFO] Iters: 45, Total loss: 0.073
+[2026-12-01 21:50:27,838][    INFO] Iters: 60, Total loss: 0.073
+[2026-12-01 21:50:30,184][    INFO] Iters: 75, Total loss: 0.073
+[2026-12-01 21:50:32,533][    INFO] Iters: 90, Total loss: 0.072
+[2026-12-01 21:50:34,882][    INFO] Iters: 105, Total loss: 0.074
+[2026-12-01 21:50:37,230][    INFO] Iters: 120, Total loss: 0.074
+[2026-12-01 21:50:38,185][    INFO] ===========> Epoch: 71, LR: 0.00014, Previous best: 51.08
+[2026-12-01 21:50:38,970][    INFO] Iters: 0, Total loss: 0.073
+[2026-12-01 21:50:41,320][    INFO] Iters: 15, Total loss: 0.075
+[2026-12-01 21:50:43,672][    INFO] Iters: 30, Total loss: 0.075
+[2026-12-01 21:50:46,026][    INFO] Iters: 45, Total loss: 0.079
+[2026-12-01 21:50:48,377][    INFO] Iters: 60, Total loss: 0.078
+[2026-12-01 21:50:50,729][    INFO] Iters: 75, Total loss: 0.078
+[2026-12-01 21:50:53,084][    INFO] Iters: 90, Total loss: 0.076
+[2026-12-01 21:50:55,438][    INFO] Iters: 105, Total loss: 0.076
+[2026-12-01 21:50:57,789][    INFO] Iters: 120, Total loss: 0.076
+[2026-12-01 21:50:58,735][    INFO] ===========> Epoch: 72, LR: 0.00013, Previous best: 51.08
+[2026-12-01 21:50:59,516][    INFO] Iters: 0, Total loss: 0.072
+[2026-12-01 21:51:01,863][    INFO] Iters: 15, Total loss: 0.080
+[2026-12-01 21:51:04,215][    INFO] Iters: 30, Total loss: 0.077
+[2026-12-01 21:51:06,571][    INFO] Iters: 45, Total loss: 0.074
+[2026-12-01 21:51:08,926][    INFO] Iters: 60, Total loss: 0.074
+[2026-12-01 21:51:11,281][    INFO] Iters: 75, Total loss: 0.074
+[2026-12-01 21:51:13,638][    INFO] Iters: 90, Total loss: 0.075
+[2026-12-01 21:51:15,990][    INFO] Iters: 105, Total loss: 0.075
+[2026-12-01 21:51:18,342][    INFO] Iters: 120, Total loss: 0.075
+[2026-12-01 21:51:19,292][    INFO] ===========> Epoch: 73, LR: 0.00011, Previous best: 51.08
+[2026-12-01 21:51:20,100][    INFO] Iters: 0, Total loss: 0.061
+[2026-12-01 21:51:22,451][    INFO] Iters: 15, Total loss: 0.072
+[2026-12-01 21:51:24,806][    INFO] Iters: 30, Total loss: 0.072
+[2026-12-01 21:51:27,159][    INFO] Iters: 45, Total loss: 0.073
+[2026-12-01 21:51:29,511][    INFO] Iters: 60, Total loss: 0.073
+[2026-12-01 21:51:31,863][    INFO] Iters: 75, Total loss: 0.074
+[2026-12-01 21:51:34,217][    INFO] Iters: 90, Total loss: 0.077
+[2026-12-01 21:51:36,573][    INFO] Iters: 105, Total loss: 0.076
+[2026-12-01 21:51:38,925][    INFO] Iters: 120, Total loss: 0.076
+[2026-12-01 21:51:39,873][    INFO] ===========> Epoch: 74, LR: 0.00010, Previous best: 51.08
+[2026-12-01 21:51:40,710][    INFO] Iters: 0, Total loss: 0.071
+[2026-12-01 21:51:43,061][    INFO] Iters: 15, Total loss: 0.072
+[2026-12-01 21:51:45,415][    INFO] Iters: 30, Total loss: 0.072
+[2026-12-01 21:51:47,766][    INFO] Iters: 45, Total loss: 0.073
+[2026-12-01 21:51:50,119][    INFO] Iters: 60, Total loss: 0.074
+[2026-12-01 21:51:52,471][    INFO] Iters: 75, Total loss: 0.074
+[2026-12-01 21:51:54,824][    INFO] Iters: 90, Total loss: 0.073
+[2026-12-01 21:51:57,178][    INFO] Iters: 105, Total loss: 0.074
+[2026-12-01 21:51:59,527][    INFO] Iters: 120, Total loss: 0.074
+[2026-12-01 21:52:00,475][    INFO] ===========> Epoch: 75, LR: 0.00008, Previous best: 51.08
+[2026-12-01 21:52:01,248][    INFO] Iters: 0, Total loss: 0.074
+[2026-12-01 21:52:03,600][    INFO] Iters: 15, Total loss: 0.073
+[2026-12-01 21:52:05,955][    INFO] Iters: 30, Total loss: 0.073
+[2026-12-01 21:52:08,310][    INFO] Iters: 45, Total loss: 0.074
+[2026-12-01 21:52:10,664][    INFO] Iters: 60, Total loss: 0.074
+[2026-12-01 21:52:13,018][    INFO] Iters: 75, Total loss: 0.073
+[2026-12-01 21:52:15,371][    INFO] Iters: 90, Total loss: 0.072
+[2026-12-01 21:52:17,724][    INFO] Iters: 105, Total loss: 0.072
+[2026-12-01 21:52:20,079][    INFO] Iters: 120, Total loss: 0.072
+[2026-12-01 21:52:21,034][    INFO] ===========> Epoch: 76, LR: 0.00007, Previous best: 51.08
+[2026-12-01 21:52:21,820][    INFO] Iters: 0, Total loss: 0.074
+[2026-12-01 21:52:24,170][    INFO] Iters: 15, Total loss: 0.070
+[2026-12-01 21:52:26,525][    INFO] Iters: 30, Total loss: 0.076
+[2026-12-01 21:52:28,879][    INFO] Iters: 45, Total loss: 0.076
+[2026-12-01 21:52:31,233][    INFO] Iters: 60, Total loss: 0.075
+[2026-12-01 21:52:33,589][    INFO] Iters: 75, Total loss: 0.075
+[2026-12-01 21:52:35,943][    INFO] Iters: 90, Total loss: 0.074
+[2026-12-01 21:52:38,302][    INFO] Iters: 105, Total loss: 0.074
+[2026-12-01 21:52:40,656][    INFO] Iters: 120, Total loss: 0.075
+[2026-12-01 21:52:41,597][    INFO] ===========> Epoch: 77, LR: 0.00005, Previous best: 51.08
+[2026-12-01 21:52:42,394][    INFO] Iters: 0, Total loss: 0.087
+[2026-12-01 21:52:44,749][    INFO] Iters: 15, Total loss: 0.074
+[2026-12-01 21:52:47,103][    INFO] Iters: 30, Total loss: 0.073
+[2026-12-01 21:52:49,458][    INFO] Iters: 45, Total loss: 0.073
+[2026-12-01 21:52:51,812][    INFO] Iters: 60, Total loss: 0.070
+[2026-12-01 21:52:54,168][    INFO] Iters: 75, Total loss: 0.070
+[2026-12-01 21:52:56,523][    INFO] Iters: 90, Total loss: 0.070
+[2026-12-01 21:52:58,876][    INFO] Iters: 105, Total loss: 0.070
+[2026-12-01 21:53:01,230][    INFO] Iters: 120, Total loss: 0.070
+[2026-12-01 21:53:02,178][    INFO] ===========> Epoch: 78, LR: 0.00004, Previous best: 51.08
+[2026-12-01 21:53:03,017][    INFO] Iters: 0, Total loss: 0.061
+[2026-12-01 21:53:05,371][    INFO] Iters: 15, Total loss: 0.073
+[2026-12-01 21:53:07,725][    INFO] Iters: 30, Total loss: 0.073
+[2026-12-01 21:53:10,082][    INFO] Iters: 45, Total loss: 0.074
+[2026-12-01 21:53:12,436][    INFO] Iters: 60, Total loss: 0.074
+[2026-12-01 21:53:14,793][    INFO] Iters: 75, Total loss: 0.073
+[2026-12-01 21:53:17,148][    INFO] Iters: 90, Total loss: 0.073
+[2026-12-01 21:53:19,503][    INFO] Iters: 105, Total loss: 0.074
+[2026-12-01 21:53:21,853][    INFO] Iters: 120, Total loss: 0.075
+[2026-12-01 21:53:22,801][    INFO] ===========> Epoch: 79, LR: 0.00002, Previous best: 51.08
+[2026-12-01 21:53:23,620][    INFO] Iters: 0, Total loss: 0.059
+[2026-12-01 21:53:25,970][    INFO] Iters: 15, Total loss: 0.080
+[2026-12-01 21:53:28,324][    INFO] Iters: 30, Total loss: 0.075
+[2026-12-01 21:53:30,680][    INFO] Iters: 45, Total loss: 0.074
+[2026-12-01 21:53:33,034][    INFO] Iters: 60, Total loss: 0.074
+[2026-12-01 21:53:35,391][    INFO] Iters: 75, Total loss: 0.073
+[2026-12-01 21:53:37,745][    INFO] Iters: 90, Total loss: 0.073
+[2026-12-01 21:53:40,101][    INFO] Iters: 105, Total loss: 0.074
+[2026-12-01 21:53:42,452][    INFO] Iters: 120, Total loss: 0.073
+[2026-12-01 21:53:49,583][    INFO] ***** Evaluation ***** >>>> Class [0 road] IoU: 87.81
+[2026-12-01 21:53:49,584][    INFO] ***** Evaluation ***** >>>> Class [1 sidewalk] IoU: 24.79
+[2026-12-01 21:53:49,584][    INFO] ***** Evaluation ***** >>>> Class [2 building] IoU: 82.20
+[2026-12-01 21:53:49,584][    INFO] ***** Evaluation ***** >>>> Class [3 traffic light] IoU: 10.77
+[2026-12-01 21:53:49,584][    INFO] ***** Evaluation ***** >>>> Class [4 traffic sign] IoU: 48.66
+[2026-12-01 21:53:49,584][    INFO] ***** Evaluation ***** >>>> Class [5 vegetation] IoU: 85.90
+[2026-12-01 21:53:49,584][    INFO] ***** Evaluation ***** >>>> Class [6 sky] IoU: 96.07
+[2026-12-01 21:53:49,584][    INFO] ***** Evaluation ***** >>>> Class [7 person] IoU: 48.14
+[2026-12-01 21:53:49,584][    INFO] ***** Evaluation ***** >>>> Class [8 car] IoU: 64.45
+[2026-12-01 21:53:49,584][    INFO] ***** Evaluation ***** >>>> Class [9 truck] IoU: 8.16
+[2026-12-01 21:53:49,584][    INFO] ***** Evaluation ***** >>>> Class [10 bus] IoU: 64.57
+[2026-12-01 21:53:49,584][    INFO] ***** Evaluation ***** >>>> Class [11 motorcycle] IoU: 0.00
+[2026-12-01 21:53:49,584][    INFO] ***** Evaluation ***** >>>> Class [12 bicycle] IoU: 0.00
+[2026-12-01 21:53:49,584][    INFO] ***** Evaluation ***** >>>> Class [13 pole] IoU: 41.13
+[2026-12-01 21:53:49,584][    INFO] ***** Evaluation original ***** >>>> MeanIoU: 50.97
+
+[2026-12-01 21:53:49,584][    INFO] ***** FINAL (epoch 79) ***** >>>> MeanIoU: 50.97
+[2026-12-01 21:54:13,118][    INFO] ***** TEST ***** >>>> Class [0 road] IoU: 86.03
+[2026-12-01 21:54:13,119][    INFO] ***** TEST ***** >>>> Class [1 sidewalk] IoU: 36.90
+[2026-12-01 21:54:13,119][    INFO] ***** TEST ***** >>>> Class [2 building] IoU: 79.28
+[2026-12-01 21:54:13,119][    INFO] ***** TEST ***** >>>> Class [3 traffic light] IoU: 14.68
+[2026-12-01 21:54:13,119][    INFO] ***** TEST ***** >>>> Class [4 traffic sign] IoU: 69.59
+[2026-12-01 21:54:13,119][    INFO] ***** TEST ***** >>>> Class [5 vegetation] IoU: 85.06
+[2026-12-01 21:54:13,119][    INFO] ***** TEST ***** >>>> Class [6 sky] IoU: 95.04
+[2026-12-01 21:54:13,119][    INFO] ***** TEST ***** >>>> Class [7 person] IoU: 32.79
+[2026-12-01 21:54:13,119][    INFO] ***** TEST ***** >>>> Class [8 car] IoU: 73.97
+[2026-12-01 21:54:13,119][    INFO] ***** TEST ***** >>>> Class [9 truck] IoU: 15.36
+[2026-12-01 21:54:13,119][    INFO] ***** TEST ***** >>>> Class [10 bus] IoU: 7.72
+[2026-12-01 21:54:13,119][    INFO] ***** TEST ***** >>>> Class [11 motorcycle] IoU: 0.00
+[2026-12-01 21:54:13,119][    INFO] ***** TEST ***** >>>> Class [12 bicycle] IoU: 0.00
+[2026-12-01 21:54:13,119][    INFO] ***** TEST ***** >>>> Class [13 pole] IoU: 40.33
+[2026-12-01 21:54:13,119][    INFO] ***** TEST FINAL (epoch 79) ***** >>>> MeanIoU: 48.98
+[rank0]:[W1201 21:54:14.464550598 ProcessGroupNCCL.cpp:1250] Warning: WARNING: process group has NOT been destroyed before we destruct ProcessGroupNCCL. On normal program exit, the application should call destroy_process_group to ensure that any pending NCCL operations have finished in this process. In rare cases this process can exit before this point and block the progress of another member of the process group. This constraint has always been present,  but this warning has only been added since PyTorch 2.4 (function operator())

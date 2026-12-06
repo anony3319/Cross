@@ -1,0 +1,16 @@
+# M3FD: Unbiased Teacher + PLGJCL (added). Identical to m3fd_ubteacher.yaml except the PLGJCL block:
+#   PLGJCL-clean on ground-truth box patches (both sensors), hard negative mining, cosine fade, 0.2 cap
+#   (the settings of the AODRaw detection runs), and the cross-sensor JEPA term on aligned res5 cells with
+#   the FMB segmentation setting (weight 0.5, 64 cells per image, predictor + variance hinge).
+_BASE_: "m3fd_ubteacher.yaml"
+PLGJCL:
+  ENABLED: True
+  CLEAN: True
+  HNM_ENABLED: True
+  FADE_END: 1.0
+  WEIGHT_RATIO: 0.2
+  RAMPUP_ITERS: 1000
+  XS:
+    ENABLED: True
+    MODE: "jepa"
+    WEIGHT: 0.5

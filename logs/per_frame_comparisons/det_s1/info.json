@@ -1,0 +1,16 @@
+{
+ "a": "UT",
+ "b": "PLGJCL",
+ "ckpt_a": "output/m3fd_base_p10_s1/model_final.pth",
+ "ckpt_b": "output/m3fd_v2pseudo_full_p10_s1/model_final.pth",
+ "thr": 0.5,
+ "fps": 4,
+ "classes": [
+  "People",
+  "Car",
+  "Bus",
+  "Lamp",
+  "Motorcycle",
+  "Truck"
+ ]
+}

@@ -1,0 +1,17 @@
+Two-sensor UniMatch V2 (DINOv2-S + DPT) vs UniMatch V2 + PLGJCL on FMB (10% labels, segment split)
+==================================================================================================
+Adds: v2/ (official DINOv2 + DPT code of UniMatch V2, commit c05643f, plus v2/dpt_ms.py = two-sensor model),
+unimatch_v2_plgjcl.py (official UniMatch V2 loop; with plg on: PLGJCL setting D), configs/fmb_v2.yaml,
+plgjcl/xs.py (the cross-sensor loss, shared), run_ms.sh (new METHOD values unimatch_v2 / plgjcl_v2; the
+ResNet methods are unchanged).  Reported model: the EMA model (UniMatch V2's teacher); student also logged.
+
+1. Login node, once:
+     cd $ROOT/msseg
+     wget https://dl.fbaipublicfiles.com/dinov2/dinov2_vits14/dinov2_vits14_pretrain.pth
+2. GPU, one session per run (same setup lines as the ResNet runs, plus DINO):
+     export DATA=$ROOT/FMB DINO=$(readlink -f dinov2_vits14_pretrain.pth)
+     export DATASET=fmb SPLITS=splits_blk EVALDIR=splits_blk
+     SEED=0 METHOD=unimatch_v2 TAG=fmb_blk_v2_unimatch_s0 bash run_ms.sh > v2u0.out 2>&1; exit
+     SEED=0 METHOD=plgjcl_v2   TAG=fmb_blk_v2_plgjcl_s0   bash run_ms.sh > v2p0.out 2>&1; exit
+   (seed 1: SEED=1 and _s1 in the TAG)
+   Speed after ~10 min:  grep "Epoch:" exp/fmb_blk_v2_unimatch_s0/train.log | tail -2

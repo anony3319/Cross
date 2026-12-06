@@ -1,0 +1,26 @@
+[2026-12-02 13:14:39] node start fmb_blk_v2_unimatch_s0: SPLITS=splits_blk SEED=0 METHOD=unimatch_v2 
+[2026-12-02 14:17:47] node finished fmb_blk_v2_unimatch_s0
+[2026-12-02 14:17:47] node start fmb_blk_v2_unimatch_s1: SPLITS=splits_blk SEED=1 METHOD=unimatch_v2 
+[2026-12-02 15:22:18] node finished fmb_blk_v2_unimatch_s1
+[2026-12-02 15:22:18] node start fmb_blk_unimatch_p5_s1: SPLITS=splits_blk_p5 SEED=1 METHOD=unimatch 
+[2026-12-02 17:27:33] node finished fmb_blk_unimatch_p5_s1
+[2026-12-02 17:27:33] node start fmb_blk_abl_jepaonly_p5_s1: SPLITS=splits_blk_p5 SEED=1 METHOD=plgjcl  OPTS=plg.weight_ratio=0 plg.xs.weight_ratio=0 plg.xs.weight=0.5 plg.xs.mode=jepa plg.weight=0
+[2026-12-02 20:08:10] node finished fmb_blk_abl_jepaonly_p5_s1
+[2026-12-02 20:08:11] node all runs finished: cost table, demo video, curves
+  state_dict = torch.load(pretrained_path)
+xFormers not available
+xFormers not available
+
+run | params at test (M) | params in training (M) | ms / image | FPS | inference memory (GB) | training (h)
+fmb_blk_unimatch_s0 | 68.0 | 68.0 | 15.0 | 66.5 | 0.60 | 2.78
+fmb_blk_D_s0 | 68.0 | 70.0 | 15.0 | 66.5 | 0.61 | 2.9
+fmb_blk_v2_unimatch_s0 | 24.0 | 24.0 | 12.8 | 77.9 | 0.31 | 1.21
+fmb_blk_v2_plgjcl_s0 | 24.0 | 26.8 | 12.5 | 80.0 | 0.31 | 2.54
+(NVIDIA A100-PCIE-40GB, batch 1, bf16)
+  state_dict = torch.load(pretrained_path)
+full: 280 frames, video demo/UniMatch_vs_PLGJCL_full.mp4, PLGJCL better on 185 / 280 frames
+dark: 280 frames, video demo/UniMatch_vs_PLGJCL_dark.mp4, PLGJCL better on 196 / 280 frames
+no_ir: 280 frames, video demo/UniMatch_vs_PLGJCL_no_ir.mp4, PLGJCL better on 206 / 280 frames
+wrote figs/val_curves_s0.png / .pdf
+wrote figs/val_curves_s1.png / .pdf
+[2026-12-02 20:14:54] FMB complete. Tables: results_fmb.md, cost_table.txt; demo/; figs/

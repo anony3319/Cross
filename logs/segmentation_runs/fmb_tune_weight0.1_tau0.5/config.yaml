@@ -1,0 +1,171 @@
+dataset: fmb
+nclass: 14
+crop_size: 480
+data_root: $ROOT/FMB
+aux_type: image
+aux_valid_mask: null
+eval_classes:
+- 0
+- 1
+- 2
+- 3
+- 4
+- 5
+- 6
+- 7
+- 8
+- 9
+- 10
+- 11
+- 13
+epochs: 40
+batch_size: 8
+lr: 0.001
+lr_multi: 10.0
+criterion:
+  name: CELoss
+  kwargs:
+    ignore_index: 255
+conf_thresh: 0.95
+model: deeplabv3plus
+backbone: resnet101
+replace_stride_with_dilation:
+- false
+- false
+- true
+dilations:
+- 6
+- 12
+- 18
+streams: two
+amp: true
+num_workers: 4
+seed: 0
+eval_every: 10
+ema_momentum: 0.99
+plg:
+  enable: true
+  weight: 0.1
+  weight_mode: cosine
+  weight_min: 0.0
+  weight_sil_ref: 0.6
+  weight_end: 1.0
+  weight_ratio: 0.2
+  tau: 0.5
+  lambda_max: 1.0
+  lambda_mode: silhouette
+  psi: 1
+  proj_dim: 128
+  proj_hidden: 2048
+  queue_len: 512
+  min_queue: 16
+  patch_size: 128
+  stride: 64
+  wins:
+  - 32
+  - 64
+  - 128
+  max_patches_per_class_per_image: 3
+  max_patches: 256
+  min_region_px: 64
+  pseudo_conf: 0.95
+  include_background: true
+  hard_query_frac: 0.5
+  dense:
+    enable: true
+    n_per_class: 256
+    pure: 0.9
+    weight: 1.0
+  sa:
+    enable: true
+    target_frac: 0.8
+    a0: 0.1
+    power: 0.6
+    init: random
+  hnm:
+    enable: true
+    r: 3
+    shrink: oas
+    min_survivors: 8
+    discard: auto
+  unreliable:
+    enable: true
+    conf: 0.95
+    low_rank: 3
+    n_neg: 50
+    queue_len: 1024
+    max_per_image: 4
+  difficulty:
+    enable: false
+    momentum: 0.99
+    gamma: 1.0
+    w_max: 3.0
+    context:
+      enable: true
+      min_weight: 1.5
+      radius: 24
+      win: 64
+      max_per_image: 4
+      max_queries: 32
+      max_keys: 16
+      weight: 2.0
+      keys: true
+  fp:
+    mode: fixed
+    p_max: 0.6
+  dyn_thresh:
+    enable: false
+    init: 0.85
+    momentum: 0.999
+  softconf:
+    enable: false
+    alpha: 8.0
+  mask_view:
+    enable: false
+    ratio: 0.7
+    block: 32
+  propagate:
+    enable: false
+    win: 7
+    p_min: 0.8
+    topk: 2
+  clean:
+    enable: true
+    key_min_correct: 0.9
+    unlabeled_queries: false
+    unlabeled_keys: false
+    protect: []
+    unlabeled_keys_conf: 0.99
+  class_thresh:
+    enable: false
+    momentum: 0.999
+    min: 0.8
+  rectify:
+    enable: false
+    mode: weight
+    soft_pool: 3
+    soft_min: 0.0
+    alpha: 1.0
+    sil_gate: true
+    tau: 0.5
+    cov: true
+    start: 2600
+    min_valid_classes: 2
+  fuse:
+    enable: false
+    betas:
+    - 1.0
+    tau: 0.5
+    cov: true
+  xs:
+    enable: true
+    mode: contrastive
+    pairs: true
+    keys: true
+    weight: 0.1
+    weight_ratio: 0.1
+    tau: 0.2
+    cells_per_image: 64
+    dim: 128
+    hidden: 512
+    var_weight: 1.0

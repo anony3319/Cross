@@ -1,0 +1,11 @@
+[2026-12-02 13:02:10] node start fmb_blk_v2_unimatch_s0: SPLITS=splits_blk SEED=0 METHOD=unimatch_v2 
+[2026-12-02 13:05:15] node FAILED fmb_blk_v2_unimatch_s0 (see exp/fmb_blk_v2_unimatch_s0/train.log)
+[2026-12-02 13:05:15] node start fmb_blk_v2_unimatch_s1: SPLITS=splits_blk SEED=1 METHOD=unimatch_v2 
+[2026-12-02 13:05:33] node FAILED fmb_blk_v2_unimatch_s1 (see exp/fmb_blk_v2_unimatch_s1/train.log)
+[2026-12-02 13:05:33] node start fmb_blk_unimatch_p5_s0: SPLITS=splits_blk_p5 SEED=0 METHOD=unimatch 
+[2026-12-02 15:12:53] node finished fmb_blk_unimatch_p5_s0
+[2026-12-02 15:12:53] node start fmb_blk_v2_plgjcl_s1: SPLITS=splits_blk SEED=1 METHOD=plgjcl_v2 
+[2026-12-02 16:39:00] node finished fmb_blk_v2_plgjcl_s1
+[2026-12-02 16:39:00] node start fmb_blk_Dplg005_s0: SPLITS=splits_blk SEED=0 METHOD=plgjcl  OPTS=plg.weight_ratio=0 plg.xs.weight_ratio=0 plg.xs.weight=0.5 plg.xs.mode=jepa plg.weight=0.05
+[2026-12-02 19:13:55] node finished fmb_blk_Dplg005_s0
+[2026-12-02 19:13:55] node: nothing left to start (2 runs still running elsewhere or failed); exiting

@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+*.pth
+*.pkl
+*.pt
+code/msseg/exp/
+code/msseg/pretrained/
+code/msdet/det/output/
+*.egg-info/
+.DS_Store

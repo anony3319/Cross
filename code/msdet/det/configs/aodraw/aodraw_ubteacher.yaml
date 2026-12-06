@@ -1,0 +1,56 @@
+# AODRaw semi-supervised detection, fast setting (added). Unbiased Teacher, Faster R-CNN R50-FPN, one GPU.
+# Same settings for the baseline and PLGJCL; only the trainer and the PLGJCL block differ.
+# Datasets, NUM_CLASSES and the split are set by scripts/run_aodraw.sh.
+_BASE_: "../Base-RCNN-FPN.yaml"
+MODEL:
+  META_ARCHITECTURE: "TwoStagePseudoLabGeneralizedRCNN"
+  WEIGHTS: "detectron2://ImageNetPretrained/MSRA/R-50.pkl"
+  MASK_ON: False
+  RESNETS:
+    DEPTH: 50
+  PROPOSAL_GENERATOR:
+    NAME: "PseudoLabRPN"
+  RPN:
+    POSITIVE_FRACTION: 0.25
+    LOSS: "CrossEntropy"
+  ROI_HEADS:
+    NAME: "StandardROIHeadsPseudoLab"
+    LOSS: "FocalLoss"
+    NUM_CLASSES: 62
+INPUT:
+  MIN_SIZE_TRAIN: (480, 512, 544, 576, 608, 640)   # fast: shorter side <= 640 (the paper's images are 2000x1333)
+  MAX_SIZE_TRAIN: 960
+  MIN_SIZE_TEST: 640
+  MAX_SIZE_TEST: 960
+SOLVER:
+  LR_SCHEDULER_NAME: "WarmupMultiStepLR"
+  MAX_ITER: 20000
+  STEPS: (19990, 19995)
+  IMG_PER_BATCH_LABEL: 8
+  IMG_PER_BATCH_UNLABEL: 8
+  BASE_LR: 0.01
+  CHECKPOINT_PERIOD: 2500
+  AMP:
+    ENABLED: True
+DATALOADER:
+  SUP_PERCENT: 100.0
+  NUM_WORKERS: 6
+DATASETS:
+  CROSS_DATASET: True
+  TRAIN: ("aodraw_l_p10_s0",)
+  TRAIN_LABEL: ("aodraw_l_p10_s0",)
+  TRAIN_UNLABEL: ("aodraw_u_p10_s0",)
+  TEST: ("aodraw_test",)
+SEMISUPNET:
+  Trainer: "plgjcl"          # the PLGJCL trainer with PLGJCL.ENABLED False is Unbiased Teacher (+ AMP)
+  BBOX_THRESHOLD: 0.7
+  TEACHER_UPDATE_ITER: 1
+  BURN_UP_STEP: 4000
+  EMA_KEEP_RATE: 0.9996
+  UNSUP_LOSS_WEIGHT: 4.0
+  MIX_UNMIX: False
+PLGJCL:
+  ENABLED: False
+TEST:
+  EVAL_PERIOD: 5000
+  EVALUATOR: "COCOeval"

@@ -1,0 +1,400 @@
+            (norm): FrozenBatchNorm2d(num_features=256, eps=1e-05)
+          )
+        )
+        (1): BottleneckBlock(
+          (conv1): Conv2d(
+            256, 64, kernel_size=(1, 1), stride=(1, 1), bias=False
+            (norm): FrozenBatchNorm2d(num_features=64, eps=1e-05)
+          )
+          (conv2): Conv2d(
+            64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False
+            (norm): FrozenBatchNorm2d(num_features=64, eps=1e-05)
+          )
+          (conv3): Conv2d(
+            64, 256, kernel_size=(1, 1), stride=(1, 1), bias=False
+            (norm): FrozenBatchNorm2d(num_features=256, eps=1e-05)
+          )
+        )
+        (2): BottleneckBlock(
+          (conv1): Conv2d(
+            256, 64, kernel_size=(1, 1), stride=(1, 1), bias=False
+            (norm): FrozenBatchNorm2d(num_features=64, eps=1e-05)
+          )
+          (conv2): Conv2d(
+            64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False
+            (norm): FrozenBatchNorm2d(num_features=64, eps=1e-05)
+          )
+          (conv3): Conv2d(
+            64, 256, kernel_size=(1, 1), stride=(1, 1), bias=False
+            (norm): FrozenBatchNorm2d(num_features=256, eps=1e-05)
+          )
+        )
+      )
+      (res3): Sequential(
+        (0): BottleneckBlock(
+          (shortcut): Conv2d(
+            256, 512, kernel_size=(1, 1), stride=(2, 2), bias=False
+            (norm): FrozenBatchNorm2d(num_features=512, eps=1e-05)
+          )
+          (conv1): Conv2d(
+            256, 128, kernel_size=(1, 1), stride=(2, 2), bias=False
+            (norm): FrozenBatchNorm2d(num_features=128, eps=1e-05)
+          )
+          (conv2): Conv2d(
+            128, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False
+            (norm): FrozenBatchNorm2d(num_features=128, eps=1e-05)
+          )
+          (conv3): Conv2d(
+            128, 512, kernel_size=(1, 1), stride=(1, 1), bias=False
+            (norm): FrozenBatchNorm2d(num_features=512, eps=1e-05)
+          )
+        )
+        (1): BottleneckBlock(
+          (conv1): Conv2d(
+            512, 128, kernel_size=(1, 1), stride=(1, 1), bias=False
+            (norm): FrozenBatchNorm2d(num_features=128, eps=1e-05)
+          )
+          (conv2): Conv2d(
+            128, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False
+            (norm): FrozenBatchNorm2d(num_features=128, eps=1e-05)
+          )
+          (conv3): Conv2d(
+            128, 512, kernel_size=(1, 1), stride=(1, 1), bias=False
+            (norm): FrozenBatchNorm2d(num_features=512, eps=1e-05)
+          )
+        )
+        (2): BottleneckBlock(
+          (conv1): Conv2d(
+            512, 128, kernel_size=(1, 1), stride=(1, 1), bias=False
+            (norm): FrozenBatchNorm2d(num_features=128, eps=1e-05)
+          )
+          (conv2): Conv2d(
+            128, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False
+            (norm): FrozenBatchNorm2d(num_features=128, eps=1e-05)
+          )
+          (conv3): Conv2d(
+            128, 512, kernel_size=(1, 1), stride=(1, 1), bias=False
+            (norm): FrozenBatchNorm2d(num_features=512, eps=1e-05)
+          )
+        )
+        (3): BottleneckBlock(
+          (conv1): Conv2d(
+            512, 128, kernel_size=(1, 1), stride=(1, 1), bias=False
+            (norm): FrozenBatchNorm2d(num_features=128, eps=1e-05)
+          )
+          (conv2): Conv2d(
+            128, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False
+            (norm): FrozenBatchNorm2d(num_features=128, eps=1e-05)
+          )
+          (conv3): Conv2d(
+            128, 512, kernel_size=(1, 1), stride=(1, 1), bias=False
+            (norm): FrozenBatchNorm2d(num_features=512, eps=1e-05)
+          )
+        )
+      )
+      (res4): Sequential(
+        (0): BottleneckBlock(
+          (shortcut): Conv2d(
+            512, 1024, kernel_size=(1, 1), stride=(2, 2), bias=False
+            (norm): FrozenBatchNorm2d(num_features=1024, eps=1e-05)
+          )
+          (conv1): Conv2d(
+            512, 256, kernel_size=(1, 1), stride=(2, 2), bias=False
+            (norm): FrozenBatchNorm2d(num_features=256, eps=1e-05)
+          )
+          (conv2): Conv2d(
+            256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False
+            (norm): FrozenBatchNorm2d(num_features=256, eps=1e-05)
+          )
+          (conv3): Conv2d(
+            256, 1024, kernel_size=(1, 1), stride=(1, 1), bias=False
+            (norm): FrozenBatchNorm2d(num_features=1024, eps=1e-05)
+          )
+        )
+        (1): BottleneckBlock(
+          (conv1): Conv2d(
+            1024, 256, kernel_size=(1, 1), stride=(1, 1), bias=False
+            (norm): FrozenBatchNorm2d(num_features=256, eps=1e-05)
+          )
+          (conv2): Conv2d(
+            256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False
+            (norm): FrozenBatchNorm2d(num_features=256, eps=1e-05)
+          )
+          (conv3): Conv2d(
+            256, 1024, kernel_size=(1, 1), stride=(1, 1), bias=False
+            (norm): FrozenBatchNorm2d(num_features=1024, eps=1e-05)
+          )
+        )
+        (2): BottleneckBlock(
+          (conv1): Conv2d(
+            1024, 256, kernel_size=(1, 1), stride=(1, 1), bias=False
+            (norm): FrozenBatchNorm2d(num_features=256, eps=1e-05)
+          )
+          (conv2): Conv2d(
+            256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False
+            (norm): FrozenBatchNorm2d(num_features=256, eps=1e-05)
+          )
+          (conv3): Conv2d(
+            256, 1024, kernel_size=(1, 1), stride=(1, 1), bias=False
+            (norm): FrozenBatchNorm2d(num_features=1024, eps=1e-05)
+          )
+        )
+        (3): BottleneckBlock(
+          (conv1): Conv2d(
+            1024, 256, kernel_size=(1, 1), stride=(1, 1), bias=False
+            (norm): FrozenBatchNorm2d(num_features=256, eps=1e-05)
+          )
+          (conv2): Conv2d(
+            256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False
+            (norm): FrozenBatchNorm2d(num_features=256, eps=1e-05)
+          )
+          (conv3): Conv2d(
+            256, 1024, kernel_size=(1, 1), stride=(1, 1), bias=False
+            (norm): FrozenBatchNorm2d(num_features=1024, eps=1e-05)
+          )
+        )
+        (4): BottleneckBlock(
+          (conv1): Conv2d(
+            1024, 256, kernel_size=(1, 1), stride=(1, 1), bias=False
+            (norm): FrozenBatchNorm2d(num_features=256, eps=1e-05)
+          )
+          (conv2): Conv2d(
+            256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False
+            (norm): FrozenBatchNorm2d(num_features=256, eps=1e-05)
+          )
+          (conv3): Conv2d(
+            256, 1024, kernel_size=(1, 1), stride=(1, 1), bias=False
+            (norm): FrozenBatchNorm2d(num_features=1024, eps=1e-05)
+          )
+        )
+        (5): BottleneckBlock(
+          (conv1): Conv2d(
+            1024, 256, kernel_size=(1, 1), stride=(1, 1), bias=False
+            (norm): FrozenBatchNorm2d(num_features=256, eps=1e-05)
+          )
+          (conv2): Conv2d(
+            256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False
+            (norm): FrozenBatchNorm2d(num_features=256, eps=1e-05)
+          )
+          (conv3): Conv2d(
+            256, 1024, kernel_size=(1, 1), stride=(1, 1), bias=False
+            (norm): FrozenBatchNorm2d(num_features=1024, eps=1e-05)
+          )
+        )
+      )
+      (res5): Sequential(
+        (0): BottleneckBlock(
+          (shortcut): Conv2d(
+            1024, 2048, kernel_size=(1, 1), stride=(2, 2), bias=False
+            (norm): FrozenBatchNorm2d(num_features=2048, eps=1e-05)
+          )
+          (conv1): Conv2d(
+            1024, 512, kernel_size=(1, 1), stride=(2, 2), bias=False
+            (norm): FrozenBatchNorm2d(num_features=512, eps=1e-05)
+          )
+          (conv2): Conv2d(
+            512, 512, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False
+            (norm): FrozenBatchNorm2d(num_features=512, eps=1e-05)
+          )
+          (conv3): Conv2d(
+            512, 2048, kernel_size=(1, 1), stride=(1, 1), bias=False
+            (norm): FrozenBatchNorm2d(num_features=2048, eps=1e-05)
+          )
+        )
+        (1): BottleneckBlock(
+          (conv1): Conv2d(
+            2048, 512, kernel_size=(1, 1), stride=(1, 1), bias=False
+            (norm): FrozenBatchNorm2d(num_features=512, eps=1e-05)
+          )
+          (conv2): Conv2d(
+            512, 512, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False
+            (norm): FrozenBatchNorm2d(num_features=512, eps=1e-05)
+          )
+          (conv3): Conv2d(
+            512, 2048, kernel_size=(1, 1), stride=(1, 1), bias=False
+            (norm): FrozenBatchNorm2d(num_features=2048, eps=1e-05)
+          )
+        )
+        (2): BottleneckBlock(
+          (conv1): Conv2d(
+            2048, 512, kernel_size=(1, 1), stride=(1, 1), bias=False
+            (norm): FrozenBatchNorm2d(num_features=512, eps=1e-05)
+          )
+          (conv2): Conv2d(
+            512, 512, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False
+            (norm): FrozenBatchNorm2d(num_features=512, eps=1e-05)
+          )
+          (conv3): Conv2d(
+            512, 2048, kernel_size=(1, 1), stride=(1, 1), bias=False
+            (norm): FrozenBatchNorm2d(num_features=2048, eps=1e-05)
+          )
+        )
+      )
+      (fuse): ModuleDict(
+        (res2): Conv2d(512, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (res3): Conv2d(1024, 512, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (res4): Conv2d(2048, 1024, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (res5): Conv2d(4096, 2048, kernel_size=(1, 1), stride=(1, 1), bias=False)
+      )
+    )
+  )
+  (proposal_generator): PseudoLabRPN(
+    (rpn_head): StandardRPNHead(
+      (conv): Conv2d(
+        256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1)
+        (activation): ReLU()
+      )
+      (objectness_logits): Conv2d(256, 3, kernel_size=(1, 1), stride=(1, 1))
+      (anchor_deltas): Conv2d(256, 12, kernel_size=(1, 1), stride=(1, 1))
+    )
+    (anchor_generator): DefaultAnchorGenerator(
+      (cell_anchors): BufferList()
+    )
+  )
+  (roi_heads): StandardROIHeadsPseudoLab(
+    (box_pooler): ROIPooler(
+      (level_poolers): ModuleList(
+        (0): ROIAlign(output_size=(7, 7), spatial_scale=0.25, sampling_ratio=0, aligned=True)
+        (1): ROIAlign(output_size=(7, 7), spatial_scale=0.125, sampling_ratio=0, aligned=True)
+        (2): ROIAlign(output_size=(7, 7), spatial_scale=0.0625, sampling_ratio=0, aligned=True)
+        (3): ROIAlign(output_size=(7, 7), spatial_scale=0.03125, sampling_ratio=0, aligned=True)
+      )
+    )
+    (box_head): FastRCNNConvFCHead(
+      (flatten): Flatten(start_dim=1, end_dim=-1)
+      (fc1): Linear(in_features=12544, out_features=1024, bias=True)
+      (fc_relu1): ReLU()
+      (fc2): Linear(in_features=1024, out_features=1024, bias=True)
+      (fc_relu2): ReLU()
+    )
+    (box_predictor): FastRCNNFocaltLossOutputLayers(
+      (cls_score): Linear(in_features=1024, out_features=7, bias=True)
+      (bbox_pred): Linear(in_features=1024, out_features=24, bias=True)
+    )
+  )
+)
+WARNING [12/05 09:29:01 d2.solver.lr_scheduler]: WarmupMultiStepLR is deprecated! Use LRMultipilier with fvcore ParamScheduler instead!
+[12/05 09:29:01 d2.checkpoint.detection_checkpoint]: [DetectionCheckpointer] Loading from output/m3fd_v2pseudo_fulldhc10_p10_s0/model_0002499.pth ...
+[12/05 09:29:01 fvcore.common.checkpoint]: [Checkpointer] Loading from output/m3fd_v2pseudo_fulldhc10_p10_s0/model_0002499.pth ...
+$HOME/anaconda3/envs/ltp/lib/python3.10/site-packages/fvcore/common/checkpoint.py:252: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  return torch.load(f, map_location=torch.device("cpu"))
+[12/05 09:29:01 fvcore.common.checkpoint]: Loading optimizer from output/m3fd_v2pseudo_fulldhc10_p10_s0/model_0002499.pth ...
+[12/05 09:29:01 fvcore.common.checkpoint]: Loading scheduler from output/m3fd_v2pseudo_fulldhc10_p10_s0/model_0002499.pth ...
+[12/05 09:29:01 fvcore.common.checkpoint]: Loading plg_queues from output/m3fd_v2pseudo_fulldhc10_p10_s0/model_0002499.pth ...
+[12/05 09:29:01 fvcore.common.checkpoint]: Loading plg_sa from output/m3fd_v2pseudo_fulldhc10_p10_s0/model_0002499.pth ...
+$HOME/anaconda3/envs/ltp/lib/python3.10/site-packages/torchvision/transforms/functional.py:154: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at ../torch/csrc/utils/tensor_numpy.cpp:206.)
+  img = torch.from_numpy(pic.transpose((2, 0, 1))).contiguous()
+$HOME/anaconda3/envs/ltp/lib/python3.10/site-packages/torchvision/transforms/functional.py:154: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at ../torch/csrc/utils/tensor_numpy.cpp:206.)
+  img = torch.from_numpy(pic.transpose((2, 0, 1))).contiguous()
+$HOME/anaconda3/envs/ltp/lib/python3.10/site-packages/torchvision/transforms/functional.py:154: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at ../torch/csrc/utils/tensor_numpy.cpp:206.)
+  img = torch.from_numpy(pic.transpose((2, 0, 1))).contiguous()
+$HOME/anaconda3/envs/ltp/lib/python3.10/site-packages/torchvision/transforms/functional.py:154: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at ../torch/csrc/utils/tensor_numpy.cpp:206.)
+  img = torch.from_numpy(pic.transpose((2, 0, 1))).contiguous()
+$HOME/anaconda3/envs/ltp/lib/python3.10/site-packages/torchvision/transforms/functional.py:154: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at ../torch/csrc/utils/tensor_numpy.cpp:206.)
+  img = torch.from_numpy(pic.transpose((2, 0, 1))).contiguous()
+$HOME/anaconda3/envs/ltp/lib/python3.10/site-packages/torchvision/transforms/functional.py:154: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at ../torch/csrc/utils/tensor_numpy.cpp:206.)
+  img = torch.from_numpy(pic.transpose((2, 0, 1))).contiguous()
+$HOME/anaconda3/envs/ltp/lib/python3.10/site-packages/torchvision/transforms/functional.py:154: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at ../torch/csrc/utils/tensor_numpy.cpp:206.)
+  img = torch.from_numpy(pic.transpose((2, 0, 1))).contiguous()
+$HOME/anaconda3/envs/ltp/lib/python3.10/site-packages/torchvision/transforms/functional.py:154: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at ../torch/csrc/utils/tensor_numpy.cpp:206.)
+  img = torch.from_numpy(pic.transpose((2, 0, 1))).contiguous()
+$HOME/anaconda3/envs/ltp/lib/python3.10/site-packages/torchvision/transforms/functional.py:154: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at ../torch/csrc/utils/tensor_numpy.cpp:206.)
+  img = torch.from_numpy(pic.transpose((2, 0, 1))).contiguous()
+$HOME/anaconda3/envs/ltp/lib/python3.10/site-packages/torchvision/transforms/functional.py:154: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at ../torch/csrc/utils/tensor_numpy.cpp:206.)
+  img = torch.from_numpy(pic.transpose((2, 0, 1))).contiguous()
+$HOME/anaconda3/envs/ltp/lib/python3.10/site-packages/torch/functional.py:534: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at ../aten/src/ATen/native/TensorShape.cpp:3595.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+$HOME/anaconda3/envs/ltp/lib/python3.10/site-packages/torchvision/transforms/functional.py:154: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at ../torch/csrc/utils/tensor_numpy.cpp:206.)
+  img = torch.from_numpy(pic.transpose((2, 0, 1))).contiguous()
+$HOME/anaconda3/envs/ltp/lib/python3.10/site-packages/torchvision/transforms/functional.py:154: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at ../torch/csrc/utils/tensor_numpy.cpp:206.)
+  img = torch.from_numpy(pic.transpose((2, 0, 1))).contiguous()
+[12/05 09:29:14 d2.utils.events]:  eta: 1:59:36  iter: 2519  total_loss: 0.3524  loss_cls: 0.04167  loss_box_reg: 0.2009  loss_rpn_cls: 0.01907  loss_rpn_loc: 0.07503    time: 0.5765  last_time: 0.5746  data_time: 0.1031  last_data_time: 0.0339   lr: 0.01  max_mem: 16926M
+[12/05 09:29:26 d2.utils.events]:  eta: 1:58:26  iter: 2539  total_loss: 0.3275  loss_cls: 0.03647  loss_box_reg: 0.1814  loss_rpn_cls: 0.02486  loss_rpn_loc: 0.07344    time: 0.5765  last_time: 0.6125  data_time: 0.0601  last_data_time: 0.0991   lr: 0.01  max_mem: 16926M
+[12/05 09:29:38 d2.utils.events]:  eta: 1:59:23  iter: 2559  total_loss: 0.3328  loss_cls: 0.04175  loss_box_reg: 0.1961  loss_rpn_cls: 0.0227  loss_rpn_loc: 0.07205    time: 0.5774  last_time: 0.5802  data_time: 0.0696  last_data_time: 0.0834   lr: 0.01  max_mem: 16926M
+[12/05 09:29:50 d2.utils.events]:  eta: 1:59:01  iter: 2579  total_loss: 0.3227  loss_cls: 0.04307  loss_box_reg: 0.1799  loss_rpn_cls: 0.02322  loss_rpn_loc: 0.07852    time: 0.5761  last_time: 0.4859  data_time: 0.0727  last_data_time: 0.0501   lr: 0.01  max_mem: 16926M
+[12/05 09:30:01 d2.utils.events]:  eta: 1:58:19  iter: 2599  total_loss: 0.3337  loss_cls: 0.03879  loss_box_reg: 0.1933  loss_rpn_cls: 0.01803  loss_rpn_loc: 0.07358    time: 0.5756  last_time: 0.5581  data_time: 0.0672  last_data_time: 0.0515   lr: 0.01  max_mem: 16926M
+[12/05 09:30:13 d2.utils.events]:  eta: 1:58:25  iter: 2619  total_loss: 0.349  loss_cls: 0.04189  loss_box_reg: 0.2137  loss_rpn_cls: 0.02217  loss_rpn_loc: 0.07573    time: 0.5764  last_time: 0.5797  data_time: 0.0697  last_data_time: 0.0845   lr: 0.01  max_mem: 16926M
+[12/05 09:30:24 d2.utils.events]:  eta: 1:58:13  iter: 2639  total_loss: 0.3278  loss_cls: 0.03942  loss_box_reg: 0.1856  loss_rpn_cls: 0.02031  loss_rpn_loc: 0.07611    time: 0.5760  last_time: 0.5426  data_time: 0.0719  last_data_time: 0.0543   lr: 0.01  max_mem: 16926M
+[12/05 09:30:35 d2.utils.events]:  eta: 1:58:02  iter: 2659  total_loss: 0.3273  loss_cls: 0.04173  loss_box_reg: 0.1943  loss_rpn_cls: 0.01986  loss_rpn_loc: 0.06303    time: 0.5752  last_time: 0.5758  data_time: 0.0697  last_data_time: 0.0630   lr: 0.01  max_mem: 16926M
+[12/05 09:30:47 d2.utils.events]:  eta: 1:57:33  iter: 2679  total_loss: 0.3088  loss_cls: 0.03686  loss_box_reg: 0.1767  loss_rpn_cls: 0.0189  loss_rpn_loc: 0.07107    time: 0.5746  last_time: 0.5906  data_time: 0.0647  last_data_time: 0.0901   lr: 0.01  max_mem: 16926M
+[12/05 09:30:59 d2.utils.events]:  eta: 1:57:22  iter: 2699  total_loss: 0.3404  loss_cls: 0.04343  loss_box_reg: 0.1929  loss_rpn_cls: 0.02269  loss_rpn_loc: 0.07551    time: 0.5752  last_time: 0.5597  data_time: 0.0733  last_data_time: 0.0707   lr: 0.01  max_mem: 16926M
+[12/05 09:31:10 d2.utils.events]:  eta: 1:57:08  iter: 2719  total_loss: 0.326  loss_cls: 0.03695  loss_box_reg: 0.1931  loss_rpn_cls: 0.01856  loss_rpn_loc: 0.07117    time: 0.5743  last_time: 0.5273  data_time: 0.0577  last_data_time: 0.0270   lr: 0.01  max_mem: 16926M
+[12/05 09:31:21 d2.utils.events]:  eta: 1:56:55  iter: 2739  total_loss: 0.3342  loss_cls: 0.03982  loss_box_reg: 0.1922  loss_rpn_cls: 0.02144  loss_rpn_loc: 0.06604    time: 0.5735  last_time: 0.5833  data_time: 0.0622  last_data_time: 0.0500   lr: 0.01  max_mem: 16926M
+[12/05 09:31:33 d2.utils.events]:  eta: 1:56:45  iter: 2759  total_loss: 0.3072  loss_cls: 0.03639  loss_box_reg: 0.1826  loss_rpn_cls: 0.01856  loss_rpn_loc: 0.056    time: 0.5732  last_time: 0.6007  data_time: 0.0636  last_data_time: 0.0597   lr: 0.01  max_mem: 16926M
+[12/05 09:31:44 d2.utils.events]:  eta: 1:56:33  iter: 2779  total_loss: 0.3445  loss_cls: 0.0441  loss_box_reg: 0.1958  loss_rpn_cls: 0.01945  loss_rpn_loc: 0.07612    time: 0.5728  last_time: 0.5605  data_time: 0.0661  last_data_time: 0.0606   lr: 0.01  max_mem: 16926M
+[12/05 09:31:55 d2.utils.events]:  eta: 1:56:16  iter: 2799  total_loss: 0.368  loss_cls: 0.04127  loss_box_reg: 0.2054  loss_rpn_cls: 0.02152  loss_rpn_loc: 0.08275    time: 0.5721  last_time: 0.5622  data_time: 0.0666  last_data_time: 0.0796   lr: 0.01  max_mem: 16926M
+[12/05 09:32:06 d2.utils.events]:  eta: 1:55:57  iter: 2819  total_loss: 0.2977  loss_cls: 0.03585  loss_box_reg: 0.172  loss_rpn_cls: 0.01739  loss_rpn_loc: 0.06469    time: 0.5716  last_time: 0.6073  data_time: 0.0618  last_data_time: 0.0826   lr: 0.01  max_mem: 16926M
+[12/05 09:32:18 d2.utils.events]:  eta: 1:55:56  iter: 2839  total_loss: 0.3453  loss_cls: 0.04021  loss_box_reg: 0.2019  loss_rpn_cls: 0.02427  loss_rpn_loc: 0.08073    time: 0.5729  last_time: 0.5929  data_time: 0.0921  last_data_time: 0.1039   lr: 0.01  max_mem: 16926M
+[12/05 09:32:30 d2.utils.events]:  eta: 1:55:47  iter: 2859  total_loss: 0.3246  loss_cls: 0.03618  loss_box_reg: 0.1902  loss_rpn_cls: 0.02049  loss_rpn_loc: 0.0667    time: 0.5729  last_time: 0.5463  data_time: 0.0735  last_data_time: 0.0493   lr: 0.01  max_mem: 16926M
+[12/05 09:32:41 d2.utils.events]:  eta: 1:55:37  iter: 2879  total_loss: 0.331  loss_cls: 0.04202  loss_box_reg: 0.1913  loss_rpn_cls: 0.02183  loss_rpn_loc: 0.07608    time: 0.5731  last_time: 0.5593  data_time: 0.0767  last_data_time: 0.0432   lr: 0.01  max_mem: 16926M
+[12/05 09:32:53 d2.utils.events]:  eta: 1:55:28  iter: 2899  total_loss: 0.296  loss_cls: 0.0353  loss_box_reg: 0.1749  loss_rpn_cls: 0.01686  loss_rpn_loc: 0.0618    time: 0.5735  last_time: 0.5964  data_time: 0.0854  last_data_time: 0.1045   lr: 0.01  max_mem: 16926M
+[12/05 09:33:05 d2.utils.events]:  eta: 1:55:24  iter: 2919  total_loss: 0.3358  loss_cls: 0.04555  loss_box_reg: 0.1889  loss_rpn_cls: 0.01883  loss_rpn_loc: 0.07342    time: 0.5741  last_time: 0.5833  data_time: 0.0855  last_data_time: 0.0681   lr: 0.01  max_mem: 16926M
+[12/05 09:33:17 d2.utils.events]:  eta: 1:55:19  iter: 2939  total_loss: 0.3111  loss_cls: 0.03925  loss_box_reg: 0.1791  loss_rpn_cls: 0.0198  loss_rpn_loc: 0.07569    time: 0.5749  last_time: 0.5708  data_time: 0.0872  last_data_time: 0.0637   lr: 0.01  max_mem: 16926M
+[12/05 09:33:28 d2.utils.events]:  eta: 1:55:10  iter: 2959  total_loss: 0.3416  loss_cls: 0.04239  loss_box_reg: 0.2036  loss_rpn_cls: 0.01903  loss_rpn_loc: 0.06839    time: 0.5756  last_time: 0.5790  data_time: 0.0819  last_data_time: 0.0802   lr: 0.01  max_mem: 16926M
+[12/05 09:33:40 d2.utils.events]:  eta: 1:55:01  iter: 2979  total_loss: 0.2839  loss_cls: 0.03758  loss_box_reg: 0.1771  loss_rpn_cls: 0.02151  loss_rpn_loc: 0.06708    time: 0.5758  last_time: 0.6005  data_time: 0.0855  last_data_time: 0.0807   lr: 0.01  max_mem: 16926M
+[12/05 09:33:52 d2.utils.events]:  eta: 1:55:04  iter: 2999  total_loss: 0.3334  loss_cls: 0.03973  loss_box_reg: 0.1952  loss_rpn_cls: 0.01756  loss_rpn_loc: 0.07567    time: 0.5765  last_time: 0.5670  data_time: 0.0903  last_data_time: 0.0435   lr: 0.01  max_mem: 16926M
+[12/05 09:34:23 d2.utils.events]:  eta: 1:55:07  iter: 3019  total_loss: 3.44  loss_cls: 0.04855  loss_box_reg: 0.2111  loss_rpn_cls: 0.02494  loss_rpn_loc: 0.07925  loss_cls_pseudo: 0.05241  loss_box_reg_pseudo: 0.1795  loss_rpn_cls_pseudo: 0.04097  loss_rpn_loc_pseudo: 0.06252  loss_xs: 2.716  loss_plgjcl: 0    time: 0.6136  last_time: 1.5109  data_time: 0.0818  last_data_time: 0.0748   lr: 0.01  max_mem: 36651M
+[12/05 09:34:53 d2.utils.events]:  eta: 1:55:10  iter: 3039  total_loss: 3.479  loss_cls: 0.06303  loss_box_reg: 0.2006  loss_rpn_cls: 0.05944  loss_rpn_loc: 0.08772  loss_cls_pseudo: 0.05744  loss_box_reg_pseudo: 0.1757  loss_rpn_cls_pseudo: 0.08279  loss_rpn_loc_pseudo: 0.08172  loss_xs: 2.659  loss_plgjcl: 0.02548    time: 0.6479  last_time: 1.4845  data_time: 0.0798  last_data_time: 0.0451   lr: 0.01  max_mem: 36653M
+[12/05 09:35:25 d2.utils.events]:  eta: 1:55:22  iter: 3059  total_loss: 3.515  loss_cls: 0.07753  loss_box_reg: 0.2404  loss_rpn_cls: 0.0816  loss_rpn_loc: 0.1118  loss_cls_pseudo: 0.06232  loss_box_reg_pseudo: 0.1787  loss_rpn_cls_pseudo: 0.08919  loss_rpn_loc_pseudo: 0.08224  loss_xs: 2.531  loss_plgjcl: 0.03363    time: 0.6816  last_time: 1.6539  data_time: 0.0952  last_data_time: 0.0807   lr: 0.01  max_mem: 38332M
+[12/05 09:35:56 d2.utils.events]:  eta: 1:55:43  iter: 3079  total_loss: 3.33  loss_cls: 0.07598  loss_box_reg: 0.2377  loss_rpn_cls: 0.06552  loss_rpn_loc: 0.1199  loss_cls_pseudo: 0.06041  loss_box_reg_pseudo: 0.2042  loss_rpn_cls_pseudo: 0.06724  loss_rpn_loc_pseudo: 0.07579  loss_xs: 2.339  loss_plgjcl: 0.04053    time: 0.7118  last_time: 1.5539  data_time: 0.0978  last_data_time: 0.0895   lr: 0.01  max_mem: 38332M
+[12/05 09:36:27 d2.utils.events]:  eta: 1:55:42  iter: 3099  total_loss: 3.124  loss_cls: 0.07033  loss_box_reg: 0.2495  loss_rpn_cls: 0.06369  loss_rpn_loc: 0.1018  loss_cls_pseudo: 0.05728  loss_box_reg_pseudo: 0.202  loss_rpn_cls_pseudo: 0.09569  loss_rpn_loc_pseudo: 0.09057  loss_xs: 2.145  loss_plgjcl: 0.04656    time: 0.7402  last_time: 1.5337  data_time: 0.0951  last_data_time: 0.1139   lr: 0.01  max_mem: 38332M
+Exception during training:
+Traceback (most recent call last):
+  File "$ROOT/msdet/det/ubteacher/engine/trainer.py", line 393, in train_loop
+    self.run_step_full_semisup()
+  File "$ROOT/msdet/det/ubteacher/engine/plgjcl_trainer.py", line 280, in run_step_full_semisup
+    loss_dict, record_dict = self._micro_losses(data, burn)
+  File "$ROOT/msdet/det/ubteacher/engine/plgjcl_trainer_v2.py", line 98, in _micro_losses
+    record_all_label_data, _, _, _ = self.model(label_data_q + label_data_k, branch="supervised")
+  File "$HOME/anaconda3/envs/ltp/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "$HOME/anaconda3/envs/ltp/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1747, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "$ROOT/msdet/det/ubteacher/modeling/meta_arch/rcnn.py", line 64, in forward
+    proposals_rpn, proposal_losses = self.proposal_generator(
+  File "$HOME/anaconda3/envs/ltp/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "$HOME/anaconda3/envs/ltp/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1747, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "$ROOT/msdet/det/ubteacher/modeling/proposal_generator/rpn.py", line 52, in forward
+    proposals = self.predict_proposals(
+  File "$ROOT/msdet/detectron2/modeling/proposal_generator/rpn.py", line 503, in predict_proposals
+    return find_top_rpn_proposals(
+  File "$ROOT/msdet/detectron2/modeling/proposal_generator/proposal_utils.py", line 108, in find_top_rpn_proposals
+    raise FloatingPointError(
+FloatingPointError: Predicted boxes or scores contain Inf/NaN. Training has diverged.
+[12/05 09:36:33 d2.engine.hooks]: Overall training speed: 601 iterations in 0:07:27 (0.7452 s / it)
+[12/05 09:36:33 d2.engine.hooks]: Total training time: 0:07:28 (0:00:00 on hooks)
+[12/05 09:36:33 d2.utils.events]:  eta: 1:55:40  iter: 3103  total_loss: 3.206  loss_cls: 0.07558  loss_box_reg: 0.2495  loss_rpn_cls: 0.08149  loss_rpn_loc: 0.1082  loss_cls_pseudo: 0.06107  loss_box_reg_pseudo: 0.202  loss_rpn_cls_pseudo: 0.1123  loss_rpn_loc_pseudo: 0.09374  loss_xs: 2.145  loss_plgjcl: 0.04775    time: 0.7444  last_time: 1.4609  data_time: 0.0967  last_data_time: 0.1292   lr: 0.01  max_mem: 38332M
+Traceback (most recent call last):
+  File "$ROOT/msdet/det/train_net.py", line 83, in <module>
+    launch(
+  File "$ROOT/msdet/detectron2/engine/launch.py", line 84, in launch
+    main_func(*args)
+  File "$ROOT/msdet/det/train_net.py", line 76, in main
+    return trainer.train()
+  File "$ROOT/msdet/det/ubteacher/engine/plgjcl_trainer.py", line 126, in train
+    self.train_loop(self.start_iter, self.max_iter)
+  File "$ROOT/msdet/det/ubteacher/engine/trainer.py", line 393, in train_loop
+    self.run_step_full_semisup()
+  File "$ROOT/msdet/det/ubteacher/engine/plgjcl_trainer.py", line 280, in run_step_full_semisup
+    loss_dict, record_dict = self._micro_losses(data, burn)
+  File "$ROOT/msdet/det/ubteacher/engine/plgjcl_trainer_v2.py", line 98, in _micro_losses
+    record_all_label_data, _, _, _ = self.model(label_data_q + label_data_k, branch="supervised")
+  File "$HOME/anaconda3/envs/ltp/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "$HOME/anaconda3/envs/ltp/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1747, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "$ROOT/msdet/det/ubteacher/modeling/meta_arch/rcnn.py", line 64, in forward
+    proposals_rpn, proposal_losses = self.proposal_generator(
+  File "$HOME/anaconda3/envs/ltp/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "$HOME/anaconda3/envs/ltp/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1747, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "$ROOT/msdet/det/ubteacher/modeling/proposal_generator/rpn.py", line 52, in forward
+    proposals = self.predict_proposals(
+  File "$ROOT/msdet/detectron2/modeling/proposal_generator/rpn.py", line 503, in predict_proposals
+    return find_top_rpn_proposals(
+  File "$ROOT/msdet/detectron2/modeling/proposal_generator/proposal_utils.py", line 108, in find_top_rpn_proposals
+    raise FloatingPointError(
+FloatingPointError: Predicted boxes or scores contain Inf/NaN. Training has diverged.

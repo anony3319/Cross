@@ -1,0 +1,11 @@
+# AODRaw: Unbiased Teacher + PLGJCL-clean (added). Identical to aodraw_ubteacher.yaml except the PLGJCL block.
+# PLGJCL settings follow the best segmentation run (clean_183): ground-truth boxes only, hard negative mining
+# on, weight faded (cosine) over the whole run and capped at 0.2 x the detection losses.
+_BASE_: "aodraw_ubteacher.yaml"
+PLGJCL:
+  ENABLED: True
+  CLEAN: True
+  HNM_ENABLED: True
+  FADE_END: 1.0
+  WEIGHT_RATIO: 0.2
+  RAMPUP_ITERS: 1000

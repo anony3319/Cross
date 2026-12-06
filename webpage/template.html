@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Your Second Camera</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE  a research project page for reviewers and colleagues: exact, calm, every claim traceable to a log
+   IDEA   a dual-sensor night camera viewer: wipe, lens or flicker between the baseline and CroSS on real held-out test frames
+   PICTURE the comparison viewer, full width, with the per-frame difference strip as its timeline
+   COLOUR night ground #080b10 in both themes; thermal orange #ff8a1f = CroSS; cool cyan #4cc3ff = baseline
+   TYPE   Space Grotesk 600 headings, Inter text; LAYOUT title + key numbers, viewer, then method, results, code */
+:root{color-scheme:dark;--bg:#080b10;--panel:#10151d;--panel2:#151b25;--line:#232b37;--ink:#e9eef4;--mute:#9aa6b5;--ours:#ff8a1f;--base:#4cc3ff}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}html{scroll-padding-top:64px;scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,4.8vw,52px);font-weight:600}h2{font-size:clamp(26px,2.8vw,36px);font-weight:600}h3{font-size:19px;font-weight:600}
+p{margin:0}a{color:var(--ours)}b{font-weight:600}
+.band{padding:clamp(28px,4vw,60px) max(5vw,16px);border-top:1px solid var(--line)}.wrap{max-width:1240px;margin:0 auto}
+.sub{color:var(--mute);margin-top:10px;max-width:72ch}
+.card{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:18px}
+.card>p{color:var(--mute);margin-top:8px;font-size:15px}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,2.4vw,28px);align-items:start}
+.seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{font:500 14px Inter,sans-serif;color:var(--mute);background:transparent;border:0;padding:0 12px;min-height:40px;cursor:pointer}
+.seg button[aria-pressed=true]{background:#1f2936;color:var(--ink)}
+button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--ours);outline-offset:-2px}
+[hidden]{display:none!important}
+@media(max-width:900px){.grid2{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style></head><body>
+
+<style>
+.top{position:sticky;top:0;z-index:5;background:#080b10e8;backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;gap:4px 18px;align-items:center;overflow-x:auto;padding:10px max(5vw,16px);white-space:nowrap}
+.top a{color:var(--mute);text-decoration:none;font-size:14px;flex:none;padding:6px 0}.top a:hover{color:var(--ink)}.top .brand{color:var(--ours);font:600 16px "Space Grotesk",sans-serif;margin-right:8px}
+@media(max-width:900px){.top{position:static}}
+</style>
+<nav class="top"><div class="wrap"><a class="brand" href="#">CroSS</a><a href="#viewer">Test frames</a><a href="#video">Video</a><a href="#method">Method</a><a href="#results">Results</a><a href="#reproduce">Code and logs</a></div></nav>
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:end}
+.lede{color:var(--mute);margin-top:14px;max-width:62ch}.lede b{color:var(--ink)}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:8px;color:var(--ink);text-decoration:none;font-weight:500;background:var(--panel)}
+.btn:hover{border-color:var(--ours)}.btn.main{background:var(--ours);border-color:var(--ours);color:#170b00}
+.nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.num{background:var(--panel);padding:16px 18px}
+.num b{display:block;font:600 clamp(28px,3.2vw,40px)/1 "Space Grotesk",sans-serif;color:var(--ours);white-space:nowrap}
+.num span{display:block;color:var(--mute);font-size:13.5px;margin-top:7px}
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="band" style="border-top:0"><div class="wrap hero">
+  <div>
+    <h1>Your second camera is a free teacher</h1>
+    <p class="lede"><b>CroSS</b> (Cross-Sensor Supervision) lets a robot's visible and infrared cameras supervise each other during semi-supervised training. It is, to our knowledge, the first semi-supervised method in which each camera's features learn to predict the other camera's at every aligned location, and one objective serves both segmentation and detection. Added to UniMatch, UniMatch V2 and Unbiased Teacher, it improves every setting we evaluate, and the network the robot runs is exactly the framework's own.</p>
+    <div class="links"><a class="btn main" href="#video">Watch the video</a><a class="btn" href="#reproduce">Code and logs</a><a class="btn" href="#cite">BibTeX</a></div>
+  </div>
+  <div class="nums" id="nums"></div>
+</div></header>
+
+<style>
+.viewer{border:1px solid var(--line);border-radius:14px;background:#000;overflow:hidden}
+.osd{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 12px;background:var(--panel);border-bottom:1px solid var(--line)}
+.osd .sp{flex:1}
+.stage{position:relative;aspect-ratio:4/3;max-height:74vh;margin:0 auto;touch-action:none;user-select:none;cursor:ew-resize;background:#000}
+.stage.lens{cursor:none}.stage.flick,.stage.side{cursor:default}
+.stage.side{aspect-ratio:8/3}
+.stage>video{position:absolute;top:0;height:100%;width:100%;left:0;object-fit:contain}
+.stage.side>video.a{width:50%}.stage.side>video.b{left:50%;width:50%;clip-path:none!important}
+.stage>video.b{clip-path:inset(0 0 0 var(--x,50%))}
+.stage.lens>video.b{clip-path:circle(var(--r,120px) at var(--lx,50%) var(--ly,50%))}
+.stage.flick>video.b{clip-path:none}.stage.flick.off>video.b{opacity:0}
+.handle{position:absolute;top:0;bottom:0;left:var(--x,50%);width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 0 1px #0006;pointer-events:none}
+.handle::after{content:"";position:absolute;top:50%;left:50%;width:36px;height:36px;margin:-18px 0 0 -18px;border-radius:50%;background:#fff;box-shadow:0 2px 12px #0009}
+.handle::before{content:"\2194";position:absolute;top:50%;left:50%;transform:translate(-50%,-54%);z-index:1;color:#111;font:700 17px Inter,sans-serif}
+.ring{position:absolute;left:var(--lx,50%);top:var(--ly,50%);width:calc(2*var(--r,120px));height:calc(2*var(--r,120px));transform:translate(-50%,-50%);border:2px solid var(--ours);border-radius:50%;box-shadow:0 0 0 1px #0008,0 0 30px #ff8a1f55;pointer-events:none}
+.stage:not(.wipe) .handle,.stage:not(.lens) .ring{display:none}
+.tag{position:absolute;top:10px;padding:4px 10px;border-radius:6px;font:600 13.5px Inter,sans-serif;background:#000b;pointer-events:none;white-space:nowrap}
+.tag.l{left:10px;color:var(--base)}.tag.r{right:10px;color:var(--ours)}
+.stage.side .tag.r{right:10px}.stage.flick .tag.r,.stage.flick .tag.l{transition:opacity .1s}.stage.flick.off .tag.r{opacity:.25}.stage.flick:not(.off) .tag.l{opacity:.25}
+.peek{position:absolute;right:10px;bottom:10px;width:24%;border:1px solid #fff5;border-radius:6px;overflow:hidden;background:#000;pointer-events:none}
+.stage.side .peek{display:none}
+.peek video{display:block;width:100%;height:auto}.peek span{position:absolute;left:6px;top:3px;font:600 11.5px Inter,sans-serif;color:#fff;text-shadow:0 1px 2px #000}
+.trace{position:relative;height:78px;background:var(--panel);border-top:1px solid var(--line);cursor:pointer}
+.trace svg{position:absolute;inset:0;width:100%;height:100%}
+.tip{position:absolute;bottom:calc(100% + 6px);transform:translateX(-50%);background:#000e;border:1px solid var(--line);border-radius:6px;padding:4px 8px;font-size:12.5px;white-space:nowrap;pointer-events:none}
+.ctl{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;padding:10px 12px;background:var(--panel);border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+.ctl .grp{display:flex;gap:6px;align-items:center}
+.ib{font:600 14px Inter,sans-serif;color:var(--ink);background:#1d2632;border:1px solid var(--line);border-radius:8px;min-height:40px;min-width:44px;padding:0 12px;cursor:pointer}
+.ib:hover{border-color:var(--ours)}
+.read{font-variant-numeric:tabular-nums;white-space:nowrap}.read b{font:600 18px "Space Grotesk",sans-serif}
+.read .a{color:var(--base)}.read .b{color:var(--ours)}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;padding:10px 12px;background:var(--panel);border-top:1px solid var(--line);font-size:13px;color:var(--mute)}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.hint{color:var(--mute);font-size:14px;margin-top:12px;max-width:90ch}
+kbd{font:12px ui-monospace,Menlo,monospace;border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:0 5px;color:var(--ink)}
+@media(max-width:700px){.stage.side{aspect-ratio:4/3}.stage.side>video.a,.stage.side>video.b{width:100%;height:50%;left:0}.stage.side>video.b{top:50%;left:0}.peek{width:34%}.osd .sp{display:none}}
+</style>
+<section class="band" id="viewer" style="border-top:0;padding-top:0"><div class="wrap">
+  <div class="viewer" id="vw">
+    <div class="osd">
+      <div class="seg" id="demoSel" role="group" aria-label="Task"></div>
+      <span class="sp"></span>
+      <div class="seg" id="modeSel" role="group" aria-label="Comparison mode"></div>
+      <div class="seg" id="leftSel" role="group" aria-label="Reference"></div>
+    </div>
+    <div class="stage wipe" id="stage" tabindex="0" aria-label="Comparison of baseline and CroSS predictions"><p style="color:var(--mute);text-align:center;padding:80px 20px;margin:0">Loading the held-out test videos…</p></div>
+    <div class="trace" id="trace" aria-label="Per-frame difference, CroSS minus baseline. Click to jump."></div>
+    <div class="ctl">
+      <div class="grp"><button class="ib" id="prev" aria-label="Previous frame">&#8249;</button><button class="ib" id="play" style="min-width:76px">Pause</button><button class="ib" id="next" aria-label="Next frame">&#8250;</button><button class="ib" id="spd" aria-label="Playback speed">1&times;</button><button class="ib" id="fs" aria-label="Full screen">&#x26F6;</button></div>
+      <span class="read" id="read"></span>
+      <span id="sum" style="flex:1 1 280px"></span>
+    </div>
+    <div class="legend" id="legend"></div>
+  </div>
+  <p class="hint">Every frame is from the held-out test set, never used for training or model selection; predictions come from the reported final models. <b>Wipe</b>: drag across the frame. <b>Lens</b>: move over the frame to see CroSS inside the circle (scroll to resize). <b>Flicker</b>: alternates the two models in place, which makes small differences jump out. Keys: <kbd>Space</kbd> play, <kbd>&larr;</kbd><kbd>&rarr;</kbd> step a frame, <kbd>1</kbd>–<kbd>4</kbd> modes. <span id="clipnote"></span></p>
+</div></section>
+
+<style>.vgrid{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);align-items:center}@media(max-width:900px){.vgrid{grid-template-columns:minmax(0,1fr)}}.vid{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#000}.vid video{display:block;width:100%;height:auto}</style>
+<section class="band" id="video"><div class="wrap grid2 vgrid">
+  <div class="vid"><video controls preload="metadata" playsinline poster="media/poster.jpg" src="media/video.mp4"></video></div>
+  <div><h2>Watch the video</h2><p class="sub">A short tour of CroSS: why a robot's second camera is a free teacher, how the two training terms work, and the baseline and CroSS compared on held-out test frames for segmentation and detection.</p></div>
+</div></section>
+
+<style>
+.mfig{background:#fff;border-radius:12px;padding:clamp(8px,1.5vw,16px);margin-top:22px}.mfig img{display:block;width:100%;height:auto}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:18px}
+.steps .card h3 span{color:var(--ours);margin-right:8px}
+@media(max-width:900px){.steps{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="method"><div class="wrap">
+  <h2>Each camera supervises the other</h2>
+  <p class="sub">Semi-supervised frameworks treat a registered visible–infrared pair as one stacked input and learn from unlabelled pairs only through the network's own pseudo-labels. CroSS adds a dense, label-free target from the other camera, at every aligned location of every unlabelled pair, through two loss terms that exist only during training.</p>
+  <div class="mfig"><img src="media/method.webp" alt="Overview of CroSS: cross-sensor prediction between the two cameras, class-level contrast with class queues, and the unchanged deployed network" width="2400" height="919"></div>
+  <div class="steps">
+    <div class="card"><h3><span>1</span>Cross-sensor prediction</h3><p>At every aligned cell, a small predictor maps the student's features of one camera to the EMA teacher's features of the other camera. It needs no labels and no negatives, and a variance hinge prevents collapse. It uses every unlabelled pair, including pixels that pseudo-labelling discards.</p></div>
+    <div class="card"><h3><span>2</span>Class-level contrast</h3><p>Pseudo-labelled regions (segmentation) or RoI features (detection) are pulled towards Gaussian summaries of teacher-verified class keys, with hard negatives mined between similar classes and self-adaptive size thresholds that keep small classes represented.</p></div>
+    <div class="card"><h3><span>3</span>Nothing changes at test time</h3><p>Both training heads are discarded, so the deployed networks keep their size and speed: 68.0&nbsp;M parameters for UniMatch, 24.0&nbsp;M for UniMatch V2 and 52.5&nbsp;M for Unbiased Teacher.</p></div>
+  </div>
+</div></section>
+
+<style>
+.rows{display:grid;gap:12px;margin-top:14px}
+.row{display:grid;grid-template-columns:minmax(0,10.5em) minmax(0,1fr) 4.2em;gap:10px;align-items:center;font-size:14px}
+.row em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bar{position:relative;height:26px;background:#0b1017;border-radius:4px}
+.bar i{position:absolute;left:0;border-radius:3px}.bar i.a{top:3px;height:9px;background:var(--base)}.bar i.b{top:14px;height:9px;background:var(--ours)}
+.bar i.one{top:3px;height:20px}
+.bar .ref{position:absolute;top:-4px;bottom:-4px;width:0;border-left:2px dashed #fff8}
+.bar .mid{position:absolute;top:0;bottom:0;left:50%;width:1px;background:#ffffff40}
+.bar small{position:absolute;right:6px;top:4px;font-size:12px;color:var(--ink);font-variant-numeric:tabular-nums}
+.cardhead{display:flex;flex-wrap:wrap;gap:8px 12px;justify-content:space-between;align-items:center}
+.axis{display:flex;justify-content:space-between;font-size:12px;color:var(--mute);margin:6px 0 0 calc(10.5em + 10px);margin-right:calc(4.2em + 10px)}
+.key{display:flex;gap:16px;flex-wrap:wrap;color:var(--mute);font-size:13.5px;margin-top:12px}
+.key i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+table{width:100%;border-collapse:collapse;font-size:14.5px;margin-top:12px}
+th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums}
+th:first-child,td:first-child{text-align:left}th{color:var(--mute);font-weight:500}
+tr.ours td{background:#ff8a1f14}td.up{color:var(--ours)}td.dn{color:var(--base)}
+.pill{display:inline-block;font-size:12px;padding:1px 8px;border-radius:99px;border:1px solid var(--line);color:var(--mute)}
+@media(max-width:600px){.row{grid-template-columns:minmax(0,7em) minmax(0,1fr) 3.8em}.axis{margin-left:calc(7em + 10px);margin-right:calc(3.8em + 10px)}table{font-size:13px}}
+</style>
+<section class="band" id="results"><div class="wrap">
+  <h2>Gains in every setting</h2>
+  <p class="sub">Held-out test sets, mean of two labelled splits. Each comparison uses the same framework, data, schedule and labelled split; only the training objective differs.</p>
+  <div class="grid2" style="margin-top:24px">
+    <div class="card"><div class="cardhead"><h3>FMB segmentation, mIoU</h3></div><div class="rows" id="segRows"></div><div class="axis" id="segAxis"></div>
+      <div class="key"><span><i style="background:var(--base)"></i>baseline</span><span><i style="background:var(--ours)"></i>+ CroSS</span><span><i style="border:1px dashed #fff8;background:none"></i>fully supervised DeepLabV3+ (R-101), all labels</span></div></div>
+    <div class="card"><div class="cardhead"><h3>M3FD detection, 10% labels</h3><div class="seg" id="detMet"></div><div class="seg" id="detSplit"></div></div><div class="rows" id="detRows"></div><div class="axis" id="detAxis"></div>
+      <p>Unbiased Teacher: mean of an independent run (A) and a control (B) per split. CroSS: two runs on split 0, one on split 1.</p></div>
+    <div class="card"><h3>CroSS wins every comparison</h3><table id="pairs"></table><p>CroSS is better than Unbiased Teacher in every comparison, in both AP and AP<sub>50</sub>; three of them start from the same burn-in checkpoint.</p></div>
+    <div class="card"><div class="cardhead"><h3>Largest per-class gains</h3><div class="seg" id="clsSel"></div></div><div class="rows" id="clsRows"></div><p id="clsNote"></p></div>
+    <div class="card"><h3>Contribution of each term</h3><table id="abl"></table><p>UniMatch, both sensors, mean of two splits. Each term improves UniMatch on its own. Cross-sensor prediction is the most label-efficient part (+0.83 mIoU at 5% labels), and the full combination is best at 10%.</p></div>
+    <div class="card"><h3>Design choices for detection</h3><div class="rows" id="varRows"></div><p>M3FD split 0 (test), AP<sub>50</sub>, all from the same burn-in checkpoint. Dashed: the Unbiased Teacher control from that checkpoint. The final design is the best, 1.42 AP<sub>50</sub> above the control.</p></div>
+    <div class="card"><h3>Fewer false alarms</h3><div class="rows" id="fpRows"></div><p id="fpNote"></p></div>
+    <div class="card"><h3>Strongest in the dark</h3><div class="rows" id="darkRows"></div><p>Gain of CroSS under normal light and with the visible image darkened to 25% at test time; the darker the scene, the more the second camera helps. Both rows of a pair come from the same re-evaluation of the final models (detection: mean over the run-level comparisons), so the normal-light values differ slightly from the table means.</p></div>
+  </div>
+  <div class="card" style="margin-top:24px"><h3>Held-out test frames, side by side</h3><p>Visible, infrared, baseline, CroSS and ground truth; UniMatch V2 (top three rows) and Unbiased Teacher (bottom two), split 1.</p><img src="media/fig_qual.webp" alt="Qualitative comparison on test frames by day and by night" style="width:100%;height:auto;border-radius:8px;margin-top:12px;background:#fff" width="1074" height="823"></div>
+</div></section>
+
+<section class="band" id="reproduce"><div class="wrap">
+  <div><h2>Code, data splits and logs</h2>
+    <p class="sub">The release holds the code for all three frameworks and, for every reported run, its configuration, full training log and single test evaluation, plus every development run.</p>
+    <ul class="plain">
+      <li>Whole blocks of consecutive frames held out: on M3FD with guard frames (nearest training frame 11 frames from any test frame), on FMB the official test segments plus validation segments cut the same way.</li>
+      <li>Validation for every decision; the test set evaluated once per run, on the final model.</li>
+      <li>Run-level detection comparisons, three of them from a shared burn-in checkpoint.</li>
+      <li>Exact environments, data splits, commands for every table, and a script that recomputes every number of the paper.</li>
+          </ul></div>
+</div></section>
+
+<section class="band" id="cite"><div class="wrap"><div class="cardhead"><h2>BibTeX</h2><button class="ib" data-copy="bib">Copy</button></div>
+<pre id="bib">@article{cross2026,
+  title   = {Your Second Camera Is a Free Teacher: Label-Efficient Cross-Sensor Robot Perception},
+  author  = {Anonymous},
+  journal = {Under review at IEEE Robotics and Automation Letters},
+  year    = {2026}
+}</pre></div></section>
+
+<footer class="band" style="color:var(--mute);font-size:13.5px"><div class="wrap">Authors and affiliations withheld for double-anonymous review. Data: FMB (Liu et al., ICCV 2023) and M3FD (Liu et al., CVPR 2022). Frameworks: UniMatch, UniMatch V2, Unbiased Teacher (Detectron2), MixPL. All videos show offline predictions of the reported final models on held-out test frames.</div></footer>
+
+<script>
+{
+const D = /*DATA*/null;
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const mean = a => a.reduce((x, y) => x + y, 0) / a.length;
+const f2 = v => v.toFixed(2), sgn = v => Math.abs(v) < 0.005 ? '0.00' : (v > 0 ? '+' : '−') + Math.abs(v).toFixed(2);
+const segBtns = (el, items, val, on) => { el.innerHTML = items.map(([k, l]) => `<button type="button" data-k="${esc(k)}" aria-pressed="${k === val}">${l}</button>`).join('');
+  el.querySelectorAll('button').forEach(b => b.onclick = () => on(b.dataset.k)); };
+const S = D.seg, U = D.det.UT, P = D.det.PLGJCL, X = D.det.MixPL;
+const fpa = D.fp.det_s0.fp_a + D.fp.det_s1.fp_a, fpb = D.fp.det_s0.fp_b + D.fp.det_s1.fp_b;
+
+$('#nums').innerHTML = [[sgn(mean(S.vtwo.ours) - mean(S.vtwo.base)), 'mIoU on FMB, UniMatch V2, 10% labels'],
+  [sgn(P.mean.AP50 - U.mean.AP50), 'AP<sub>50</sub> on M3FD, Unbiased Teacher'],
+  ['−' + Math.round(100 * (fpa - fpb) / fpa) + '%', 'confident false positives (score ≥ 0.5)'], ['0 ms', 'added at inference, same network']]
+  .map(([b, s]) => `<div class="num"><b>${b}</b><span>${s}</span></div>`).join('');
+
+// ---------- results: segmentation
+const pct = (v, lo, hi) => Math.max(0, Math.min(100, (v - lo) / (hi - lo) * 100));
+const axis = (el, lo, hi, n) => el.innerHTML = Array.from({length: n + 1}, (_, i) => `<span>${(lo + (hi - lo) * i / n).toFixed(0)}</span>`).join('');
+const drawSeg = () => { const lo = 40, hi = 70, pick = a => mean(a);
+  const R = [['UniMatch, 5%', S.vfive], ['UniMatch, 10%', S.vten], ['UniMatch V2, 10%', S.vtwo]];
+  $('#segRows').innerHTML = R.map(([n, r]) => { const a = pick(r.base), b = pick(r.ours);
+    return `<div class="row"><span>${n}<br><small style="color:var(--mute);font-variant-numeric:tabular-nums">${f2(a)} → ${f2(b)}</small></span><div class="bar"><i class="a" style="width:${pct(a, lo, hi)}%"></i><i class="b" style="width:${pct(b, lo, hi)}%"></i><span class="ref" style="left:${pct(D.sup, lo, hi)}%"></span></div><em style="color:${b > a ? 'var(--ours)' : 'var(--base)'}">${sgn(b - a)}</em></div>`; }).join('');
+  axis($('#segAxis'), lo, hi, 3); };
+drawSeg();
+
+// ---------- results: detection
+let detM = 'AP50', detSp = 'mean';
+const drawDet = () => { const lo = detM === 'AP50' ? 25 : 10, hi = detM === 'AP50' ? 45 : 25, sp = detSp;
+  const R = [['MixPL', X[sp][detM], 'var(--mute)'], ['Unbiased Teacher', U[sp][detM], 'var(--base)'], ['+ CroSS', P[sp][detM], 'var(--ours)']];
+  $('#detRows').innerHTML = R.map(([n, v, c]) => `<div class="row"><span>${n}</span><div class="bar"><i class="one" style="width:${pct(v, lo, hi)}%;background:${c}"></i></div><em>${f2(v)}</em></div>`).join('');
+  axis($('#detAxis'), lo, hi, 4);
+  segBtns($('#detMet'), [['AP50', 'AP<sub>50</sub>'], ['AP', 'AP']], detM, k => { detM = k; drawDet(); });
+  segBtns($('#detSplit'), [['mean', 'Mean'], ['s0', 'Split 0'], ['s1', 'Split 1']], detSp, k => { detSp = k; drawDet(); }); };
+drawDet();
+
+const PR = D.det.pairs, PN = [['s0 fullut-vs-UTlocked', '0', 'UT run A', true], ['s0 full-vs-twin', '0', 'UT run B (control)', true],
+  ['s1 full-vs-UT', '1', 'UT run A', false], ['s1 full-vs-twin', '1', 'UT run B (control)', true]];
+$('#pairs').innerHTML = '<tr><th>Split</th><th>compared with</th><th>shared burn-in</th><th>ΔAP</th><th>ΔAP<sub>50</sub></th></tr>' +
+  PN.map(([k, s, w, sh]) => `<tr><td>${s}</td><td style="text-align:left">${w}</td><td>${sh ? '✓' : '—'}</td><td class="up">${sgn(PR[k].AP)}</td><td class="up">${sgn(PR[k].AP50)}</td></tr>`).join('');
+
+// ---------- per class
+let clsK = 'v2';
+const drawCls = () => { let names, d, unit;
+  if (clsK === 'det') { names = D.detclass.names; d = names.map((_, i) => D.detclass.ours[i] - D.detclass.base[i]); unit = 'AP'; }
+  else { names = D.segclass.names; d = names.map((_, i) => D.segclass[clsK + '_ours'][i] - D.segclass[clsK + '_base'][i]); unit = 'IoU'; }
+  const top = names.map((n, i) => [n, d[i]]).filter(([, v]) => v >= 0.05).sort((a, b) => b[1] - a[1]).slice(0, 6), m = Math.max(...top.map(t => t[1]), 1);
+  $('#clsRows').innerHTML = top.map(([n, v]) => `<div class="row" style="gap:8px"><span>${esc(n)}</span><div class="bar" style="height:16px"><i style="top:2px;height:12px;left:0;width:${v / m * 100}%;background:var(--ours)"></i></div><em>+${v.toFixed(1)}</em></div>`).join('');
+  $('#clsRows').style.gap = '6px';
+  $('#clsNote').textContent = clsK === 'det' ? 'Per-class AP gain on M3FD, mean of two splits: trucks benefit most.' :
+    `Per-class ${unit} gain on FMB, mean of two splits. ${clsK === 'v2' ? 'Large vehicles benefit most: +8.4 IoU for truck and +8.8 for bus.' : 'Sidewalk, person and pole benefit most.'}`;
+  segBtns($('#clsSel'), [['v2', 'UniMatch V2'], ['v1', 'UniMatch'], ['det', 'Detection']], clsK, k => { clsK = k; drawCls(); }); };
+drawCls();
+
+// ---------- ablation, variants, fp, wins
+const A = D.abl, ab = [['UniMatch baseline', 'base'], ['+ class-level contrast', 'cls'], ['+ cross-sensor prediction', 'xs'], ['+ both terms (CroSS)', 'both']];
+const best = k => Math.max(...ab.map(([, t]) => +A['abl' + t + k].toFixed(2)));
+$('#abl').innerHTML = '<tr><th></th><th>5% labels</th><th>10% labels</th></tr>' + ab.map(([n, t]) => `<tr class="${t === 'both' ? 'ours' : ''}"><td>${n}</td>` +
+  ['five', 'ten'].map(k => { const v = A['abl' + t + k], g = v - A['ablbase' + k]; return `<td>${+v.toFixed(2) === best(k) ? '<b>' + f2(v) + '</b>' : f2(v)}${t === 'base' ? '' : ` <span style="color:var(--ours);font-size:12px">(${sgn(g)})</span>`}</td>`; }).join('') + '</tr>').join('');
+const V = D.var, ctl = V.m3fd_v2pseudo_ctl_p10_s0.AP50, VR = [['CroSS (final)', 'full'], ['class term capped at 0.10', 'fullc10'], ['scale-specific queues', 'fullsc'], ['size target Λ = 0.5', 'fullL5'], ['class term detached', 'fulldh']];
+$('#varRows').innerHTML = VR.map(([n, k]) => { const v = V['m3fd_v2pseudo_' + k + '_p10_s0'].AP50;
+  return `<div class="row"><span>${n}</span><div class="bar"><i class="one" style="width:${pct(v, 37, 42)}%;background:${k === 'full' ? 'var(--ours)' : '#5b6676'}"></i><span class="ref" style="left:${pct(ctl, 37, 42)}%"></span></div><em>${f2(v)}</em></div>`; }).join('');
+$('#fpRows').innerHTML = [['Split 0', D.fp.det_s0], ['Split 1', D.fp.det_s1]].map(([n, f]) => `<div class="row"><span>${n}</span><div class="bar"><i class="a" style="width:${f.fp_a / 34}%"></i><i class="b" style="width:${f.fp_b / 34}%"></i></div><em>−${f.fp_a - f.fp_b}</em></div>`).join('');
+$('#fpNote').textContent = `False positives with score ≥ 0.5 on the 800 M3FD test images, CroSS against Unbiased Teacher run A: ${fpa.toLocaleString('en')} → ${fpb.toLocaleString('en')} (−${Math.round(100 * (fpa - fpb) / fpa)}%), while matching almost exactly as many objects (${(D.fp.det_s0.tp_a + D.fp.det_s1.tp_a).toLocaleString('en')} vs ${(D.fp.det_s0.tp_b + D.fp.det_s1.tp_b).toLocaleString('en')}).`;
+{ const RB = D.robust, g2 = k => RB.seg_v2[k][1] - RB.seg_v2[k][0], gd = k => RB.det_delta[k + '|AP50'];
+  const DR = [['UniMatch V2, normal', g2('full'), 'mIoU', '#5b6676'], ['UniMatch V2, low light', g2('dark'), 'mIoU', 'var(--ours)'], ['Detection, normal', gd('clean'), 'AP<sub>50</sub>', '#5b6676'], ['Detection, low light', gd('vis_dark'), 'AP<sub>50</sub>', 'var(--ours)']];
+  $('#darkRows').innerHTML = DR.map(([n, v, u, c]) => `<div class="row"><span>${n}</span><div class="bar"><i class="one" style="width:${v / 1.6 * 100}%;background:${c}"></i></div><em>+${v.toFixed(2)}</em></div>`).join(''); }
+
+document.querySelectorAll('[data-copy]').forEach(b => b.onclick = () => { const t = $('#' + b.dataset.copy).textContent;
+  Promise.resolve().then(() => navigator.clipboard.writeText(t)).then(() => { b.textContent = 'Copied'; setTimeout(() => b.textContent = 'Copy', 1500); }).catch(() => { b.textContent = 'Select and copy'; }); });
+
+// ---------- comparison viewer
+const M = D.manifest, stage = $('#stage'), trace = $('#trace');
+const PAL = [['road', '#804080'], ['sidewalk', '#f423e8'], ['building', '#464646'], ['traffic light', '#faaa1e'], ['traffic sign', '#dcdc00'], ['vegetation', '#6b8e23'], ['sky', '#4682b4'], ['person', '#dc143c'], ['car', '#00008e'], ['truck', '#000046'], ['bus', '#003c64'], ['motorcycle', '#0000e6'], ['pole', '#999999']];
+let cur = M.demos[0].id, left = 'a', mode = 'wipe', vids = {}, playing = true, rate = 1, flickT = 0, R0 = 120;
+const FPS = id => id === 'det' ? 4 : 6;
+const dm = () => M.demos.find(x => x.id === cur), cd = () => dm().conds[0];
+const setX = p => stage.style.setProperty('--x', Math.max(0, Math.min(100, p)) + '%');
+const lens = e => { const r = stage.getBoundingClientRect(); stage.style.setProperty('--lx', (e.clientX - r.left) + 'px'); stage.style.setProperty('--ly', (e.clientY - r.top) + 'px'); };
+const onMove = e => { if (mode === 'lens') lens(e); else if (mode === 'wipe' && stage.dragging) { const r = stage.getBoundingClientRect(); setX((e.clientX - r.left) / r.width * 100); } };
+stage.addEventListener('pointerdown', e => { if (mode !== 'wipe') return; stage.dragging = true; stage.setPointerCapture(e.pointerId); onMove(e); });
+stage.addEventListener('pointermove', onMove);
+stage.addEventListener('pointerup', () => stage.dragging = false);
+stage.addEventListener('wheel', e => { if (mode !== 'lens') return; e.preventDefault(); R0 = Math.max(50, Math.min(320, R0 - e.deltaY * 0.3)); stage.style.setProperty('--r', R0 + 'px'); }, {passive: false});
+const setMode = m => { mode = m; stage.className = 'stage ' + m; segBtns($('#modeSel'), [['wipe', 'Wipe'], ['lens', 'Lens'], ['flick', 'Flicker'], ['side', 'Side by side']], mode, setMode);
+  if (m === 'lens') { const r = stage.getBoundingClientRect(); stage.style.setProperty('--lx', r.width * 0.5 + 'px'); stage.style.setProperty('--ly', r.height * 0.55 + 'px'); } };
+const build = () => { const d = dm(), c = cd();
+  segBtns($('#demoSel'), M.demos.map(x => [x.id, esc(x.label)]), cur, k => { cur = k; build(); });
+  segBtns($('#leftSel'), [['a', 'vs baseline'], ['gt', 'vs ground truth']], left, k => { left = k; build(); });
+  stage.innerHTML = `<video class="a" muted playsinline loop preload="auto" src="${esc(c.files[left])}"></video><video class="b" muted playsinline loop preload="auto" src="${esc(c.files.b)}"></video>
+    <div class="handle"></div><div class="ring"></div><span class="tag l">${esc(left === 'gt' ? 'Ground truth' : d.a)}</span><span class="tag r">${esc(d.b)}</span>
+    <div class="peek"><video muted playsinline loop preload="auto" src="${esc(c.files.ir)}"></video><span>infrared input</span></div>`;
+  vids = {a: stage.querySelector('video.a'), b: stage.querySelector('video.b'), ir: stage.querySelector('.peek video')};
+  Object.values(vids).forEach(v => v.playbackRate = rate);
+  vids.b.addEventListener('loadedmetadata', () => { if (playing) Object.values(vids).forEach(v => v.play().catch(() => {})); }, {once: true});
+  $('#sum').innerHTML = `CroSS better on <b style="color:var(--ours)">${c.wins}</b> of ${c.n} test frames of this split.`;
+  $('#clipnote').textContent = `Highlighted clip: test frames ${c.frame0}–${c.frame0 + c.gain.length - 1} of split ${c.split.slice(1)}; the counts cover the whole test split.`;
+  $('#legend').innerHTML = cur === 'det' ? '<span>Boxes: detections with score ≥ 0.5, labelled with class and score. Image F1 at IoU 0.5 per frame.</span>' :
+    PAL.map(([n, c]) => `<span><i style="background:${c}"></i>${n}</span>`).join('');
+  drawTrace(); };
+const fidx = () => { const b = vids.b; return b && b.duration ? Math.min(cd().gain.length - 1, Math.floor(b.currentTime * FPS(cur) + 1e-3)) : 0; };
+const drawTrace = () => { const c = cd(), W = trace.clientWidth, H = trace.clientHeight, g = c.gain, n = g.length, m = Math.max(1e-6, ...g.map(Math.abs)), bw = W / n, mid = H / 2;
+  trace.innerHTML = `<svg viewBox="0 0 ${W} ${H}">${g.map((v, i) => `<rect x="${i * bw + 0.5}" y="${v > 0 ? mid - v / m * (mid - 10) : mid}" width="${Math.max(1, bw - 1.2)}" height="${Math.abs(v) / m * (mid - 10)}" fill="${v > 0 ? '#ff8a1f' : '#4cc3ff'}"/>`).join('')}
+    <line x1="0" x2="${W}" y1="${mid}" y2="${mid}" stroke="#ffffff30"/><rect id="ph" x="0" y="0" width="${Math.max(2, bw)}" height="${H}" fill="#ffffff22" stroke="#fff" stroke-width="1"/>
+    ${W > 520 ? `<text x="8" y="15" font-size="12" fill="#ff8a1f">CroSS better</text><text x="8" y="${H - 6}" font-size="12" fill="#4cc3ff">baseline better</text>` : ''}</svg><div class="tip" id="tip" hidden></div>`; };
+const tro = new ResizeObserver(() => drawTrace()); tro.observe(trace);
+const seek = i => { const t = (i + 0.5) / FPS(cur); Object.values(vids).forEach(v => { try { v.currentTime = t; } catch (e) {} }); };
+const pauseAll = () => { playing = false; $('#play').textContent = 'Play'; Object.values(vids).forEach(v => v.pause()); };
+trace.addEventListener('click', e => { const r = trace.getBoundingClientRect(); seek(Math.floor((e.clientX - r.left) / r.width * cd().gain.length)); });
+trace.addEventListener('pointermove', e => { const r = trace.getBoundingClientRect(), c = cd(), i = Math.max(0, Math.min(c.gain.length - 1, Math.floor((e.clientX - r.left) / r.width * c.gain.length))), tip = $('#tip');
+  if (!tip) return; tip.hidden = false; tip.style.left = Math.max(70, Math.min(r.width - 70, e.clientX - r.left)) + 'px';
+  tip.textContent = `frame ${c.frame0 + i}: ${c.va[i].toFixed(1)} → ${c.vb[i].toFixed(1)}`; });
+trace.addEventListener('pointerleave', () => { const t = $('#tip'); if (t) t.hidden = true; });
+$('#play').onclick = () => { playing = !playing; $('#play').textContent = playing ? 'Pause' : 'Play'; Object.values(vids).forEach(v => playing ? v.play().catch(() => {}) : v.pause()); };
+$('#prev').onclick = () => { pauseAll(); seek((fidx() - 1 + cd().gain.length) % cd().gain.length); };
+$('#next').onclick = () => { pauseAll(); seek((fidx() + 1) % cd().gain.length); };
+$('#spd').onclick = () => { rate = rate === 1 ? 0.5 : rate === 0.5 ? 0.25 : 1; $('#spd').textContent = (rate === 1 ? '1' : rate === 0.5 ? '½' : '¼') + '×'; Object.values(vids).forEach(v => v.playbackRate = rate); };
+$('#fs').onclick = () => { const v = $('#vw'); Promise.resolve().then(() => document.fullscreenElement ? document.exitFullscreen() : v.requestFullscreen()).catch(() => {}); };
+document.addEventListener('keydown', e => { if (e.target.closest('input,textarea')) return; const r = $('#vw').getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return;
+  if (e.key === ' ') { e.preventDefault(); $('#play').click(); } else if (e.key === 'ArrowLeft') { e.preventDefault(); $('#prev').click(); } else if (e.key === 'ArrowRight') { e.preventDefault(); $('#next').click(); }
+  else if ('1234'.includes(e.key) && e.key.length === 1) setMode(['wipe', 'lens', 'flick', 'side'][+e.key - 1]); });
+const tick = now => { const b = vids.b; if (b && b.duration) {
+    for (const k of ['a', 'ir']) { const v = vids[k]; if (v && v.readyState > 1 && Math.abs(v.currentTime - b.currentTime) > 0.1) v.currentTime = b.currentTime; }
+    const i = fidx(), c = cd(), ph = trace.querySelector('#ph'); if (ph) ph.setAttribute('x', i * trace.clientWidth / c.gain.length);
+    const met = cur === 'det' ? 'image F1' : 'frame mIoU', fp = c.fpa ? ` <span style="color:var(--mute)">· false ${c.fpa[i]} → ${c.fpb[i]}</span>` : '';
+    $('#read').innerHTML = `test frame ${c.frame0 + i} · ${met} <b class="a">${c.va[i].toFixed(1)}</b> → <b class="b">${c.vb[i].toFixed(1)}</b>${fp}`;
+    if (mode === 'flick' && now - flickT > 650) { flickT = now; stage.classList.toggle('off'); } }
+  requestAnimationFrame(tick); };
+setMode('wipe'); build(); requestAnimationFrame(tick);
+let t0 = null; const intro = now => { if (stage.dragging || mode !== 'wipe') return; t0 = t0 || now; const u = (now - t0) / 2200; if (u > 1) { setX(50); return; } setX(50 + 32 * Math.sin(u * Math.PI * 2)); requestAnimationFrame(intro); };
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setTimeout(() => requestAnimationFrame(intro), 900);
+}
+</script>
+</body></html>

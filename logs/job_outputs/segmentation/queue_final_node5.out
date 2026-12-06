@@ -1,0 +1,15 @@
+[2026-12-02 13:17:54] node start fmb_blk_v2_plgjcl_s0: SPLITS=splits_blk SEED=0 METHOD=plgjcl_v2 
+[2026-12-02 15:37:14] node finished fmb_blk_v2_plgjcl_s0
+[2026-12-02 15:37:14] node start fmb_blk_D_p5_s1: SPLITS=splits_blk_p5 SEED=1 METHOD=plgjcl  OPTS=plg.weight_ratio=0 plg.xs.weight_ratio=0 plg.xs.weight=0.5 plg.xs.mode=jepa
+[2026-12-02 15:38:01] node FAILED fmb_blk_D_p5_s1 (see exp/fmb_blk_D_p5_s1/train.log)
+[2026-12-02 15:38:01] node start fmb_blk_abl_jepaonly_p5_s0: SPLITS=splits_blk_p5 SEED=0 METHOD=plgjcl  OPTS=plg.weight_ratio=0 plg.xs.weight_ratio=0 plg.xs.weight=0.5 plg.xs.mode=jepa plg.weight=0
+[2026-12-02 15:38:43] node FAILED fmb_blk_abl_jepaonly_p5_s0 (see exp/fmb_blk_abl_jepaonly_p5_s0/train.log)
+[2026-12-02 15:38:43] node start fmb_blk_abl_jepaonly_p5_s1: SPLITS=splits_blk_p5 SEED=1 METHOD=plgjcl  OPTS=plg.weight_ratio=0 plg.xs.weight_ratio=0 plg.xs.weight=0.5 plg.xs.mode=jepa plg.weight=0
+[2026-12-02 15:39:40] node FAILED fmb_blk_abl_jepaonly_p5_s1 (see exp/fmb_blk_abl_jepaonly_p5_s1/train.log)
+[2026-12-02 15:39:40] node start fmb_blk_Dplg005_s0: SPLITS=splits_blk SEED=0 METHOD=plgjcl  OPTS=plg.weight_ratio=0 plg.xs.weight_ratio=0 plg.xs.weight=0.5 plg.xs.mode=jepa plg.weight=0.05
+[2026-12-02 15:40:26] node FAILED fmb_blk_Dplg005_s0 (see exp/fmb_blk_Dplg005_s0/train.log)
+[2026-12-02 15:40:27] node start fmb_blk_supervised_full: SPLITS=splits_blk_full SEED=0 METHOD=supervised 
+[2026-12-02 16:30:19] node finished fmb_blk_supervised_full
+[2026-12-02 16:30:19] node start fmb_blk_abl_jepaonly_p5_s0: SPLITS=splits_blk_p5 SEED=0 METHOD=plgjcl  OPTS=plg.weight_ratio=0 plg.xs.weight_ratio=0 plg.xs.weight=0.5 plg.xs.mode=jepa plg.weight=0
+[2026-12-02 16:31:09] node FAILED fmb_blk_abl_jepaonly_p5_s0 (see exp/fmb_blk_abl_jepaonly_p5_s0/train.log)
+[2026-12-02 16:31:09] node start fmb_blk_abl_jepaonly_p5_s1: SPLITS=splits_blk_p5 SEED=1 METHOD=plgjcl  OPTS=plg.weight_ratio=0 plg.xs.weight_ratio=0 plg.xs.weight=0.5 plg.xs.mode=jepa plg.weight=0

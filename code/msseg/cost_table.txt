@@ -1,0 +1,10 @@
+  state_dict = torch.load(pretrained_path)
+xFormers not available
+xFormers not available
+
+run | params at test (M) | params in training (M) | ms / image | FPS | inference memory (GB) | training (h)
+fmb_blk_unimatch_s0 | 68.0 | 68.0 | 15.0 | 66.5 | 0.60 | 2.78
+fmb_blk_D_s0 | 68.0 | 70.0 | 15.0 | 66.5 | 0.61 | 2.9
+fmb_blk_v2_unimatch_s0 | 24.0 | 24.0 | 12.8 | 77.9 | 0.31 | 1.21
+fmb_blk_v2_plgjcl_s0 | 24.0 | 26.8 | 12.5 | 80.0 | 0.31 | 2.54
+(NVIDIA A100-PCIE-40GB, batch 1, bf16)

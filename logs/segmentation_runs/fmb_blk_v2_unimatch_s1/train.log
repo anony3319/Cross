@@ -1,0 +1,1171 @@
+xFormers not available
+xFormers not available
+[2026-12-02 13:05:23,235][    INFO] {'amp': True,
+ 'aux_type': 'image',
+ 'aux_valid_mask': None,
+ 'backbone': 'dinov2_small',
+ 'batch_size': 8,
+ 'conf_thresh': 0.95,
+ 'config': 'exp/fmb_blk_v2_unimatch_s1/config.yaml',
+ 'criterion': {'kwargs': {'ignore_index': 255}, 'name': 'CELoss'},
+ 'crop_size': 476,
+ 'data_root': '$ROOT/FMB',
+ 'dataset': 'fmb',
+ 'ema_momentum': 0.99,
+ 'ema_v2': 0.996,
+ 'epochs': 80,
+ 'eval_classes': [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 13],
+ 'eval_every': 10,
+ 'labeled_id_path': '$ROOT/FMB/splits_blk/s1/labeled.txt',
+ 'local_rank': 0,
+ 'lock_backbone': False,
+ 'lr': 5e-06,
+ 'lr_multi': 40.0,
+ 'nclass': 14,
+ 'ngpus': 1,
+ 'num_workers': 4,
+ 'plg': {'class_thresh': {'enable': False, 'min': 0.8, 'momentum': 0.999},
+         'clean': {'enable': True,
+                   'key_min_correct': 0.9,
+                   'protect': [],
+                   'unlabeled_keys': False,
+                   'unlabeled_keys_conf': 0.99,
+                   'unlabeled_queries': False},
+         'dense': {'enable': True,
+                   'n_per_class': 256,
+                   'pure': 0.9,
+                   'weight': 1.0},
+         'difficulty': {'context': {'enable': True,
+                                    'keys': True,
+                                    'max_keys': 16,
+                                    'max_per_image': 4,
+                                    'max_queries': 32,
+                                    'min_weight': 1.5,
+                                    'radius': 24,
+                                    'weight': 2.0,
+                                    'win': 64},
+                        'enable': False,
+                        'gamma': 1.0,
+                        'momentum': 0.99,
+                        'w_max': 3.0},
+         'dyn_thresh': {'enable': False, 'init': 0.85, 'momentum': 0.999},
+         'enable': False,
+         'fp': {'mode': 'fixed', 'p_max': 0.6},
+         'fuse': {'betas': [1.0], 'cov': True, 'enable': False, 'tau': 0.5},
+         'hard_query_frac': 0.5,
+         'hnm': {'discard': 'auto',
+                 'enable': True,
+                 'min_survivors': 8,
+                 'r': 3,
+                 'shrink': 'oas'},
+         'include_background': True,
+         'lambda_max': 1.0,
+         'lambda_mode': 'silhouette',
+         'mask_view': {'block': 32, 'enable': False, 'ratio': 0.7},
+         'max_patches': 256,
+         'max_patches_per_class_per_image': 3,
+         'min_queue': 16,
+         'min_region_px': 64,
+         'patch_size': 128,
+         'proj_dim': 128,
+         'proj_hidden': 2048,
+         'propagate': {'enable': False, 'p_min': 0.8, 'topk': 2, 'win': 7},
+         'pseudo_conf': 0.95,
+         'psi': 1,
+         'queue_len': 512,
+         'rectify': {'alpha': 1.0,
+                     'cov': True,
+                     'enable': False,
+                     'min_valid_classes': 2,
+                     'mode': 'weight',
+                     'sil_gate': True,
+                     'soft_min': 0.0,
+                     'soft_pool': 3,
+                     'start': 2600,
+                     'tau': 0.5},
+         'sa': {'a0': 0.1,
+                'enable': True,
+                'init': 'random',
+                'power': 0.6,
+                'target_frac': 0.8},
+         'sens': {'agree_thr': 0.7,
+                  'dropout': 0.0,
+                  'enable': False,
+                  'pl_agree': False,
+                  'pl_ensemble': True,
+                  'sup_weight': 0.5},
+         'softconf': {'alpha': 8.0, 'enable': False},
+         'stride': 64,
+         'tau': 0.5,
+         'unreliable': {'conf': 0.95,
+                        'enable': True,
+                        'low_rank': 3,
+                        'max_per_image': 4,
+                        'n_neg': 50,
+                        'queue_len': 1024},
+         'weight': 0.1,
+         'weight_end': 1.0,
+         'weight_min': 0.0,
+         'weight_mode': 'cosine',
+         'weight_ratio': 0.0,
+         'weight_sil_ref': 0.6,
+         'wins': [32, 64, 128],
+         'xs': {'cells_per_image': 64,
+                'dim': 128,
+                'enable': True,
+                'hidden': 512,
+                'keys': True,
+                'mode': 'jepa',
+                'pairs': True,
+                'tau': 0.2,
+                'var_weight': 1.0,
+                'weight': 0.5,
+                'weight_ratio': 0.0}},
+ 'port': 29873,
+ 'save_path': 'exp/fmb_blk_v2_unimatch_s1',
+ 'seed': 1,
+ 'streams': 'two',
+ 'test_list': '$ROOT/FMB/splits_blk/test.txt',
+ 'unlabeled_id_path': '$ROOT/FMB/splits_blk/s1/unlabeled.txt',
+ 'val_list': '$ROOT/FMB/splits_blk/holdout.txt'}
+
+[2026-12-02 13:05:23,544][    INFO] bf16 autocast: on
+$ROOT/msseg/unimatch_v2_plgjcl.py:153: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  sd = torch.load(os.path.join('pretrained', '%s.pth' % cfg['backbone']), map_location='cpu')
+[2026-12-02 13:05:24,016][    INFO] Total params: 26.8M, encoder 22.1M, decoder 2.7M
+
+[2026-12-02 13:05:24,371][    INFO] ===========> Epoch: 0, LR: 0.0000050, Previous best: 0.00
+[rank0]: Traceback (most recent call last):
+[rank0]:   File "$ROOT/msseg/unimatch_v2_plgjcl.py", line 509, in <module>
+[rank0]:     main()
+[rank0]:   File "$ROOT/msseg/unimatch_v2_plgjcl.py", line 352, in main
+[rank0]:     pred_u_s1, pred_u_s2 = model(torch.cat((img_u_s1, img_u_s2)), comp_drop=True).chunk(2)
+[rank0]:   File "$HOME/anaconda3/envs/ltp/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+[rank0]:     return self._call_impl(*args, **kwargs)
+[rank0]:   File "$HOME/anaconda3/envs/ltp/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1747, in _call_impl
+[rank0]:     return forward_call(*args, **kwargs)
+[rank0]:   File "$HOME/anaconda3/envs/ltp/lib/python3.10/site-packages/torch/nn/parallel/distributed.py", line 1643, in forward
+[rank0]:     else self._run_ddp_forward(*inputs, **kwargs)
+[rank0]:   File "$HOME/anaconda3/envs/ltp/lib/python3.10/site-packages/torch/nn/parallel/distributed.py", line 1459, in _run_ddp_forward
+[rank0]:     return self.module(*inputs, **kwargs)  # type: ignore[index]
+[rank0]:   File "$HOME/anaconda3/envs/ltp/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+[rank0]:     return self._call_impl(*args, **kwargs)
+[rank0]:   File "$HOME/anaconda3/envs/ltp/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1747, in _call_impl
+[rank0]:     return forward_call(*args, **kwargs)
+[rank0]:   File "$ROOT/msseg/v2/dpt_ms.py", line 109, in forward
+[rank0]:     res = self._forward(x, comp_drop, regions, pixels, feat, xs)
+[rank0]:   File "$ROOT/msseg/v2/dpt_ms.py", line 121, in _forward
+[rank0]:     out = F.interpolate(out, (ph * 14, pw * 14), mode='bilinear', align_corners=True)
+[rank0]:   File "$HOME/anaconda3/envs/ltp/lib/python3.10/site-packages/torch/nn/functional.py", line 4580, in interpolate
+[rank0]:     return torch._C._nn.upsample_bilinear2d(
+[rank0]: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 194.00 MiB. GPU 0 has a total capacity of 39.49 GiB of which 8.56 MiB is free. Including non-PyTorch memory, this process has 39.47 GiB memory in use. Of the allocated memory 38.26 GiB is allocated by PyTorch, and 405.80 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+[rank0]:[W1202 13:05:30.486566887 ProcessGroupNCCL.cpp:1250] Warning: WARNING: process group has NOT been destroyed before we destruct ProcessGroupNCCL. On normal program exit, the application should call destroy_process_group to ensure that any pending NCCL operations have finished in this process. In rare cases this process can exit before this point and block the progress of another member of the process group. This constraint has always been present,  but this warning has only been added since PyTorch 2.4 (function operator())
+E1202 13:05:33.020000 1135949 site-packages/torch/distributed/elastic/multiprocessing/api.py:869] failed (exitcode: 1) local_rank: 0 (pid: 1135952) of binary: $HOME/anaconda3/envs/ltp/bin/python
+Traceback (most recent call last):
+  File "$HOME/anaconda3/envs/ltp/lib/python3.10/runpy.py", line 196, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "$HOME/anaconda3/envs/ltp/lib/python3.10/runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "$HOME/anaconda3/envs/ltp/lib/python3.10/site-packages/torch/distributed/run.py", line 923, in <module>
+    main()
+  File "$HOME/anaconda3/envs/ltp/lib/python3.10/site-packages/torch/distributed/elastic/multiprocessing/errors/__init__.py", line 355, in wrapper
+    return f(*args, **kwargs)
+  File "$HOME/anaconda3/envs/ltp/lib/python3.10/site-packages/torch/distributed/run.py", line 919, in main
+    run(args)
+  File "$HOME/anaconda3/envs/ltp/lib/python3.10/site-packages/torch/distributed/run.py", line 910, in run
+    elastic_launch(
+  File "$HOME/anaconda3/envs/ltp/lib/python3.10/site-packages/torch/distributed/launcher/api.py", line 138, in __call__
+    return launch_agent(self._config, self._entrypoint, list(args))
+  File "$HOME/anaconda3/envs/ltp/lib/python3.10/site-packages/torch/distributed/launcher/api.py", line 269, in launch_agent
+    raise ChildFailedError(
+torch.distributed.elastic.multiprocessing.errors.ChildFailedError: 
+============================================================
+unimatch_v2_plgjcl.py FAILED
+------------------------------------------------------------
+Failures:
+  <NO_OTHER_FAILURES>
+------------------------------------------------------------
+Root Cause (first observed failure):
+[0]:
+  time      : 2026-12-02_13:05:33
+  host      : gpu-node
+  rank      : 0 (local_rank: 0)
+  exitcode  : 1 (pid: 1135952)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+============================================================
+xFormers not available
+xFormers not available
+[2026-12-02 14:20:02,401][    INFO] {'amp': True,
+ 'aux_type': 'image',
+ 'aux_valid_mask': None,
+ 'backbone': 'dinov2_small',
+ 'batch_size': 8,
+ 'conf_thresh': 0.95,
+ 'config': 'exp/fmb_blk_v2_unimatch_s1/config.yaml',
+ 'criterion': {'kwargs': {'ignore_index': 255}, 'name': 'CELoss'},
+ 'crop_size': 476,
+ 'data_root': '$ROOT/FMB',
+ 'dataset': 'fmb',
+ 'ema_momentum': 0.99,
+ 'ema_v2': 0.996,
+ 'epochs': 80,
+ 'eval_classes': [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 13],
+ 'eval_every': 10,
+ 'grad_checkpoint': True,
+ 'labeled_id_path': '$ROOT/FMB/splits_blk/s1/labeled.txt',
+ 'local_rank': 0,
+ 'lock_backbone': False,
+ 'lr': 5e-06,
+ 'lr_multi': 40.0,
+ 'nclass': 14,
+ 'ngpus': 1,
+ 'num_workers': 4,
+ 'plg': {'class_thresh': {'enable': False, 'min': 0.8, 'momentum': 0.999},
+         'clean': {'enable': True,
+                   'key_min_correct': 0.9,
+                   'protect': [],
+                   'unlabeled_keys': False,
+                   'unlabeled_keys_conf': 0.99,
+                   'unlabeled_queries': False},
+         'dense': {'enable': True,
+                   'n_per_class': 256,
+                   'pure': 0.9,
+                   'weight': 1.0},
+         'difficulty': {'context': {'enable': True,
+                                    'keys': True,
+                                    'max_keys': 16,
+                                    'max_per_image': 4,
+                                    'max_queries': 32,
+                                    'min_weight': 1.5,
+                                    'radius': 24,
+                                    'weight': 2.0,
+                                    'win': 64},
+                        'enable': False,
+                        'gamma': 1.0,
+                        'momentum': 0.99,
+                        'w_max': 3.0},
+         'dyn_thresh': {'enable': False, 'init': 0.85, 'momentum': 0.999},
+         'enable': False,
+         'fp': {'mode': 'fixed', 'p_max': 0.6},
+         'fuse': {'betas': [1.0], 'cov': True, 'enable': False, 'tau': 0.5},
+         'hard_query_frac': 0.5,
+         'hnm': {'discard': 'auto',
+                 'enable': True,
+                 'min_survivors': 8,
+                 'r': 3,
+                 'shrink': 'oas'},
+         'include_background': True,
+         'lambda_max': 1.0,
+         'lambda_mode': 'silhouette',
+         'mask_view': {'block': 32, 'enable': False, 'ratio': 0.7},
+         'max_patches': 256,
+         'max_patches_per_class_per_image': 3,
+         'min_queue': 16,
+         'min_region_px': 64,
+         'patch_size': 128,
+         'proj_dim': 128,
+         'proj_hidden': 2048,
+         'propagate': {'enable': False, 'p_min': 0.8, 'topk': 2, 'win': 7},
+         'pseudo_conf': 0.95,
+         'psi': 1,
+         'queue_len': 512,
+         'rectify': {'alpha': 1.0,
+                     'cov': True,
+                     'enable': False,
+                     'min_valid_classes': 2,
+                     'mode': 'weight',
+                     'sil_gate': True,
+                     'soft_min': 0.0,
+                     'soft_pool': 3,
+                     'start': 2600,
+                     'tau': 0.5},
+         'sa': {'a0': 0.1,
+                'enable': True,
+                'init': 'random',
+                'power': 0.6,
+                'target_frac': 0.8},
+         'sens': {'agree_thr': 0.7,
+                  'dropout': 0.0,
+                  'enable': False,
+                  'pl_agree': False,
+                  'pl_ensemble': True,
+                  'sup_weight': 0.5},
+         'softconf': {'alpha': 8.0, 'enable': False},
+         'stride': 64,
+         'tau': 0.5,
+         'unreliable': {'conf': 0.95,
+                        'enable': True,
+                        'low_rank': 3,
+                        'max_per_image': 4,
+                        'n_neg': 50,
+                        'queue_len': 1024},
+         'weight': 0.1,
+         'weight_end': 1.0,
+         'weight_min': 0.0,
+         'weight_mode': 'cosine',
+         'weight_ratio': 0.0,
+         'weight_sil_ref': 0.6,
+         'wins': [32, 64, 128],
+         'xs': {'cells_per_image': 64,
+                'dim': 128,
+                'enable': True,
+                'hidden': 512,
+                'keys': True,
+                'mode': 'jepa',
+                'pairs': True,
+                'tau': 0.2,
+                'var_weight': 1.0,
+                'weight': 0.5,
+                'weight_ratio': 0.0}},
+ 'port': 29871,
+ 'save_path': 'exp/fmb_blk_v2_unimatch_s1',
+ 'seed': 1,
+ 'streams': 'two',
+ 'test_list': '$ROOT/FMB/splits_blk/test.txt',
+ 'unlabeled_id_path': '$ROOT/FMB/splits_blk/s1/unlabeled.txt',
+ 'val_list': '$ROOT/FMB/splits_blk/holdout.txt'}
+
+[2026-12-02 14:20:10,937][    INFO] bf16 autocast: on
+$ROOT/msseg/unimatch_v2_plgjcl.py:153: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  sd = torch.load(os.path.join('pretrained', '%s.pth' % cfg['backbone']), map_location='cpu')
+[2026-12-02 14:20:13,433][    INFO] Total params: 26.8M, encoder 22.1M, decoder 2.7M
+
+[2026-12-02 14:20:14,404][    INFO] ===========> Epoch: 0, LR: 0.0000050, Previous best: 0.00
+$HOME/anaconda3/envs/ltp/lib/python3.10/site-packages/torch/autograd/graph.py:825: UserWarning: Grad strides do not match bucket view strides. This may indicate grad was not created according to the gradient layout contract, or that the param's strides changed since DDP was constructed.  This is not an error, but may impair performance.
+grad.sizes() = [14, 64, 1, 1], strides() = [64, 1, 64, 64]
+bucket_view.sizes() = [14, 64, 1, 1], strides() = [64, 1, 1, 1] (Triggered internally at ../torch/csrc/distributed/c10d/reducer.cpp:327.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+[2026-12-02 14:20:26,256][    INFO] Iters: 0, LR: 0.0000050, Total loss: 1.311, Loss x: 2.622, Loss s: 0.000, Mask ratio: 0.000
+[2026-12-02 14:20:31,379][    INFO] Iters: 15, LR: 0.0000050, Total loss: 0.719, Loss x: 1.437, Loss s: 0.002, Mask ratio: 0.062
+[2026-12-02 14:20:36,536][    INFO] Iters: 30, LR: 0.0000050, Total loss: 0.504, Loss x: 1.003, Loss s: 0.004, Mask ratio: 0.165
+[2026-12-02 14:20:41,805][    INFO] Iters: 45, LR: 0.0000050, Total loss: 0.416, Loss x: 0.822, Loss s: 0.010, Mask ratio: 0.242
+[2026-12-02 14:20:46,963][    INFO] Iters: 60, LR: 0.0000050, Total loss: 0.365, Loss x: 0.719, Loss s: 0.011, Mask ratio: 0.296
+[2026-12-02 14:20:52,172][    INFO] Iters: 75, LR: 0.0000050, Total loss: 0.329, Loss x: 0.646, Loss s: 0.012, Mask ratio: 0.326
+[2026-12-02 14:20:57,347][    INFO] Iters: 90, LR: 0.0000050, Total loss: 0.307, Loss x: 0.602, Loss s: 0.013, Mask ratio: 0.351
+[2026-12-02 14:21:02,592][    INFO] Iters: 105, LR: 0.0000050, Total loss: 0.290, Loss x: 0.566, Loss s: 0.015, Mask ratio: 0.375
+[2026-12-02 14:21:07,756][    INFO] Iters: 120, LR: 0.0000049, Total loss: 0.273, Loss x: 0.531, Loss s: 0.015, Mask ratio: 0.396
+[2026-12-02 14:21:08,610][    INFO] ===========> Epoch: 1, LR: 0.0000049, Previous best: 0.00
+[2026-12-02 14:21:10,133][    INFO] Iters: 0, LR: 0.0000049, Total loss: 0.116, Loss x: 0.219, Loss s: 0.013, Mask ratio: 0.503
+[2026-12-02 14:21:15,389][    INFO] Iters: 15, LR: 0.0000049, Total loss: 0.157, Loss x: 0.293, Loss s: 0.020, Mask ratio: 0.560
+[2026-12-02 14:21:20,574][    INFO] Iters: 30, LR: 0.0000049, Total loss: 0.158, Loss x: 0.293, Loss s: 0.022, Mask ratio: 0.572
+[2026-12-02 14:21:25,848][    INFO] Iters: 45, LR: 0.0000049, Total loss: 0.171, Loss x: 0.299, Loss s: 0.044, Mask ratio: 0.586
+[2026-12-02 14:21:31,036][    INFO] Iters: 60, LR: 0.0000049, Total loss: 0.172, Loss x: 0.300, Loss s: 0.044, Mask ratio: 0.581
+[2026-12-02 14:21:36,230][    INFO] Iters: 75, LR: 0.0000049, Total loss: 0.170, Loss x: 0.298, Loss s: 0.041, Mask ratio: 0.582
+[2026-12-02 14:21:41,490][    INFO] Iters: 90, LR: 0.0000049, Total loss: 0.164, Loss x: 0.290, Loss s: 0.037, Mask ratio: 0.588
+[2026-12-02 14:21:46,690][    INFO] Iters: 105, LR: 0.0000049, Total loss: 0.160, Loss x: 0.287, Loss s: 0.034, Mask ratio: 0.593
+[2026-12-02 14:21:51,885][    INFO] Iters: 120, LR: 0.0000049, Total loss: 0.156, Loss x: 0.281, Loss s: 0.032, Mask ratio: 0.596
+[2026-12-02 14:21:52,752][    INFO] ===========> Epoch: 2, LR: 0.0000049, Previous best: 0.00
+[2026-12-02 14:21:54,443][    INFO] Iters: 0, LR: 0.0000049, Total loss: 0.127, Loss x: 0.231, Loss s: 0.024, Mask ratio: 0.634
+[2026-12-02 14:21:59,715][    INFO] Iters: 15, LR: 0.0000049, Total loss: 0.140, Loss x: 0.259, Loss s: 0.020, Mask ratio: 0.641
+[2026-12-02 14:22:04,898][    INFO] Iters: 30, LR: 0.0000049, Total loss: 0.132, Loss x: 0.247, Loss s: 0.018, Mask ratio: 0.639
+[2026-12-02 14:22:10,103][    INFO] Iters: 45, LR: 0.0000049, Total loss: 0.126, Loss x: 0.234, Loss s: 0.018, Mask ratio: 0.640
+[2026-12-02 14:22:15,366][    INFO] Iters: 60, LR: 0.0000049, Total loss: 0.131, Loss x: 0.242, Loss s: 0.019, Mask ratio: 0.648
+[2026-12-02 14:22:20,565][    INFO] Iters: 75, LR: 0.0000049, Total loss: 0.129, Loss x: 0.239, Loss s: 0.019, Mask ratio: 0.648
+[2026-12-02 14:22:25,772][    INFO] Iters: 90, LR: 0.0000048, Total loss: 0.129, Loss x: 0.238, Loss s: 0.019, Mask ratio: 0.651
+[2026-12-02 14:22:31,016][    INFO] Iters: 105, LR: 0.0000048, Total loss: 0.127, Loss x: 0.235, Loss s: 0.019, Mask ratio: 0.652
+[2026-12-02 14:22:36,212][    INFO] Iters: 120, LR: 0.0000048, Total loss: 0.125, Loss x: 0.230, Loss s: 0.019, Mask ratio: 0.656
+[2026-12-02 14:22:37,086][    INFO] ===========> Epoch: 3, LR: 0.0000048, Previous best: 0.00
+[2026-12-02 14:22:38,897][    INFO] Iters: 0, LR: 0.0000048, Total loss: 0.068, Loss x: 0.130, Loss s: 0.006, Mask ratio: 0.714
+[2026-12-02 14:22:44,191][    INFO] Iters: 15, LR: 0.0000048, Total loss: 0.113, Loss x: 0.209, Loss s: 0.018, Mask ratio: 0.694
+[2026-12-02 14:22:49,391][    INFO] Iters: 30, LR: 0.0000048, Total loss: 0.111, Loss x: 0.205, Loss s: 0.017, Mask ratio: 0.693
+[2026-12-02 14:22:54,598][    INFO] Iters: 45, LR: 0.0000048, Total loss: 0.109, Loss x: 0.201, Loss s: 0.016, Mask ratio: 0.683
+[2026-12-02 14:22:59,858][    INFO] Iters: 60, LR: 0.0000048, Total loss: 0.109, Loss x: 0.200, Loss s: 0.017, Mask ratio: 0.691
+[2026-12-02 14:23:05,058][    INFO] Iters: 75, LR: 0.0000048, Total loss: 0.108, Loss x: 0.198, Loss s: 0.018, Mask ratio: 0.690
+[2026-12-02 14:23:10,315][    INFO] Iters: 90, LR: 0.0000048, Total loss: 0.108, Loss x: 0.197, Loss s: 0.019, Mask ratio: 0.691
+[2026-12-02 14:23:15,525][    INFO] Iters: 105, LR: 0.0000048, Total loss: 0.109, Loss x: 0.197, Loss s: 0.021, Mask ratio: 0.694
+[2026-12-02 14:23:20,728][    INFO] Iters: 120, LR: 0.0000048, Total loss: 0.110, Loss x: 0.199, Loss s: 0.021, Mask ratio: 0.696
+[2026-12-02 14:23:21,681][    INFO] ===========> Epoch: 4, LR: 0.0000048, Previous best: 0.00
+[2026-12-02 14:23:23,311][    INFO] Iters: 0, LR: 0.0000048, Total loss: 0.109, Loss x: 0.198, Loss s: 0.019, Mask ratio: 0.705
+[2026-12-02 14:23:28,515][    INFO] Iters: 15, LR: 0.0000048, Total loss: 0.108, Loss x: 0.192, Loss s: 0.023, Mask ratio: 0.721
+[2026-12-02 14:23:33,719][    INFO] Iters: 30, LR: 0.0000048, Total loss: 0.106, Loss x: 0.192, Loss s: 0.020, Mask ratio: 0.716
+[2026-12-02 14:23:38,932][    INFO] Iters: 45, LR: 0.0000048, Total loss: 0.103, Loss x: 0.187, Loss s: 0.018, Mask ratio: 0.716
+[2026-12-02 14:23:44,224][    INFO] Iters: 60, LR: 0.0000047, Total loss: 0.102, Loss x: 0.185, Loss s: 0.018, Mask ratio: 0.721
+[2026-12-02 14:23:49,434][    INFO] Iters: 75, LR: 0.0000047, Total loss: 0.104, Loss x: 0.188, Loss s: 0.019, Mask ratio: 0.723
+[2026-12-02 14:23:54,700][    INFO] Iters: 90, LR: 0.0000047, Total loss: 0.104, Loss x: 0.188, Loss s: 0.020, Mask ratio: 0.723
+[2026-12-02 14:23:59,905][    INFO] Iters: 105, LR: 0.0000047, Total loss: 0.103, Loss x: 0.187, Loss s: 0.019, Mask ratio: 0.722
+[2026-12-02 14:24:05,179][    INFO] Iters: 120, LR: 0.0000047, Total loss: 0.103, Loss x: 0.186, Loss s: 0.020, Mask ratio: 0.725
+[2026-12-02 14:24:06,074][    INFO] ===========> Epoch: 5, LR: 0.0000047, Previous best: 0.00
+[2026-12-02 14:24:07,713][    INFO] Iters: 0, LR: 0.0000047, Total loss: 0.080, Loss x: 0.129, Loss s: 0.030, Mask ratio: 0.722
+[2026-12-02 14:24:12,928][    INFO] Iters: 15, LR: 0.0000047, Total loss: 0.093, Loss x: 0.167, Loss s: 0.019, Mask ratio: 0.745
+[2026-12-02 14:24:18,233][    INFO] Iters: 30, LR: 0.0000047, Total loss: 0.091, Loss x: 0.164, Loss s: 0.018, Mask ratio: 0.744
+[2026-12-02 14:24:23,437][    INFO] Iters: 45, LR: 0.0000047, Total loss: 0.099, Loss x: 0.179, Loss s: 0.019, Mask ratio: 0.745
+[2026-12-02 14:24:28,698][    INFO] Iters: 60, LR: 0.0000047, Total loss: 0.100, Loss x: 0.182, Loss s: 0.019, Mask ratio: 0.740
+[2026-12-02 14:24:33,893][    INFO] Iters: 75, LR: 0.0000047, Total loss: 0.098, Loss x: 0.178, Loss s: 0.019, Mask ratio: 0.742
+[2026-12-02 14:24:39,172][    INFO] Iters: 90, LR: 0.0000047, Total loss: 0.099, Loss x: 0.178, Loss s: 0.019, Mask ratio: 0.741
+[2026-12-02 14:24:44,372][    INFO] Iters: 105, LR: 0.0000047, Total loss: 0.098, Loss x: 0.178, Loss s: 0.019, Mask ratio: 0.742
+[2026-12-02 14:24:49,580][    INFO] Iters: 120, LR: 0.0000047, Total loss: 0.098, Loss x: 0.176, Loss s: 0.020, Mask ratio: 0.741
+[2026-12-02 14:24:50,438][    INFO] ===========> Epoch: 6, LR: 0.0000047, Previous best: 0.00
+[2026-12-02 14:24:52,133][    INFO] Iters: 0, LR: 0.0000047, Total loss: 0.111, Loss x: 0.209, Loss s: 0.012, Mask ratio: 0.795
+[2026-12-02 14:24:57,413][    INFO] Iters: 15, LR: 0.0000047, Total loss: 0.087, Loss x: 0.154, Loss s: 0.020, Mask ratio: 0.757
+[2026-12-02 14:25:02,610][    INFO] Iters: 30, LR: 0.0000046, Total loss: 0.089, Loss x: 0.158, Loss s: 0.019, Mask ratio: 0.751
+[2026-12-02 14:25:07,892][    INFO] Iters: 45, LR: 0.0000046, Total loss: 0.091, Loss x: 0.160, Loss s: 0.021, Mask ratio: 0.758
+[2026-12-02 14:25:13,093][    INFO] Iters: 60, LR: 0.0000046, Total loss: 0.093, Loss x: 0.165, Loss s: 0.020, Mask ratio: 0.756
+[2026-12-02 14:25:18,298][    INFO] Iters: 75, LR: 0.0000046, Total loss: 0.092, Loss x: 0.166, Loss s: 0.019, Mask ratio: 0.756
+[2026-12-02 14:25:23,575][    INFO] Iters: 90, LR: 0.0000046, Total loss: 0.091, Loss x: 0.163, Loss s: 0.019, Mask ratio: 0.763
+[2026-12-02 14:25:28,779][    INFO] Iters: 105, LR: 0.0000046, Total loss: 0.090, Loss x: 0.162, Loss s: 0.019, Mask ratio: 0.762
+[2026-12-02 14:25:34,027][    INFO] Iters: 120, LR: 0.0000046, Total loss: 0.091, Loss x: 0.163, Loss s: 0.019, Mask ratio: 0.765
+[2026-12-02 14:25:34,937][    INFO] ===========> Epoch: 7, LR: 0.0000046, Previous best: 0.00
+[2026-12-02 14:25:36,636][    INFO] Iters: 0, LR: 0.0000046, Total loss: 0.079, Loss x: 0.144, Loss s: 0.013, Mask ratio: 0.764
+[2026-12-02 14:25:41,840][    INFO] Iters: 15, LR: 0.0000046, Total loss: 0.081, Loss x: 0.148, Loss s: 0.013, Mask ratio: 0.760
+[2026-12-02 14:25:47,124][    INFO] Iters: 30, LR: 0.0000046, Total loss: 0.081, Loss x: 0.147, Loss s: 0.014, Mask ratio: 0.771
+[2026-12-02 14:25:52,331][    INFO] Iters: 45, LR: 0.0000046, Total loss: 0.082, Loss x: 0.149, Loss s: 0.015, Mask ratio: 0.762
+[2026-12-02 14:25:57,537][    INFO] Iters: 60, LR: 0.0000046, Total loss: 0.083, Loss x: 0.152, Loss s: 0.015, Mask ratio: 0.767
+[2026-12-02 14:26:02,807][    INFO] Iters: 75, LR: 0.0000046, Total loss: 0.082, Loss x: 0.148, Loss s: 0.015, Mask ratio: 0.770
+[2026-12-02 14:26:08,027][    INFO] Iters: 90, LR: 0.0000046, Total loss: 0.084, Loss x: 0.149, Loss s: 0.018, Mask ratio: 0.771
+[2026-12-02 14:26:13,281][    INFO] Iters: 105, LR: 0.0000046, Total loss: 0.085, Loss x: 0.152, Loss s: 0.019, Mask ratio: 0.772
+[2026-12-02 14:26:18,488][    INFO] Iters: 120, LR: 0.0000045, Total loss: 0.086, Loss x: 0.152, Loss s: 0.020, Mask ratio: 0.773
+[2026-12-02 14:26:19,402][    INFO] ===========> Epoch: 8, LR: 0.0000045, Previous best: 0.00
+[2026-12-02 14:26:21,204][    INFO] Iters: 0, LR: 0.0000045, Total loss: 0.086, Loss x: 0.143, Loss s: 0.028, Mask ratio: 0.767
+[2026-12-02 14:26:26,422][    INFO] Iters: 15, LR: 0.0000045, Total loss: 0.088, Loss x: 0.154, Loss s: 0.021, Mask ratio: 0.772
+[2026-12-02 14:26:31,634][    INFO] Iters: 30, LR: 0.0000045, Total loss: 0.089, Loss x: 0.158, Loss s: 0.020, Mask ratio: 0.774
+[2026-12-02 14:26:36,900][    INFO] Iters: 45, LR: 0.0000045, Total loss: 0.087, Loss x: 0.155, Loss s: 0.020, Mask ratio: 0.772
+[2026-12-02 14:26:42,112][    INFO] Iters: 60, LR: 0.0000045, Total loss: 0.087, Loss x: 0.155, Loss s: 0.019, Mask ratio: 0.777
+[2026-12-02 14:26:47,392][    INFO] Iters: 75, LR: 0.0000045, Total loss: 0.086, Loss x: 0.153, Loss s: 0.018, Mask ratio: 0.780
+[2026-12-02 14:26:52,601][    INFO] Iters: 90, LR: 0.0000045, Total loss: 0.085, Loss x: 0.150, Loss s: 0.020, Mask ratio: 0.778
+[2026-12-02 14:26:57,821][    INFO] Iters: 105, LR: 0.0000045, Total loss: 0.085, Loss x: 0.149, Loss s: 0.021, Mask ratio: 0.778
+[2026-12-02 14:27:03,078][    INFO] Iters: 120, LR: 0.0000045, Total loss: 0.085, Loss x: 0.149, Loss s: 0.021, Mask ratio: 0.780
+[2026-12-02 14:27:03,978][    INFO] ===========> Epoch: 9, LR: 0.0000045, Previous best: 0.00
+[2026-12-02 14:27:05,752][    INFO] Iters: 0, LR: 0.0000045, Total loss: 0.092, Loss x: 0.147, Loss s: 0.036, Mask ratio: 0.867
+[2026-12-02 14:27:10,957][    INFO] Iters: 15, LR: 0.0000045, Total loss: 0.080, Loss x: 0.141, Loss s: 0.020, Mask ratio: 0.809
+[2026-12-02 14:27:16,246][    INFO] Iters: 30, LR: 0.0000045, Total loss: 0.077, Loss x: 0.138, Loss s: 0.017, Mask ratio: 0.797
+[2026-12-02 14:27:21,456][    INFO] Iters: 45, LR: 0.0000045, Total loss: 0.077, Loss x: 0.137, Loss s: 0.018, Mask ratio: 0.799
+[2026-12-02 14:27:26,747][    INFO] Iters: 60, LR: 0.0000045, Total loss: 0.079, Loss x: 0.139, Loss s: 0.019, Mask ratio: 0.796
+[2026-12-02 14:27:31,962][    INFO] Iters: 75, LR: 0.0000045, Total loss: 0.079, Loss x: 0.138, Loss s: 0.020, Mask ratio: 0.794
+[2026-12-02 14:27:37,175][    INFO] Iters: 90, LR: 0.0000044, Total loss: 0.080, Loss x: 0.140, Loss s: 0.019, Mask ratio: 0.795
+[2026-12-02 14:27:42,451][    INFO] Iters: 105, LR: 0.0000044, Total loss: 0.080, Loss x: 0.141, Loss s: 0.019, Mask ratio: 0.793
+[2026-12-02 14:27:47,661][    INFO] Iters: 120, LR: 0.0000044, Total loss: 0.082, Loss x: 0.143, Loss s: 0.020, Mask ratio: 0.794
+[2026-12-02 14:28:02,094][    INFO] ***** Evaluation original ***** >>>> MeanIoU: 57.26
+[2026-12-02 14:28:02,094][    INFO] ***** Evaluation student ***** >>>> MeanIoU: 45.65
+[2026-12-02 14:28:02,661][    INFO] ===========> Epoch: 10, LR: 0.0000044, Previous best: 57.26
+[2026-12-02 14:28:04,590][    INFO] Iters: 0, LR: 0.0000044, Total loss: 0.079, Loss x: 0.138, Loss s: 0.020, Mask ratio: 0.806
+[2026-12-02 14:28:09,908][    INFO] Iters: 15, LR: 0.0000044, Total loss: 0.079, Loss x: 0.140, Loss s: 0.017, Mask ratio: 0.798
+[2026-12-02 14:28:15,117][    INFO] Iters: 30, LR: 0.0000044, Total loss: 0.082, Loss x: 0.147, Loss s: 0.017, Mask ratio: 0.798
+[2026-12-02 14:28:20,331][    INFO] Iters: 45, LR: 0.0000044, Total loss: 0.083, Loss x: 0.145, Loss s: 0.020, Mask ratio: 0.802
+[2026-12-02 14:28:25,613][    INFO] Iters: 60, LR: 0.0000044, Total loss: 0.082, Loss x: 0.144, Loss s: 0.020, Mask ratio: 0.801
+[2026-12-02 14:28:30,887][    INFO] Iters: 75, LR: 0.0000044, Total loss: 0.081, Loss x: 0.141, Loss s: 0.020, Mask ratio: 0.799
+[2026-12-02 14:28:36,092][    INFO] Iters: 90, LR: 0.0000044, Total loss: 0.080, Loss x: 0.140, Loss s: 0.021, Mask ratio: 0.798
+[2026-12-02 14:28:41,336][    INFO] Iters: 105, LR: 0.0000044, Total loss: 0.080, Loss x: 0.138, Loss s: 0.021, Mask ratio: 0.801
+[2026-12-02 14:28:46,536][    INFO] Iters: 120, LR: 0.0000044, Total loss: 0.079, Loss x: 0.138, Loss s: 0.020, Mask ratio: 0.800
+[2026-12-02 14:28:47,499][    INFO] ===========> Epoch: 11, LR: 0.0000044, Previous best: 57.26
+[2026-12-02 14:28:49,230][    INFO] Iters: 0, LR: 0.0000044, Total loss: 0.066, Loss x: 0.115, Loss s: 0.017, Mask ratio: 0.816
+[2026-12-02 14:28:54,436][    INFO] Iters: 15, LR: 0.0000044, Total loss: 0.129, Loss x: 0.171, Loss s: 0.088, Mask ratio: 0.806
+[2026-12-02 14:28:59,731][    INFO] Iters: 30, LR: 0.0000044, Total loss: 0.112, Loss x: 0.163, Loss s: 0.062, Mask ratio: 0.795
+[2026-12-02 14:29:04,938][    INFO] Iters: 45, LR: 0.0000044, Total loss: 0.105, Loss x: 0.159, Loss s: 0.050, Mask ratio: 0.802
+[2026-12-02 14:29:10,149][    INFO] Iters: 60, LR: 0.0000043, Total loss: 0.100, Loss x: 0.155, Loss s: 0.046, Mask ratio: 0.805
+[2026-12-02 14:29:15,364][    INFO] Iters: 75, LR: 0.0000043, Total loss: 0.096, Loss x: 0.151, Loss s: 0.041, Mask ratio: 0.806
+[2026-12-02 14:29:20,716][    INFO] Iters: 90, LR: 0.0000043, Total loss: 0.094, Loss x: 0.150, Loss s: 0.037, Mask ratio: 0.809
+[2026-12-02 14:29:25,924][    INFO] Iters: 105, LR: 0.0000043, Total loss: 0.092, Loss x: 0.149, Loss s: 0.034, Mask ratio: 0.810
+[2026-12-02 14:29:31,167][    INFO] Iters: 120, LR: 0.0000043, Total loss: 0.090, Loss x: 0.148, Loss s: 0.032, Mask ratio: 0.811
+[2026-12-02 14:29:32,075][    INFO] ===========> Epoch: 12, LR: 0.0000043, Previous best: 57.26
+[2026-12-02 14:29:34,151][    INFO] Iters: 0, LR: 0.0000043, Total loss: 0.089, Loss x: 0.138, Loss s: 0.041, Mask ratio: 0.814
+[2026-12-02 14:29:39,337][    INFO] Iters: 15, LR: 0.0000043, Total loss: 0.079, Loss x: 0.136, Loss s: 0.022, Mask ratio: 0.813
+[2026-12-02 14:29:44,623][    INFO] Iters: 30, LR: 0.0000043, Total loss: 0.078, Loss x: 0.134, Loss s: 0.022, Mask ratio: 0.813
+[2026-12-02 14:29:49,822][    INFO] Iters: 45, LR: 0.0000043, Total loss: 0.077, Loss x: 0.132, Loss s: 0.022, Mask ratio: 0.811
+[2026-12-02 14:29:55,025][    INFO] Iters: 60, LR: 0.0000043, Total loss: 0.075, Loss x: 0.130, Loss s: 0.021, Mask ratio: 0.815
+[2026-12-02 14:30:00,324][    INFO] Iters: 75, LR: 0.0000043, Total loss: 0.077, Loss x: 0.133, Loss s: 0.021, Mask ratio: 0.815
+[2026-12-02 14:30:05,536][    INFO] Iters: 90, LR: 0.0000043, Total loss: 0.076, Loss x: 0.131, Loss s: 0.021, Mask ratio: 0.816
+[2026-12-02 14:30:10,932][    INFO] Iters: 105, LR: 0.0000043, Total loss: 0.076, Loss x: 0.131, Loss s: 0.021, Mask ratio: 0.816
+[2026-12-02 14:30:16,327][    INFO] Iters: 120, LR: 0.0000043, Total loss: 0.075, Loss x: 0.130, Loss s: 0.020, Mask ratio: 0.815
+[2026-12-02 14:30:17,235][    INFO] ===========> Epoch: 13, LR: 0.0000043, Previous best: 57.26
+[2026-12-02 14:30:19,052][    INFO] Iters: 0, LR: 0.0000043, Total loss: 0.073, Loss x: 0.124, Loss s: 0.023, Mask ratio: 0.781
+[2026-12-02 14:30:24,259][    INFO] Iters: 15, LR: 0.0000043, Total loss: 0.071, Loss x: 0.123, Loss s: 0.018, Mask ratio: 0.815
+[2026-12-02 14:30:29,527][    INFO] Iters: 30, LR: 0.0000042, Total loss: 0.073, Loss x: 0.129, Loss s: 0.018, Mask ratio: 0.822
+[2026-12-02 14:30:34,727][    INFO] Iters: 45, LR: 0.0000042, Total loss: 0.075, Loss x: 0.131, Loss s: 0.020, Mask ratio: 0.823
+[2026-12-02 14:30:39,925][    INFO] Iters: 60, LR: 0.0000042, Total loss: 0.074, Loss x: 0.129, Loss s: 0.019, Mask ratio: 0.822
+[2026-12-02 14:30:45,191][    INFO] Iters: 75, LR: 0.0000042, Total loss: 0.073, Loss x: 0.127, Loss s: 0.020, Mask ratio: 0.820
+[2026-12-02 14:30:50,396][    INFO] Iters: 90, LR: 0.0000042, Total loss: 0.073, Loss x: 0.126, Loss s: 0.021, Mask ratio: 0.818
+[2026-12-02 14:30:55,665][    INFO] Iters: 105, LR: 0.0000042, Total loss: 0.074, Loss x: 0.127, Loss s: 0.020, Mask ratio: 0.820
+[2026-12-02 14:31:00,864][    INFO] Iters: 120, LR: 0.0000042, Total loss: 0.074, Loss x: 0.127, Loss s: 0.021, Mask ratio: 0.819
+[2026-12-02 14:31:01,786][    INFO] ===========> Epoch: 14, LR: 0.0000042, Previous best: 57.26
+[2026-12-02 14:31:03,544][    INFO] Iters: 0, LR: 0.0000042, Total loss: 0.060, Loss x: 0.089, Loss s: 0.030, Mask ratio: 0.839
+[2026-12-02 14:31:08,881][    INFO] Iters: 15, LR: 0.0000042, Total loss: 0.073, Loss x: 0.124, Loss s: 0.022, Mask ratio: 0.833
+[2026-12-02 14:31:14,087][    INFO] Iters: 30, LR: 0.0000042, Total loss: 0.073, Loss x: 0.125, Loss s: 0.021, Mask ratio: 0.833
+[2026-12-02 14:31:19,376][    INFO] Iters: 45, LR: 0.0000042, Total loss: 0.074, Loss x: 0.126, Loss s: 0.022, Mask ratio: 0.830
+[2026-12-02 14:31:24,590][    INFO] Iters: 60, LR: 0.0000042, Total loss: 0.072, Loss x: 0.123, Loss s: 0.021, Mask ratio: 0.828
+[2026-12-02 14:31:29,861][    INFO] Iters: 75, LR: 0.0000042, Total loss: 0.072, Loss x: 0.124, Loss s: 0.020, Mask ratio: 0.831
+[2026-12-02 14:31:35,067][    INFO] Iters: 90, LR: 0.0000042, Total loss: 0.071, Loss x: 0.122, Loss s: 0.020, Mask ratio: 0.830
+[2026-12-02 14:31:40,271][    INFO] Iters: 105, LR: 0.0000042, Total loss: 0.071, Loss x: 0.122, Loss s: 0.020, Mask ratio: 0.828
+[2026-12-02 14:31:45,480][    INFO] Iters: 120, LR: 0.0000041, Total loss: 0.071, Loss x: 0.121, Loss s: 0.020, Mask ratio: 0.828
+[2026-12-02 14:31:46,436][    INFO] ===========> Epoch: 15, LR: 0.0000041, Previous best: 57.26
+[2026-12-02 14:31:48,230][    INFO] Iters: 0, LR: 0.0000041, Total loss: 0.073, Loss x: 0.133, Loss s: 0.012, Mask ratio: 0.791
+[2026-12-02 14:31:53,459][    INFO] Iters: 15, LR: 0.0000041, Total loss: 0.080, Loss x: 0.127, Loss s: 0.034, Mask ratio: 0.816
+[2026-12-02 14:31:58,775][    INFO] Iters: 30, LR: 0.0000041, Total loss: 0.078, Loss x: 0.126, Loss s: 0.030, Mask ratio: 0.825
+[2026-12-02 14:32:03,983][    INFO] Iters: 45, LR: 0.0000041, Total loss: 0.076, Loss x: 0.125, Loss s: 0.027, Mask ratio: 0.827
+[2026-12-02 14:32:09,251][    INFO] Iters: 60, LR: 0.0000041, Total loss: 0.076, Loss x: 0.127, Loss s: 0.026, Mask ratio: 0.828
+[2026-12-02 14:32:14,453][    INFO] Iters: 75, LR: 0.0000041, Total loss: 0.075, Loss x: 0.123, Loss s: 0.026, Mask ratio: 0.829
+[2026-12-02 14:32:19,663][    INFO] Iters: 90, LR: 0.0000041, Total loss: 0.073, Loss x: 0.123, Loss s: 0.024, Mask ratio: 0.830
+[2026-12-02 14:32:24,874][    INFO] Iters: 105, LR: 0.0000041, Total loss: 0.072, Loss x: 0.120, Loss s: 0.024, Mask ratio: 0.829
+[2026-12-02 14:32:30,123][    INFO] Iters: 120, LR: 0.0000041, Total loss: 0.072, Loss x: 0.119, Loss s: 0.024, Mask ratio: 0.829
+[2026-12-02 14:32:31,054][    INFO] ===========> Epoch: 16, LR: 0.0000041, Previous best: 57.26
+[2026-12-02 14:32:32,909][    INFO] Iters: 0, LR: 0.0000041, Total loss: 0.082, Loss x: 0.122, Loss s: 0.042, Mask ratio: 0.769
+[2026-12-02 14:32:38,099][    INFO] Iters: 15, LR: 0.0000041, Total loss: 0.071, Loss x: 0.118, Loss s: 0.025, Mask ratio: 0.832
+[2026-12-02 14:32:43,372][    INFO] Iters: 30, LR: 0.0000041, Total loss: 0.076, Loss x: 0.126, Loss s: 0.027, Mask ratio: 0.835
+[2026-12-02 14:32:48,572][    INFO] Iters: 45, LR: 0.0000041, Total loss: 0.075, Loss x: 0.125, Loss s: 0.024, Mask ratio: 0.839
+[2026-12-02 14:32:53,846][    INFO] Iters: 60, LR: 0.0000041, Total loss: 0.073, Loss x: 0.124, Loss s: 0.022, Mask ratio: 0.836
+[2026-12-02 14:32:59,052][    INFO] Iters: 75, LR: 0.0000041, Total loss: 0.072, Loss x: 0.122, Loss s: 0.021, Mask ratio: 0.833
+[2026-12-02 14:33:04,261][    INFO] Iters: 90, LR: 0.0000040, Total loss: 0.070, Loss x: 0.120, Loss s: 0.021, Mask ratio: 0.834
+[2026-12-02 14:33:09,526][    INFO] Iters: 105, LR: 0.0000040, Total loss: 0.070, Loss x: 0.121, Loss s: 0.020, Mask ratio: 0.834
+[2026-12-02 14:33:14,729][    INFO] Iters: 120, LR: 0.0000040, Total loss: 0.070, Loss x: 0.121, Loss s: 0.020, Mask ratio: 0.833
+[2026-12-02 14:33:15,662][    INFO] ===========> Epoch: 17, LR: 0.0000040, Previous best: 57.26
+[2026-12-02 14:33:17,591][    INFO] Iters: 0, LR: 0.0000040, Total loss: 0.057, Loss x: 0.089, Loss s: 0.025, Mask ratio: 0.819
+[2026-12-02 14:33:22,867][    INFO] Iters: 15, LR: 0.0000040, Total loss: 0.069, Loss x: 0.115, Loss s: 0.022, Mask ratio: 0.836
+[2026-12-02 14:33:28,069][    INFO] Iters: 30, LR: 0.0000040, Total loss: 0.068, Loss x: 0.115, Loss s: 0.020, Mask ratio: 0.837
+[2026-12-02 14:33:33,344][    INFO] Iters: 45, LR: 0.0000040, Total loss: 0.067, Loss x: 0.113, Loss s: 0.020, Mask ratio: 0.838
+[2026-12-02 14:33:38,546][    INFO] Iters: 60, LR: 0.0000040, Total loss: 0.067, Loss x: 0.114, Loss s: 0.020, Mask ratio: 0.836
+[2026-12-02 14:33:43,756][    INFO] Iters: 75, LR: 0.0000040, Total loss: 0.068, Loss x: 0.114, Loss s: 0.022, Mask ratio: 0.836
+[2026-12-02 14:33:49,018][    INFO] Iters: 90, LR: 0.0000040, Total loss: 0.072, Loss x: 0.119, Loss s: 0.026, Mask ratio: 0.836
+[2026-12-02 14:33:54,222][    INFO] Iters: 105, LR: 0.0000040, Total loss: 0.073, Loss x: 0.119, Loss s: 0.026, Mask ratio: 0.836
+[2026-12-02 14:33:59,423][    INFO] Iters: 120, LR: 0.0000040, Total loss: 0.074, Loss x: 0.121, Loss s: 0.028, Mask ratio: 0.837
+[2026-12-02 14:34:00,304][    INFO] ===========> Epoch: 18, LR: 0.0000040, Previous best: 57.26
+[2026-12-02 14:34:02,086][    INFO] Iters: 0, LR: 0.0000040, Total loss: 0.062, Loss x: 0.101, Loss s: 0.023, Mask ratio: 0.798
+[2026-12-02 14:34:07,395][    INFO] Iters: 15, LR: 0.0000040, Total loss: 0.068, Loss x: 0.119, Loss s: 0.017, Mask ratio: 0.834
+[2026-12-02 14:34:12,603][    INFO] Iters: 30, LR: 0.0000040, Total loss: 0.067, Loss x: 0.115, Loss s: 0.019, Mask ratio: 0.836
+[2026-12-02 14:34:17,804][    INFO] Iters: 45, LR: 0.0000040, Total loss: 0.069, Loss x: 0.119, Loss s: 0.020, Mask ratio: 0.834
+[2026-12-02 14:34:23,070][    INFO] Iters: 60, LR: 0.0000039, Total loss: 0.069, Loss x: 0.118, Loss s: 0.021, Mask ratio: 0.834
+[2026-12-02 14:34:28,273][    INFO] Iters: 75, LR: 0.0000039, Total loss: 0.069, Loss x: 0.117, Loss s: 0.020, Mask ratio: 0.835
+[2026-12-02 14:34:33,523][    INFO] Iters: 90, LR: 0.0000039, Total loss: 0.067, Loss x: 0.114, Loss s: 0.020, Mask ratio: 0.837
+[2026-12-02 14:34:38,732][    INFO] Iters: 105, LR: 0.0000039, Total loss: 0.066, Loss x: 0.114, Loss s: 0.019, Mask ratio: 0.837
+[2026-12-02 14:34:43,944][    INFO] Iters: 120, LR: 0.0000039, Total loss: 0.067, Loss x: 0.114, Loss s: 0.020, Mask ratio: 0.836
+[2026-12-02 14:34:44,889][    INFO] ===========> Epoch: 19, LR: 0.0000039, Previous best: 57.26
+[2026-12-02 14:34:47,237][    INFO] Iters: 0, LR: 0.0000039, Total loss: 0.060, Loss x: 0.109, Loss s: 0.011, Mask ratio: 0.859
+[2026-12-02 14:34:52,423][    INFO] Iters: 15, LR: 0.0000039, Total loss: 0.066, Loss x: 0.113, Loss s: 0.018, Mask ratio: 0.836
+[2026-12-02 14:34:57,635][    INFO] Iters: 30, LR: 0.0000039, Total loss: 0.065, Loss x: 0.112, Loss s: 0.017, Mask ratio: 0.837
+[2026-12-02 14:35:02,850][    INFO] Iters: 45, LR: 0.0000039, Total loss: 0.065, Loss x: 0.109, Loss s: 0.022, Mask ratio: 0.838
+[2026-12-02 14:35:08,136][    INFO] Iters: 60, LR: 0.0000039, Total loss: 0.067, Loss x: 0.112, Loss s: 0.022, Mask ratio: 0.839
+[2026-12-02 14:35:13,347][    INFO] Iters: 75, LR: 0.0000039, Total loss: 0.067, Loss x: 0.112, Loss s: 0.022, Mask ratio: 0.840
+[2026-12-02 14:35:18,608][    INFO] Iters: 90, LR: 0.0000039, Total loss: 0.067, Loss x: 0.112, Loss s: 0.021, Mask ratio: 0.840
+[2026-12-02 14:35:23,811][    INFO] Iters: 105, LR: 0.0000039, Total loss: 0.066, Loss x: 0.112, Loss s: 0.021, Mask ratio: 0.839
+[2026-12-02 14:35:29,043][    INFO] Iters: 120, LR: 0.0000039, Total loss: 0.065, Loss x: 0.110, Loss s: 0.020, Mask ratio: 0.839
+[2026-12-02 14:35:43,097][    INFO] ***** Evaluation original ***** >>>> MeanIoU: 62.32
+[2026-12-02 14:35:43,097][    INFO] ***** Evaluation student ***** >>>> MeanIoU: 61.41
+[2026-12-02 14:35:43,575][    INFO] ===========> Epoch: 20, LR: 0.0000039, Previous best: 62.32
+[2026-12-02 14:35:45,709][    INFO] Iters: 0, LR: 0.0000039, Total loss: 0.064, Loss x: 0.087, Loss s: 0.041, Mask ratio: 0.822
+[2026-12-02 14:35:50,888][    INFO] Iters: 15, LR: 0.0000039, Total loss: 0.062, Loss x: 0.107, Loss s: 0.018, Mask ratio: 0.844
+[2026-12-02 14:35:56,070][    INFO] Iters: 30, LR: 0.0000038, Total loss: 0.062, Loss x: 0.107, Loss s: 0.018, Mask ratio: 0.840
+[2026-12-02 14:36:01,269][    INFO] Iters: 45, LR: 0.0000038, Total loss: 0.062, Loss x: 0.106, Loss s: 0.019, Mask ratio: 0.840
+[2026-12-02 14:36:06,547][    INFO] Iters: 60, LR: 0.0000038, Total loss: 0.063, Loss x: 0.108, Loss s: 0.018, Mask ratio: 0.841
+[2026-12-02 14:36:11,745][    INFO] Iters: 75, LR: 0.0000038, Total loss: 0.065, Loss x: 0.111, Loss s: 0.019, Mask ratio: 0.840
+[2026-12-02 14:36:16,995][    INFO] Iters: 90, LR: 0.0000038, Total loss: 0.066, Loss x: 0.113, Loss s: 0.019, Mask ratio: 0.841
+[2026-12-02 14:36:22,193][    INFO] Iters: 105, LR: 0.0000038, Total loss: 0.068, Loss x: 0.116, Loss s: 0.020, Mask ratio: 0.842
+[2026-12-02 14:36:27,383][    INFO] Iters: 120, LR: 0.0000038, Total loss: 0.068, Loss x: 0.116, Loss s: 0.020, Mask ratio: 0.842
+[2026-12-02 14:36:28,316][    INFO] ===========> Epoch: 21, LR: 0.0000038, Previous best: 62.32
+[2026-12-02 14:36:30,359][    INFO] Iters: 0, LR: 0.0000038, Total loss: 0.076, Loss x: 0.141, Loss s: 0.011, Mask ratio: 0.849
+[2026-12-02 14:36:35,557][    INFO] Iters: 15, LR: 0.0000038, Total loss: 0.068, Loss x: 0.117, Loss s: 0.020, Mask ratio: 0.853
+[2026-12-02 14:36:40,858][    INFO] Iters: 30, LR: 0.0000038, Total loss: 0.067, Loss x: 0.113, Loss s: 0.022, Mask ratio: 0.847
+[2026-12-02 14:36:46,055][    INFO] Iters: 45, LR: 0.0000038, Total loss: 0.065, Loss x: 0.109, Loss s: 0.020, Mask ratio: 0.847
+[2026-12-02 14:36:51,355][    INFO] Iters: 60, LR: 0.0000038, Total loss: 0.064, Loss x: 0.108, Loss s: 0.019, Mask ratio: 0.848
+[2026-12-02 14:36:56,614][    INFO] Iters: 75, LR: 0.0000038, Total loss: 0.063, Loss x: 0.109, Loss s: 0.018, Mask ratio: 0.847
+[2026-12-02 14:37:01,900][    INFO] Iters: 90, LR: 0.0000038, Total loss: 0.062, Loss x: 0.106, Loss s: 0.017, Mask ratio: 0.845
+[2026-12-02 14:37:07,099][    INFO] Iters: 105, LR: 0.0000038, Total loss: 0.062, Loss x: 0.106, Loss s: 0.017, Mask ratio: 0.845
+[2026-12-02 14:37:12,331][    INFO] Iters: 120, LR: 0.0000037, Total loss: 0.062, Loss x: 0.107, Loss s: 0.018, Mask ratio: 0.844
+[2026-12-02 14:37:13,252][    INFO] ===========> Epoch: 22, LR: 0.0000037, Previous best: 62.32
+[2026-12-02 14:37:15,044][    INFO] Iters: 0, LR: 0.0000037, Total loss: 0.079, Loss x: 0.140, Loss s: 0.019, Mask ratio: 0.863
+[2026-12-02 14:37:20,267][    INFO] Iters: 15, LR: 0.0000037, Total loss: 0.060, Loss x: 0.101, Loss s: 0.018, Mask ratio: 0.842
+[2026-12-02 14:37:25,461][    INFO] Iters: 30, LR: 0.0000037, Total loss: 0.063, Loss x: 0.109, Loss s: 0.016, Mask ratio: 0.845
+[2026-12-02 14:37:30,743][    INFO] Iters: 45, LR: 0.0000037, Total loss: 0.065, Loss x: 0.109, Loss s: 0.021, Mask ratio: 0.839
+[2026-12-02 14:37:35,940][    INFO] Iters: 60, LR: 0.0000037, Total loss: 0.071, Loss x: 0.112, Loss s: 0.030, Mask ratio: 0.841
+[2026-12-02 14:37:41,147][    INFO] Iters: 75, LR: 0.0000037, Total loss: 0.083, Loss x: 0.122, Loss s: 0.043, Mask ratio: 0.841
+[2026-12-02 14:37:46,414][    INFO] Iters: 90, LR: 0.0000037, Total loss: 0.088, Loss x: 0.132, Loss s: 0.045, Mask ratio: 0.842
+[2026-12-02 14:37:51,620][    INFO] Iters: 105, LR: 0.0000037, Total loss: 0.089, Loss x: 0.135, Loss s: 0.044, Mask ratio: 0.841
+[2026-12-02 14:37:56,866][    INFO] Iters: 120, LR: 0.0000037, Total loss: 0.088, Loss x: 0.135, Loss s: 0.041, Mask ratio: 0.840
+[2026-12-02 14:37:57,779][    INFO] ===========> Epoch: 23, LR: 0.0000037, Previous best: 62.32
+[2026-12-02 14:37:59,415][    INFO] Iters: 0, LR: 0.0000037, Total loss: 0.066, Loss x: 0.109, Loss s: 0.023, Mask ratio: 0.806
+[2026-12-02 14:38:04,616][    INFO] Iters: 15, LR: 0.0000037, Total loss: 0.072, Loss x: 0.127, Loss s: 0.016, Mask ratio: 0.829
+[2026-12-02 14:38:09,821][    INFO] Iters: 30, LR: 0.0000037, Total loss: 0.071, Loss x: 0.122, Loss s: 0.019, Mask ratio: 0.830
+[2026-12-02 14:38:15,110][    INFO] Iters: 45, LR: 0.0000037, Total loss: 0.069, Loss x: 0.120, Loss s: 0.019, Mask ratio: 0.830
+[2026-12-02 14:38:20,318][    INFO] Iters: 60, LR: 0.0000037, Total loss: 0.070, Loss x: 0.121, Loss s: 0.019, Mask ratio: 0.829
+[2026-12-02 14:38:25,575][    INFO] Iters: 75, LR: 0.0000036, Total loss: 0.069, Loss x: 0.120, Loss s: 0.019, Mask ratio: 0.830
+[2026-12-02 14:38:30,786][    INFO] Iters: 90, LR: 0.0000036, Total loss: 0.068, Loss x: 0.119, Loss s: 0.018, Mask ratio: 0.832
+[2026-12-02 14:38:36,049][    INFO] Iters: 105, LR: 0.0000036, Total loss: 0.068, Loss x: 0.117, Loss s: 0.018, Mask ratio: 0.833
+[2026-12-02 14:38:41,252][    INFO] Iters: 120, LR: 0.0000036, Total loss: 0.067, Loss x: 0.115, Loss s: 0.018, Mask ratio: 0.833
+[2026-12-02 14:38:42,130][    INFO] ===========> Epoch: 24, LR: 0.0000036, Previous best: 62.32
+[2026-12-02 14:38:43,836][    INFO] Iters: 0, LR: 0.0000036, Total loss: 0.064, Loss x: 0.096, Loss s: 0.031, Mask ratio: 0.829
+[2026-12-02 14:38:49,104][    INFO] Iters: 15, LR: 0.0000036, Total loss: 0.066, Loss x: 0.115, Loss s: 0.016, Mask ratio: 0.840
+[2026-12-02 14:38:54,313][    INFO] Iters: 30, LR: 0.0000036, Total loss: 0.067, Loss x: 0.116, Loss s: 0.018, Mask ratio: 0.839
+[2026-12-02 14:38:59,520][    INFO] Iters: 45, LR: 0.0000036, Total loss: 0.064, Loss x: 0.112, Loss s: 0.017, Mask ratio: 0.837
+[2026-12-02 14:39:04,781][    INFO] Iters: 60, LR: 0.0000036, Total loss: 0.064, Loss x: 0.111, Loss s: 0.017, Mask ratio: 0.840
+[2026-12-02 14:39:09,990][    INFO] Iters: 75, LR: 0.0000036, Total loss: 0.064, Loss x: 0.111, Loss s: 0.017, Mask ratio: 0.838
+[2026-12-02 14:39:15,246][    INFO] Iters: 90, LR: 0.0000036, Total loss: 0.063, Loss x: 0.109, Loss s: 0.016, Mask ratio: 0.839
+[2026-12-02 14:39:20,464][    INFO] Iters: 105, LR: 0.0000036, Total loss: 0.063, Loss x: 0.110, Loss s: 0.016, Mask ratio: 0.840
+[2026-12-02 14:39:25,748][    INFO] Iters: 120, LR: 0.0000036, Total loss: 0.062, Loss x: 0.109, Loss s: 0.016, Mask ratio: 0.840
+[2026-12-02 14:39:26,657][    INFO] ===========> Epoch: 25, LR: 0.0000036, Previous best: 62.32
+[2026-12-02 14:39:28,346][    INFO] Iters: 0, LR: 0.0000036, Total loss: 0.068, Loss x: 0.129, Loss s: 0.008, Mask ratio: 0.844
+[2026-12-02 14:39:33,548][    INFO] Iters: 15, LR: 0.0000036, Total loss: 0.060, Loss x: 0.104, Loss s: 0.015, Mask ratio: 0.837
+[2026-12-02 14:39:38,901][    INFO] Iters: 30, LR: 0.0000036, Total loss: 0.060, Loss x: 0.106, Loss s: 0.015, Mask ratio: 0.837
+[2026-12-02 14:39:44,108][    INFO] Iters: 45, LR: 0.0000035, Total loss: 0.061, Loss x: 0.108, Loss s: 0.014, Mask ratio: 0.836
+[2026-12-02 14:39:49,366][    INFO] Iters: 60, LR: 0.0000035, Total loss: 0.059, Loss x: 0.104, Loss s: 0.014, Mask ratio: 0.837
+[2026-12-02 14:39:54,566][    INFO] Iters: 75, LR: 0.0000035, Total loss: 0.059, Loss x: 0.103, Loss s: 0.014, Mask ratio: 0.840
+[2026-12-02 14:39:59,863][    INFO] Iters: 90, LR: 0.0000035, Total loss: 0.060, Loss x: 0.104, Loss s: 0.016, Mask ratio: 0.840
+[2026-12-02 14:40:05,071][    INFO] Iters: 105, LR: 0.0000035, Total loss: 0.060, Loss x: 0.104, Loss s: 0.016, Mask ratio: 0.840
+[2026-12-02 14:40:10,491][    INFO] Iters: 120, LR: 0.0000035, Total loss: 0.060, Loss x: 0.105, Loss s: 0.016, Mask ratio: 0.840
+[2026-12-02 14:40:11,378][    INFO] ===========> Epoch: 26, LR: 0.0000035, Previous best: 62.32
+[2026-12-02 14:40:13,143][    INFO] Iters: 0, LR: 0.0000035, Total loss: 0.076, Loss x: 0.141, Loss s: 0.012, Mask ratio: 0.860
+[2026-12-02 14:40:18,444][    INFO] Iters: 15, LR: 0.0000035, Total loss: 0.062, Loss x: 0.107, Loss s: 0.017, Mask ratio: 0.846
+[2026-12-02 14:40:23,657][    INFO] Iters: 30, LR: 0.0000035, Total loss: 0.060, Loss x: 0.104, Loss s: 0.016, Mask ratio: 0.848
+[2026-12-02 14:40:28,866][    INFO] Iters: 45, LR: 0.0000035, Total loss: 0.059, Loss x: 0.102, Loss s: 0.016, Mask ratio: 0.846
+[2026-12-02 14:40:34,138][    INFO] Iters: 60, LR: 0.0000035, Total loss: 0.059, Loss x: 0.102, Loss s: 0.016, Mask ratio: 0.842
+[2026-12-02 14:40:39,349][    INFO] Iters: 75, LR: 0.0000035, Total loss: 0.060, Loss x: 0.103, Loss s: 0.016, Mask ratio: 0.842
+[2026-12-02 14:40:44,556][    INFO] Iters: 90, LR: 0.0000035, Total loss: 0.059, Loss x: 0.102, Loss s: 0.016, Mask ratio: 0.844
+[2026-12-02 14:40:49,820][    INFO] Iters: 105, LR: 0.0000035, Total loss: 0.058, Loss x: 0.101, Loss s: 0.015, Mask ratio: 0.845
+[2026-12-02 14:40:55,024][    INFO] Iters: 120, LR: 0.0000035, Total loss: 0.058, Loss x: 0.101, Loss s: 0.016, Mask ratio: 0.845
+[2026-12-02 14:40:55,897][    INFO] ===========> Epoch: 27, LR: 0.0000035, Previous best: 62.32
+[2026-12-02 14:40:57,490][    INFO] Iters: 0, LR: 0.0000035, Total loss: 0.055, Loss x: 0.095, Loss s: 0.014, Mask ratio: 0.856
+[2026-12-02 14:41:02,767][    INFO] Iters: 15, LR: 0.0000034, Total loss: 0.061, Loss x: 0.103, Loss s: 0.019, Mask ratio: 0.838
+[2026-12-02 14:41:07,968][    INFO] Iters: 30, LR: 0.0000034, Total loss: 0.059, Loss x: 0.100, Loss s: 0.017, Mask ratio: 0.841
+[2026-12-02 14:41:13,230][    INFO] Iters: 45, LR: 0.0000034, Total loss: 0.059, Loss x: 0.101, Loss s: 0.018, Mask ratio: 0.844
+[2026-12-02 14:41:18,440][    INFO] Iters: 60, LR: 0.0000034, Total loss: 0.059, Loss x: 0.101, Loss s: 0.018, Mask ratio: 0.849
+[2026-12-02 14:41:23,643][    INFO] Iters: 75, LR: 0.0000034, Total loss: 0.060, Loss x: 0.101, Loss s: 0.018, Mask ratio: 0.849
+[2026-12-02 14:41:28,894][    INFO] Iters: 90, LR: 0.0000034, Total loss: 0.059, Loss x: 0.100, Loss s: 0.017, Mask ratio: 0.847
+[2026-12-02 14:41:34,180][    INFO] Iters: 105, LR: 0.0000034, Total loss: 0.058, Loss x: 0.099, Loss s: 0.017, Mask ratio: 0.848
+[2026-12-02 14:41:39,386][    INFO] Iters: 120, LR: 0.0000034, Total loss: 0.058, Loss x: 0.099, Loss s: 0.017, Mask ratio: 0.848
+[2026-12-02 14:41:40,312][    INFO] ===========> Epoch: 28, LR: 0.0000034, Previous best: 62.32
+[2026-12-02 14:41:42,032][    INFO] Iters: 0, LR: 0.0000034, Total loss: 0.048, Loss x: 0.079, Loss s: 0.016, Mask ratio: 0.855
+[2026-12-02 14:41:47,504][    INFO] Iters: 15, LR: 0.0000034, Total loss: 0.055, Loss x: 0.096, Loss s: 0.015, Mask ratio: 0.856
+[2026-12-02 14:41:52,803][    INFO] Iters: 30, LR: 0.0000034, Total loss: 0.055, Loss x: 0.095, Loss s: 0.015, Mask ratio: 0.852
+[2026-12-02 14:41:58,003][    INFO] Iters: 45, LR: 0.0000034, Total loss: 0.055, Loss x: 0.095, Loss s: 0.015, Mask ratio: 0.851
+[2026-12-02 14:42:03,261][    INFO] Iters: 60, LR: 0.0000034, Total loss: 0.057, Loss x: 0.098, Loss s: 0.016, Mask ratio: 0.850
+[2026-12-02 14:42:08,468][    INFO] Iters: 75, LR: 0.0000034, Total loss: 0.056, Loss x: 0.097, Loss s: 0.015, Mask ratio: 0.850
+[2026-12-02 14:42:13,750][    INFO] Iters: 90, LR: 0.0000033, Total loss: 0.056, Loss x: 0.096, Loss s: 0.015, Mask ratio: 0.850
+[2026-12-02 14:42:18,958][    INFO] Iters: 105, LR: 0.0000033, Total loss: 0.056, Loss x: 0.097, Loss s: 0.016, Mask ratio: 0.850
+[2026-12-02 14:42:24,160][    INFO] Iters: 120, LR: 0.0000033, Total loss: 0.060, Loss x: 0.099, Loss s: 0.020, Mask ratio: 0.852
+[2026-12-02 14:42:25,030][    INFO] ===========> Epoch: 29, LR: 0.0000033, Previous best: 62.32
+[2026-12-02 14:42:26,907][    INFO] Iters: 0, LR: 0.0000033, Total loss: 0.095, Loss x: 0.107, Loss s: 0.084, Mask ratio: 0.839
+[2026-12-02 14:42:32,213][    INFO] Iters: 15, LR: 0.0000033, Total loss: 0.080, Loss x: 0.126, Loss s: 0.033, Mask ratio: 0.850
+[2026-12-02 14:42:37,473][    INFO] Iters: 30, LR: 0.0000033, Total loss: 0.076, Loss x: 0.119, Loss s: 0.032, Mask ratio: 0.852
+[2026-12-02 14:42:42,663][    INFO] Iters: 45, LR: 0.0000033, Total loss: 0.076, Loss x: 0.119, Loss s: 0.033, Mask ratio: 0.852
+[2026-12-02 14:42:47,870][    INFO] Iters: 60, LR: 0.0000033, Total loss: 0.075, Loss x: 0.116, Loss s: 0.034, Mask ratio: 0.853
+[2026-12-02 14:42:53,085][    INFO] Iters: 75, LR: 0.0000033, Total loss: 0.073, Loss x: 0.115, Loss s: 0.032, Mask ratio: 0.853
+[2026-12-02 14:42:58,342][    INFO] Iters: 90, LR: 0.0000033, Total loss: 0.072, Loss x: 0.114, Loss s: 0.030, Mask ratio: 0.855
+[2026-12-02 14:43:03,550][    INFO] Iters: 105, LR: 0.0000033, Total loss: 0.070, Loss x: 0.112, Loss s: 0.028, Mask ratio: 0.853
+[2026-12-02 14:43:08,802][    INFO] Iters: 120, LR: 0.0000033, Total loss: 0.068, Loss x: 0.110, Loss s: 0.026, Mask ratio: 0.853
+[2026-12-02 14:43:22,990][    INFO] ***** Evaluation original ***** >>>> MeanIoU: 62.52
+[2026-12-02 14:43:22,991][    INFO] ***** Evaluation student ***** >>>> MeanIoU: 61.35
+[2026-12-02 14:43:23,481][    INFO] ===========> Epoch: 30, LR: 0.0000033, Previous best: 62.52
+[2026-12-02 14:43:25,632][    INFO] Iters: 0, LR: 0.0000033, Total loss: 0.053, Loss x: 0.092, Loss s: 0.015, Mask ratio: 0.834
+[2026-12-02 14:43:30,902][    INFO] Iters: 15, LR: 0.0000033, Total loss: 0.053, Loss x: 0.090, Loss s: 0.015, Mask ratio: 0.848
+[2026-12-02 14:43:36,102][    INFO] Iters: 30, LR: 0.0000033, Total loss: 0.053, Loss x: 0.092, Loss s: 0.014, Mask ratio: 0.846
+[2026-12-02 14:43:41,295][    INFO] Iters: 45, LR: 0.0000033, Total loss: 0.054, Loss x: 0.093, Loss s: 0.016, Mask ratio: 0.850
+[2026-12-02 14:43:46,490][    INFO] Iters: 60, LR: 0.0000032, Total loss: 0.056, Loss x: 0.095, Loss s: 0.017, Mask ratio: 0.851
+[2026-12-02 14:43:51,746][    INFO] Iters: 75, LR: 0.0000032, Total loss: 0.059, Loss x: 0.097, Loss s: 0.020, Mask ratio: 0.852
+[2026-12-02 14:43:56,947][    INFO] Iters: 90, LR: 0.0000032, Total loss: 0.059, Loss x: 0.098, Loss s: 0.021, Mask ratio: 0.851
+[2026-12-02 14:44:02,207][    INFO] Iters: 105, LR: 0.0000032, Total loss: 0.060, Loss x: 0.098, Loss s: 0.021, Mask ratio: 0.853
+[2026-12-02 14:44:07,409][    INFO] Iters: 120, LR: 0.0000032, Total loss: 0.061, Loss x: 0.099, Loss s: 0.022, Mask ratio: 0.853
+[2026-12-02 14:44:08,333][    INFO] ===========> Epoch: 31, LR: 0.0000032, Previous best: 62.52
+[2026-12-02 14:44:10,226][    INFO] Iters: 0, LR: 0.0000032, Total loss: 0.059, Loss x: 0.103, Loss s: 0.016, Mask ratio: 0.836
+[2026-12-02 14:44:15,452][    INFO] Iters: 15, LR: 0.0000032, Total loss: 0.057, Loss x: 0.095, Loss s: 0.018, Mask ratio: 0.848
+[2026-12-02 14:44:20,754][    INFO] Iters: 30, LR: 0.0000032, Total loss: 0.056, Loss x: 0.091, Loss s: 0.022, Mask ratio: 0.851
+[2026-12-02 14:44:25,956][    INFO] Iters: 45, LR: 0.0000032, Total loss: 0.058, Loss x: 0.096, Loss s: 0.020, Mask ratio: 0.852
+[2026-12-02 14:44:31,218][    INFO] Iters: 60, LR: 0.0000032, Total loss: 0.058, Loss x: 0.096, Loss s: 0.020, Mask ratio: 0.853
+[2026-12-02 14:44:36,441][    INFO] Iters: 75, LR: 0.0000032, Total loss: 0.057, Loss x: 0.096, Loss s: 0.019, Mask ratio: 0.853
+[2026-12-02 14:44:41,725][    INFO] Iters: 90, LR: 0.0000032, Total loss: 0.058, Loss x: 0.097, Loss s: 0.019, Mask ratio: 0.854
+[2026-12-02 14:44:46,929][    INFO] Iters: 105, LR: 0.0000032, Total loss: 0.057, Loss x: 0.096, Loss s: 0.018, Mask ratio: 0.854
+[2026-12-02 14:44:52,184][    INFO] Iters: 120, LR: 0.0000032, Total loss: 0.057, Loss x: 0.096, Loss s: 0.018, Mask ratio: 0.854
+[2026-12-02 14:44:53,087][    INFO] ===========> Epoch: 32, LR: 0.0000032, Previous best: 62.52
+[2026-12-02 14:44:55,168][    INFO] Iters: 0, LR: 0.0000032, Total loss: 0.041, Loss x: 0.075, Loss s: 0.007, Mask ratio: 0.880
+[2026-12-02 14:45:00,370][    INFO] Iters: 15, LR: 0.0000031, Total loss: 0.057, Loss x: 0.097, Loss s: 0.017, Mask ratio: 0.871
+[2026-12-02 14:45:05,663][    INFO] Iters: 30, LR: 0.0000031, Total loss: 0.059, Loss x: 0.098, Loss s: 0.020, Mask ratio: 0.865
+[2026-12-02 14:45:10,867][    INFO] Iters: 45, LR: 0.0000031, Total loss: 0.059, Loss x: 0.099, Loss s: 0.018, Mask ratio: 0.863
+[2026-12-02 14:45:16,088][    INFO] Iters: 60, LR: 0.0000031, Total loss: 0.059, Loss x: 0.098, Loss s: 0.020, Mask ratio: 0.865
+[2026-12-02 14:45:21,346][    INFO] Iters: 75, LR: 0.0000031, Total loss: 0.059, Loss x: 0.098, Loss s: 0.020, Mask ratio: 0.865
+[2026-12-02 14:45:26,550][    INFO] Iters: 90, LR: 0.0000031, Total loss: 0.061, Loss x: 0.098, Loss s: 0.025, Mask ratio: 0.862
+[2026-12-02 14:45:31,765][    INFO] Iters: 105, LR: 0.0000031, Total loss: 0.064, Loss x: 0.100, Loss s: 0.027, Mask ratio: 0.862
+[2026-12-02 14:45:37,019][    INFO] Iters: 120, LR: 0.0000031, Total loss: 0.064, Loss x: 0.101, Loss s: 0.027, Mask ratio: 0.860
+[2026-12-02 14:45:37,928][    INFO] ===========> Epoch: 33, LR: 0.0000031, Previous best: 62.52
+[2026-12-02 14:45:39,707][    INFO] Iters: 0, LR: 0.0000031, Total loss: 0.065, Loss x: 0.099, Loss s: 0.032, Mask ratio: 0.836
+[2026-12-02 14:45:44,889][    INFO] Iters: 15, LR: 0.0000031, Total loss: 0.057, Loss x: 0.095, Loss s: 0.020, Mask ratio: 0.850
+[2026-12-02 14:45:50,200][    INFO] Iters: 30, LR: 0.0000031, Total loss: 0.060, Loss x: 0.098, Loss s: 0.022, Mask ratio: 0.855
+[2026-12-02 14:45:55,417][    INFO] Iters: 45, LR: 0.0000031, Total loss: 0.061, Loss x: 0.101, Loss s: 0.021, Mask ratio: 0.856
+[2026-12-02 14:46:00,649][    INFO] Iters: 60, LR: 0.0000031, Total loss: 0.061, Loss x: 0.102, Loss s: 0.020, Mask ratio: 0.854
+[2026-12-02 14:46:05,927][    INFO] Iters: 75, LR: 0.0000031, Total loss: 0.059, Loss x: 0.099, Loss s: 0.019, Mask ratio: 0.854
+[2026-12-02 14:46:11,125][    INFO] Iters: 90, LR: 0.0000031, Total loss: 0.059, Loss x: 0.099, Loss s: 0.019, Mask ratio: 0.856
+[2026-12-02 14:46:16,379][    INFO] Iters: 105, LR: 0.0000030, Total loss: 0.059, Loss x: 0.100, Loss s: 0.019, Mask ratio: 0.856
+[2026-12-02 14:46:21,649][    INFO] Iters: 120, LR: 0.0000030, Total loss: 0.059, Loss x: 0.099, Loss s: 0.019, Mask ratio: 0.857
+[2026-12-02 14:46:22,542][    INFO] ===========> Epoch: 34, LR: 0.0000030, Previous best: 62.52
+[2026-12-02 14:46:24,558][    INFO] Iters: 0, LR: 0.0000030, Total loss: 0.057, Loss x: 0.095, Loss s: 0.019, Mask ratio: 0.831
+[2026-12-02 14:46:29,751][    INFO] Iters: 15, LR: 0.0000030, Total loss: 0.058, Loss x: 0.096, Loss s: 0.020, Mask ratio: 0.857
+[2026-12-02 14:46:34,956][    INFO] Iters: 30, LR: 0.0000030, Total loss: 0.058, Loss x: 0.100, Loss s: 0.017, Mask ratio: 0.857
+[2026-12-02 14:46:40,236][    INFO] Iters: 45, LR: 0.0000030, Total loss: 0.058, Loss x: 0.099, Loss s: 0.016, Mask ratio: 0.859
+[2026-12-02 14:46:45,444][    INFO] Iters: 60, LR: 0.0000030, Total loss: 0.056, Loss x: 0.096, Loss s: 0.016, Mask ratio: 0.856
+[2026-12-02 14:46:50,692][    INFO] Iters: 75, LR: 0.0000030, Total loss: 0.057, Loss x: 0.097, Loss s: 0.017, Mask ratio: 0.856
+[2026-12-02 14:46:55,900][    INFO] Iters: 90, LR: 0.0000030, Total loss: 0.056, Loss x: 0.096, Loss s: 0.016, Mask ratio: 0.855
+[2026-12-02 14:47:01,170][    INFO] Iters: 105, LR: 0.0000030, Total loss: 0.056, Loss x: 0.096, Loss s: 0.016, Mask ratio: 0.857
+[2026-12-02 14:47:06,379][    INFO] Iters: 120, LR: 0.0000030, Total loss: 0.055, Loss x: 0.095, Loss s: 0.015, Mask ratio: 0.858
+[2026-12-02 14:47:07,291][    INFO] ===========> Epoch: 35, LR: 0.0000030, Previous best: 62.52
+[2026-12-02 14:47:09,137][    INFO] Iters: 0, LR: 0.0000030, Total loss: 0.046, Loss x: 0.086, Loss s: 0.006, Mask ratio: 0.905
+[2026-12-02 14:47:14,339][    INFO] Iters: 15, LR: 0.0000030, Total loss: 0.054, Loss x: 0.093, Loss s: 0.014, Mask ratio: 0.857
+[2026-12-02 14:47:19,622][    INFO] Iters: 30, LR: 0.0000030, Total loss: 0.052, Loss x: 0.091, Loss s: 0.014, Mask ratio: 0.860
+[2026-12-02 14:47:24,825][    INFO] Iters: 45, LR: 0.0000030, Total loss: 0.052, Loss x: 0.088, Loss s: 0.015, Mask ratio: 0.860
+[2026-12-02 14:47:30,082][    INFO] Iters: 60, LR: 0.0000029, Total loss: 0.052, Loss x: 0.090, Loss s: 0.015, Mask ratio: 0.863
+[2026-12-02 14:47:35,293][    INFO] Iters: 75, LR: 0.0000029, Total loss: 0.052, Loss x: 0.090, Loss s: 0.015, Mask ratio: 0.862
+[2026-12-02 14:47:40,578][    INFO] Iters: 90, LR: 0.0000029, Total loss: 0.052, Loss x: 0.090, Loss s: 0.015, Mask ratio: 0.860
+[2026-12-02 14:47:45,786][    INFO] Iters: 105, LR: 0.0000029, Total loss: 0.052, Loss x: 0.090, Loss s: 0.014, Mask ratio: 0.861
+[2026-12-02 14:47:50,991][    INFO] Iters: 120, LR: 0.0000029, Total loss: 0.052, Loss x: 0.090, Loss s: 0.014, Mask ratio: 0.862
+[2026-12-02 14:47:51,877][    INFO] ===========> Epoch: 36, LR: 0.0000029, Previous best: 62.52
+[2026-12-02 14:47:53,792][    INFO] Iters: 0, LR: 0.0000029, Total loss: 0.060, Loss x: 0.111, Loss s: 0.010, Mask ratio: 0.865
+[2026-12-02 14:47:59,091][    INFO] Iters: 15, LR: 0.0000029, Total loss: 0.053, Loss x: 0.092, Loss s: 0.013, Mask ratio: 0.857
+[2026-12-02 14:48:04,362][    INFO] Iters: 30, LR: 0.0000029, Total loss: 0.052, Loss x: 0.091, Loss s: 0.014, Mask ratio: 0.859
+[2026-12-02 14:48:09,567][    INFO] Iters: 45, LR: 0.0000029, Total loss: 0.053, Loss x: 0.092, Loss s: 0.014, Mask ratio: 0.861
+[2026-12-02 14:48:14,776][    INFO] Iters: 60, LR: 0.0000029, Total loss: 0.052, Loss x: 0.090, Loss s: 0.015, Mask ratio: 0.861
+[2026-12-02 14:48:19,987][    INFO] Iters: 75, LR: 0.0000029, Total loss: 0.053, Loss x: 0.091, Loss s: 0.015, Mask ratio: 0.860
+[2026-12-02 14:48:25,262][    INFO] Iters: 90, LR: 0.0000029, Total loss: 0.053, Loss x: 0.091, Loss s: 0.014, Mask ratio: 0.860
+[2026-12-02 14:48:30,457][    INFO] Iters: 105, LR: 0.0000029, Total loss: 0.052, Loss x: 0.090, Loss s: 0.014, Mask ratio: 0.862
+[2026-12-02 14:48:35,705][    INFO] Iters: 120, LR: 0.0000029, Total loss: 0.052, Loss x: 0.090, Loss s: 0.014, Mask ratio: 0.862
+[2026-12-02 14:48:36,579][    INFO] ===========> Epoch: 37, LR: 0.0000029, Previous best: 62.52
+[2026-12-02 14:48:38,465][    INFO] Iters: 0, LR: 0.0000029, Total loss: 0.053, Loss x: 0.093, Loss s: 0.012, Mask ratio: 0.862
+[2026-12-02 14:48:43,673][    INFO] Iters: 15, LR: 0.0000029, Total loss: 0.051, Loss x: 0.089, Loss s: 0.014, Mask ratio: 0.864
+[2026-12-02 14:48:48,878][    INFO] Iters: 30, LR: 0.0000028, Total loss: 0.050, Loss x: 0.087, Loss s: 0.013, Mask ratio: 0.858
+[2026-12-02 14:48:54,160][    INFO] Iters: 45, LR: 0.0000028, Total loss: 0.050, Loss x: 0.087, Loss s: 0.014, Mask ratio: 0.860
+[2026-12-02 14:48:59,366][    INFO] Iters: 60, LR: 0.0000028, Total loss: 0.051, Loss x: 0.086, Loss s: 0.016, Mask ratio: 0.861
+[2026-12-02 14:49:04,569][    INFO] Iters: 75, LR: 0.0000028, Total loss: 0.051, Loss x: 0.087, Loss s: 0.015, Mask ratio: 0.863
+[2026-12-02 14:49:09,833][    INFO] Iters: 90, LR: 0.0000028, Total loss: 0.051, Loss x: 0.088, Loss s: 0.015, Mask ratio: 0.865
+[2026-12-02 14:49:15,039][    INFO] Iters: 105, LR: 0.0000028, Total loss: 0.051, Loss x: 0.087, Loss s: 0.015, Mask ratio: 0.865
+[2026-12-02 14:49:20,296][    INFO] Iters: 120, LR: 0.0000028, Total loss: 0.052, Loss x: 0.088, Loss s: 0.015, Mask ratio: 0.865
+[2026-12-02 14:49:21,172][    INFO] ===========> Epoch: 38, LR: 0.0000028, Previous best: 62.52
+[2026-12-02 14:49:22,974][    INFO] Iters: 0, LR: 0.0000028, Total loss: 0.044, Loss x: 0.080, Loss s: 0.007, Mask ratio: 0.853
+[2026-12-02 14:49:28,161][    INFO] Iters: 15, LR: 0.0000028, Total loss: 0.055, Loss x: 0.096, Loss s: 0.013, Mask ratio: 0.859
+[2026-12-02 14:49:33,462][    INFO] Iters: 30, LR: 0.0000028, Total loss: 0.058, Loss x: 0.100, Loss s: 0.017, Mask ratio: 0.864
+[2026-12-02 14:49:38,667][    INFO] Iters: 45, LR: 0.0000028, Total loss: 0.065, Loss x: 0.112, Loss s: 0.019, Mask ratio: 0.863
+[2026-12-02 14:49:43,875][    INFO] Iters: 60, LR: 0.0000028, Total loss: 0.064, Loss x: 0.109, Loss s: 0.020, Mask ratio: 0.863
+[2026-12-02 14:49:49,130][    INFO] Iters: 75, LR: 0.0000028, Total loss: 0.062, Loss x: 0.105, Loss s: 0.020, Mask ratio: 0.863
+[2026-12-02 14:49:54,339][    INFO] Iters: 90, LR: 0.0000028, Total loss: 0.062, Loss x: 0.104, Loss s: 0.019, Mask ratio: 0.864
+[2026-12-02 14:49:59,587][    INFO] Iters: 105, LR: 0.0000027, Total loss: 0.062, Loss x: 0.104, Loss s: 0.020, Mask ratio: 0.863
+[2026-12-02 14:50:04,780][    INFO] Iters: 120, LR: 0.0000027, Total loss: 0.061, Loss x: 0.103, Loss s: 0.019, Mask ratio: 0.864
+[2026-12-02 14:50:05,665][    INFO] ===========> Epoch: 39, LR: 0.0000027, Previous best: 62.52
+[2026-12-02 14:50:07,559][    INFO] Iters: 0, LR: 0.0000027, Total loss: 0.039, Loss x: 0.067, Loss s: 0.011, Mask ratio: 0.844
+[2026-12-02 14:50:12,856][    INFO] Iters: 15, LR: 0.0000027, Total loss: 0.053, Loss x: 0.091, Loss s: 0.015, Mask ratio: 0.873
+[2026-12-02 14:50:18,067][    INFO] Iters: 30, LR: 0.0000027, Total loss: 0.052, Loss x: 0.089, Loss s: 0.016, Mask ratio: 0.867
+[2026-12-02 14:50:23,301][    INFO] Iters: 45, LR: 0.0000027, Total loss: 0.053, Loss x: 0.089, Loss s: 0.016, Mask ratio: 0.865
+[2026-12-02 14:50:28,565][    INFO] Iters: 60, LR: 0.0000027, Total loss: 0.054, Loss x: 0.092, Loss s: 0.015, Mask ratio: 0.867
+[2026-12-02 14:50:33,848][    INFO] Iters: 75, LR: 0.0000027, Total loss: 0.054, Loss x: 0.092, Loss s: 0.015, Mask ratio: 0.868
+[2026-12-02 14:50:39,115][    INFO] Iters: 90, LR: 0.0000027, Total loss: 0.053, Loss x: 0.093, Loss s: 0.014, Mask ratio: 0.866
+[2026-12-02 14:50:44,327][    INFO] Iters: 105, LR: 0.0000027, Total loss: 0.053, Loss x: 0.092, Loss s: 0.014, Mask ratio: 0.866
+[2026-12-02 14:50:49,594][    INFO] Iters: 120, LR: 0.0000027, Total loss: 0.053, Loss x: 0.092, Loss s: 0.014, Mask ratio: 0.867
+[2026-12-02 14:51:03,211][    INFO] ***** Evaluation original ***** >>>> MeanIoU: 63.59
+[2026-12-02 14:51:03,211][    INFO] ***** Evaluation student ***** >>>> MeanIoU: 62.43
+[2026-12-02 14:51:03,687][    INFO] ===========> Epoch: 40, LR: 0.0000027, Previous best: 63.59
+[2026-12-02 14:51:05,496][    INFO] Iters: 0, LR: 0.0000027, Total loss: 0.069, Loss x: 0.104, Loss s: 0.034, Mask ratio: 0.859
+[2026-12-02 14:51:10,703][    INFO] Iters: 15, LR: 0.0000027, Total loss: 0.054, Loss x: 0.088, Loss s: 0.020, Mask ratio: 0.865
+[2026-12-02 14:51:16,003][    INFO] Iters: 30, LR: 0.0000027, Total loss: 0.053, Loss x: 0.089, Loss s: 0.017, Mask ratio: 0.869
+[2026-12-02 14:51:21,219][    INFO] Iters: 45, LR: 0.0000027, Total loss: 0.054, Loss x: 0.091, Loss s: 0.018, Mask ratio: 0.868
+[2026-12-02 14:51:26,459][    INFO] Iters: 60, LR: 0.0000026, Total loss: 0.054, Loss x: 0.091, Loss s: 0.017, Mask ratio: 0.867
+[2026-12-02 14:51:31,650][    INFO] Iters: 75, LR: 0.0000026, Total loss: 0.054, Loss x: 0.090, Loss s: 0.018, Mask ratio: 0.868
+[2026-12-02 14:51:36,922][    INFO] Iters: 90, LR: 0.0000026, Total loss: 0.054, Loss x: 0.090, Loss s: 0.018, Mask ratio: 0.865
+[2026-12-02 14:51:42,131][    INFO] Iters: 105, LR: 0.0000026, Total loss: 0.054, Loss x: 0.090, Loss s: 0.018, Mask ratio: 0.866
+[2026-12-02 14:51:47,329][    INFO] Iters: 120, LR: 0.0000026, Total loss: 0.054, Loss x: 0.089, Loss s: 0.018, Mask ratio: 0.866
+[2026-12-02 14:51:48,216][    INFO] ===========> Epoch: 41, LR: 0.0000026, Previous best: 63.59
+[2026-12-02 14:51:49,959][    INFO] Iters: 0, LR: 0.0000026, Total loss: 0.076, Loss x: 0.126, Loss s: 0.025, Mask ratio: 0.855
+[2026-12-02 14:51:55,229][    INFO] Iters: 15, LR: 0.0000026, Total loss: 0.058, Loss x: 0.093, Loss s: 0.024, Mask ratio: 0.864
+[2026-12-02 14:52:00,437][    INFO] Iters: 30, LR: 0.0000026, Total loss: 0.056, Loss x: 0.091, Loss s: 0.021, Mask ratio: 0.861
+[2026-12-02 14:52:05,723][    INFO] Iters: 45, LR: 0.0000026, Total loss: 0.055, Loss x: 0.090, Loss s: 0.020, Mask ratio: 0.860
+[2026-12-02 14:52:10,928][    INFO] Iters: 60, LR: 0.0000026, Total loss: 0.054, Loss x: 0.089, Loss s: 0.019, Mask ratio: 0.866
+[2026-12-02 14:52:16,137][    INFO] Iters: 75, LR: 0.0000026, Total loss: 0.053, Loss x: 0.087, Loss s: 0.018, Mask ratio: 0.866
+[2026-12-02 14:52:21,403][    INFO] Iters: 90, LR: 0.0000026, Total loss: 0.052, Loss x: 0.087, Loss s: 0.018, Mask ratio: 0.865
+[2026-12-02 14:52:26,612][    INFO] Iters: 105, LR: 0.0000026, Total loss: 0.052, Loss x: 0.087, Loss s: 0.017, Mask ratio: 0.865
+[2026-12-02 14:52:31,850][    INFO] Iters: 120, LR: 0.0000026, Total loss: 0.053, Loss x: 0.088, Loss s: 0.017, Mask ratio: 0.865
+[2026-12-02 14:52:32,746][    INFO] ===========> Epoch: 42, LR: 0.0000026, Previous best: 63.59
+[2026-12-02 14:52:34,492][    INFO] Iters: 0, LR: 0.0000026, Total loss: 0.039, Loss x: 0.065, Loss s: 0.013, Mask ratio: 0.862
+[2026-12-02 14:52:39,699][    INFO] Iters: 15, LR: 0.0000026, Total loss: 0.052, Loss x: 0.085, Loss s: 0.019, Mask ratio: 0.872
+[2026-12-02 14:52:44,980][    INFO] Iters: 30, LR: 0.0000025, Total loss: 0.051, Loss x: 0.082, Loss s: 0.019, Mask ratio: 0.870
+[2026-12-02 14:52:50,189][    INFO] Iters: 45, LR: 0.0000025, Total loss: 0.051, Loss x: 0.084, Loss s: 0.018, Mask ratio: 0.868
+[2026-12-02 14:52:55,401][    INFO] Iters: 60, LR: 0.0000025, Total loss: 0.051, Loss x: 0.085, Loss s: 0.018, Mask ratio: 0.871
+[2026-12-02 14:53:00,671][    INFO] Iters: 75, LR: 0.0000025, Total loss: 0.051, Loss x: 0.084, Loss s: 0.017, Mask ratio: 0.869
+[2026-12-02 14:53:05,886][    INFO] Iters: 90, LR: 0.0000025, Total loss: 0.051, Loss x: 0.086, Loss s: 0.017, Mask ratio: 0.868
+[2026-12-02 14:53:11,105][    INFO] Iters: 105, LR: 0.0000025, Total loss: 0.052, Loss x: 0.087, Loss s: 0.017, Mask ratio: 0.868
+[2026-12-02 14:53:16,356][    INFO] Iters: 120, LR: 0.0000025, Total loss: 0.051, Loss x: 0.086, Loss s: 0.017, Mask ratio: 0.869
+[2026-12-02 14:53:17,244][    INFO] ===========> Epoch: 43, LR: 0.0000025, Previous best: 63.59
+[2026-12-02 14:53:18,877][    INFO] Iters: 0, LR: 0.0000025, Total loss: 0.045, Loss x: 0.075, Loss s: 0.015, Mask ratio: 0.867
+[2026-12-02 14:53:24,089][    INFO] Iters: 15, LR: 0.0000025, Total loss: 0.049, Loss x: 0.083, Loss s: 0.014, Mask ratio: 0.856
+[2026-12-02 14:53:29,389][    INFO] Iters: 30, LR: 0.0000025, Total loss: 0.047, Loss x: 0.078, Loss s: 0.016, Mask ratio: 0.863
+[2026-12-02 14:53:34,595][    INFO] Iters: 45, LR: 0.0000025, Total loss: 0.048, Loss x: 0.081, Loss s: 0.015, Mask ratio: 0.866
+[2026-12-02 14:53:39,800][    INFO] Iters: 60, LR: 0.0000025, Total loss: 0.048, Loss x: 0.082, Loss s: 0.014, Mask ratio: 0.868
+[2026-12-02 14:53:45,072][    INFO] Iters: 75, LR: 0.0000025, Total loss: 0.049, Loss x: 0.083, Loss s: 0.015, Mask ratio: 0.867
+[2026-12-02 14:53:50,286][    INFO] Iters: 90, LR: 0.0000025, Total loss: 0.050, Loss x: 0.084, Loss s: 0.015, Mask ratio: 0.868
+[2026-12-02 14:53:55,504][    INFO] Iters: 105, LR: 0.0000024, Total loss: 0.050, Loss x: 0.085, Loss s: 0.015, Mask ratio: 0.869
+[2026-12-02 14:54:00,755][    INFO] Iters: 120, LR: 0.0000024, Total loss: 0.050, Loss x: 0.085, Loss s: 0.016, Mask ratio: 0.869
+[2026-12-02 14:54:01,649][    INFO] ===========> Epoch: 44, LR: 0.0000024, Previous best: 63.59
+[2026-12-02 14:54:03,338][    INFO] Iters: 0, LR: 0.0000024, Total loss: 0.048, Loss x: 0.087, Loss s: 0.010, Mask ratio: 0.869
+[2026-12-02 14:54:08,630][    INFO] Iters: 15, LR: 0.0000024, Total loss: 0.045, Loss x: 0.076, Loss s: 0.015, Mask ratio: 0.866
+[2026-12-02 14:54:13,844][    INFO] Iters: 30, LR: 0.0000024, Total loss: 0.046, Loss x: 0.077, Loss s: 0.015, Mask ratio: 0.868
+[2026-12-02 14:54:19,058][    INFO] Iters: 45, LR: 0.0000024, Total loss: 0.047, Loss x: 0.080, Loss s: 0.015, Mask ratio: 0.868
+[2026-12-02 14:54:24,260][    INFO] Iters: 60, LR: 0.0000024, Total loss: 0.048, Loss x: 0.080, Loss s: 0.016, Mask ratio: 0.870
+[2026-12-02 14:54:29,527][    INFO] Iters: 75, LR: 0.0000024, Total loss: 0.048, Loss x: 0.081, Loss s: 0.016, Mask ratio: 0.871
+[2026-12-02 14:54:34,736][    INFO] Iters: 90, LR: 0.0000024, Total loss: 0.050, Loss x: 0.083, Loss s: 0.017, Mask ratio: 0.870
+[2026-12-02 14:54:39,987][    INFO] Iters: 105, LR: 0.0000024, Total loss: 0.050, Loss x: 0.083, Loss s: 0.016, Mask ratio: 0.871
+[2026-12-02 14:54:45,196][    INFO] Iters: 120, LR: 0.0000024, Total loss: 0.050, Loss x: 0.084, Loss s: 0.017, Mask ratio: 0.872
+[2026-12-02 14:54:46,072][    INFO] ===========> Epoch: 45, LR: 0.0000024, Previous best: 63.59
+[2026-12-02 14:54:47,853][    INFO] Iters: 0, LR: 0.0000024, Total loss: 0.042, Loss x: 0.075, Loss s: 0.010, Mask ratio: 0.830
+[2026-12-02 14:54:53,150][    INFO] Iters: 15, LR: 0.0000024, Total loss: 0.049, Loss x: 0.085, Loss s: 0.013, Mask ratio: 0.877
+[2026-12-02 14:54:58,352][    INFO] Iters: 30, LR: 0.0000024, Total loss: 0.050, Loss x: 0.086, Loss s: 0.015, Mask ratio: 0.872
+[2026-12-02 14:55:03,561][    INFO] Iters: 45, LR: 0.0000024, Total loss: 0.051, Loss x: 0.087, Loss s: 0.015, Mask ratio: 0.872
+[2026-12-02 14:55:08,826][    INFO] Iters: 60, LR: 0.0000023, Total loss: 0.050, Loss x: 0.085, Loss s: 0.016, Mask ratio: 0.872
+[2026-12-02 14:55:14,033][    INFO] Iters: 75, LR: 0.0000023, Total loss: 0.051, Loss x: 0.085, Loss s: 0.017, Mask ratio: 0.871
+[2026-12-02 14:55:19,242][    INFO] Iters: 90, LR: 0.0000023, Total loss: 0.051, Loss x: 0.084, Loss s: 0.018, Mask ratio: 0.872
+[2026-12-02 14:55:24,513][    INFO] Iters: 105, LR: 0.0000023, Total loss: 0.052, Loss x: 0.085, Loss s: 0.019, Mask ratio: 0.873
+[2026-12-02 14:55:29,708][    INFO] Iters: 120, LR: 0.0000023, Total loss: 0.052, Loss x: 0.085, Loss s: 0.019, Mask ratio: 0.873
+[2026-12-02 14:55:30,578][    INFO] ===========> Epoch: 46, LR: 0.0000023, Previous best: 63.59
+[2026-12-02 14:55:32,878][    INFO] Iters: 0, LR: 0.0000023, Total loss: 0.063, Loss x: 0.107, Loss s: 0.018, Mask ratio: 0.833
+[2026-12-02 14:55:38,187][    INFO] Iters: 15, LR: 0.0000023, Total loss: 0.050, Loss x: 0.086, Loss s: 0.015, Mask ratio: 0.867
+[2026-12-02 14:55:43,390][    INFO] Iters: 30, LR: 0.0000023, Total loss: 0.052, Loss x: 0.086, Loss s: 0.018, Mask ratio: 0.869
+[2026-12-02 14:55:48,598][    INFO] Iters: 45, LR: 0.0000023, Total loss: 0.053, Loss x: 0.088, Loss s: 0.018, Mask ratio: 0.869
+[2026-12-02 14:55:53,862][    INFO] Iters: 60, LR: 0.0000023, Total loss: 0.052, Loss x: 0.087, Loss s: 0.017, Mask ratio: 0.869
+[2026-12-02 14:55:59,063][    INFO] Iters: 75, LR: 0.0000023, Total loss: 0.051, Loss x: 0.085, Loss s: 0.017, Mask ratio: 0.869
+[2026-12-02 14:56:04,268][    INFO] Iters: 90, LR: 0.0000023, Total loss: 0.050, Loss x: 0.084, Loss s: 0.016, Mask ratio: 0.871
+[2026-12-02 14:56:09,535][    INFO] Iters: 105, LR: 0.0000023, Total loss: 0.050, Loss x: 0.085, Loss s: 0.016, Mask ratio: 0.872
+[2026-12-02 14:56:14,730][    INFO] Iters: 120, LR: 0.0000023, Total loss: 0.050, Loss x: 0.084, Loss s: 0.015, Mask ratio: 0.873
+[2026-12-02 14:56:15,677][    INFO] ===========> Epoch: 47, LR: 0.0000023, Previous best: 63.59
+[2026-12-02 14:56:17,416][    INFO] Iters: 0, LR: 0.0000023, Total loss: 0.044, Loss x: 0.081, Loss s: 0.007, Mask ratio: 0.866
+[2026-12-02 14:56:22,719][    INFO] Iters: 15, LR: 0.0000022, Total loss: 0.047, Loss x: 0.081, Loss s: 0.013, Mask ratio: 0.874
+[2026-12-02 14:56:27,926][    INFO] Iters: 30, LR: 0.0000022, Total loss: 0.052, Loss x: 0.083, Loss s: 0.021, Mask ratio: 0.873
+[2026-12-02 14:56:33,128][    INFO] Iters: 45, LR: 0.0000022, Total loss: 0.051, Loss x: 0.082, Loss s: 0.020, Mask ratio: 0.872
+[2026-12-02 14:56:38,421][    INFO] Iters: 60, LR: 0.0000022, Total loss: 0.051, Loss x: 0.083, Loss s: 0.020, Mask ratio: 0.873
+[2026-12-02 14:56:43,634][    INFO] Iters: 75, LR: 0.0000022, Total loss: 0.051, Loss x: 0.084, Loss s: 0.019, Mask ratio: 0.873
+[2026-12-02 14:56:49,055][    INFO] Iters: 90, LR: 0.0000022, Total loss: 0.051, Loss x: 0.083, Loss s: 0.018, Mask ratio: 0.873
+[2026-12-02 14:56:54,327][    INFO] Iters: 105, LR: 0.0000022, Total loss: 0.051, Loss x: 0.084, Loss s: 0.018, Mask ratio: 0.873
+[2026-12-02 14:56:59,527][    INFO] Iters: 120, LR: 0.0000022, Total loss: 0.051, Loss x: 0.084, Loss s: 0.018, Mask ratio: 0.872
+[2026-12-02 14:57:00,426][    INFO] ===========> Epoch: 48, LR: 0.0000022, Previous best: 63.59
+[2026-12-02 14:57:02,220][    INFO] Iters: 0, LR: 0.0000022, Total loss: 0.050, Loss x: 0.081, Loss s: 0.018, Mask ratio: 0.878
+[2026-12-02 14:57:07,523][    INFO] Iters: 15, LR: 0.0000022, Total loss: 0.047, Loss x: 0.078, Loss s: 0.017, Mask ratio: 0.874
+[2026-12-02 14:57:12,731][    INFO] Iters: 30, LR: 0.0000022, Total loss: 0.048, Loss x: 0.078, Loss s: 0.017, Mask ratio: 0.868
+[2026-12-02 14:57:17,942][    INFO] Iters: 45, LR: 0.0000022, Total loss: 0.048, Loss x: 0.078, Loss s: 0.017, Mask ratio: 0.867
+[2026-12-02 14:57:23,209][    INFO] Iters: 60, LR: 0.0000022, Total loss: 0.049, Loss x: 0.080, Loss s: 0.017, Mask ratio: 0.869
+[2026-12-02 14:57:28,455][    INFO] Iters: 75, LR: 0.0000022, Total loss: 0.048, Loss x: 0.081, Loss s: 0.016, Mask ratio: 0.870
+[2026-12-02 14:57:33,716][    INFO] Iters: 90, LR: 0.0000021, Total loss: 0.048, Loss x: 0.081, Loss s: 0.016, Mask ratio: 0.871
+[2026-12-02 14:57:38,920][    INFO] Iters: 105, LR: 0.0000021, Total loss: 0.049, Loss x: 0.081, Loss s: 0.016, Mask ratio: 0.872
+[2026-12-02 14:57:44,124][    INFO] Iters: 120, LR: 0.0000021, Total loss: 0.048, Loss x: 0.081, Loss s: 0.016, Mask ratio: 0.872
+[2026-12-02 14:57:44,996][    INFO] ===========> Epoch: 49, LR: 0.0000021, Previous best: 63.59
+[2026-12-02 14:57:46,734][    INFO] Iters: 0, LR: 0.0000021, Total loss: 0.044, Loss x: 0.083, Loss s: 0.005, Mask ratio: 0.887
+[2026-12-02 14:57:52,019][    INFO] Iters: 15, LR: 0.0000021, Total loss: 0.048, Loss x: 0.084, Loss s: 0.012, Mask ratio: 0.877
+[2026-12-02 14:57:57,291][    INFO] Iters: 30, LR: 0.0000021, Total loss: 0.047, Loss x: 0.081, Loss s: 0.013, Mask ratio: 0.874
+[2026-12-02 14:58:02,553][    INFO] Iters: 45, LR: 0.0000021, Total loss: 0.046, Loss x: 0.079, Loss s: 0.014, Mask ratio: 0.874
+[2026-12-02 14:58:07,758][    INFO] Iters: 60, LR: 0.0000021, Total loss: 0.047, Loss x: 0.080, Loss s: 0.014, Mask ratio: 0.874
+[2026-12-02 14:58:13,017][    INFO] Iters: 75, LR: 0.0000021, Total loss: 0.047, Loss x: 0.080, Loss s: 0.014, Mask ratio: 0.874
+[2026-12-02 14:58:18,228][    INFO] Iters: 90, LR: 0.0000021, Total loss: 0.047, Loss x: 0.080, Loss s: 0.014, Mask ratio: 0.876
+[2026-12-02 14:58:23,510][    INFO] Iters: 105, LR: 0.0000021, Total loss: 0.047, Loss x: 0.080, Loss s: 0.014, Mask ratio: 0.875
+[2026-12-02 14:58:28,718][    INFO] Iters: 120, LR: 0.0000021, Total loss: 0.047, Loss x: 0.080, Loss s: 0.014, Mask ratio: 0.875
+[2026-12-02 14:58:42,069][    INFO] ***** Evaluation original ***** >>>> MeanIoU: 63.09
+[2026-12-02 14:58:42,070][    INFO] ***** Evaluation student ***** >>>> MeanIoU: 61.87
+[2026-12-02 14:58:42,551][    INFO] ===========> Epoch: 50, LR: 0.0000021, Previous best: 63.59
+[2026-12-02 14:58:44,449][    INFO] Iters: 0, LR: 0.0000021, Total loss: 0.047, Loss x: 0.083, Loss s: 0.010, Mask ratio: 0.877
+[2026-12-02 14:58:49,664][    INFO] Iters: 15, LR: 0.0000021, Total loss: 0.045, Loss x: 0.077, Loss s: 0.013, Mask ratio: 0.884
+[2026-12-02 14:58:54,943][    INFO] Iters: 30, LR: 0.0000021, Total loss: 0.046, Loss x: 0.080, Loss s: 0.012, Mask ratio: 0.881
+[2026-12-02 14:59:00,144][    INFO] Iters: 45, LR: 0.0000020, Total loss: 0.048, Loss x: 0.080, Loss s: 0.015, Mask ratio: 0.877
+[2026-12-02 14:59:05,395][    INFO] Iters: 60, LR: 0.0000020, Total loss: 0.049, Loss x: 0.081, Loss s: 0.016, Mask ratio: 0.876
+[2026-12-02 14:59:10,601][    INFO] Iters: 75, LR: 0.0000020, Total loss: 0.048, Loss x: 0.080, Loss s: 0.016, Mask ratio: 0.878
+[2026-12-02 14:59:15,897][    INFO] Iters: 90, LR: 0.0000020, Total loss: 0.048, Loss x: 0.079, Loss s: 0.016, Mask ratio: 0.878
+[2026-12-02 14:59:21,106][    INFO] Iters: 105, LR: 0.0000020, Total loss: 0.049, Loss x: 0.079, Loss s: 0.018, Mask ratio: 0.878
+[2026-12-02 14:59:26,302][    INFO] Iters: 120, LR: 0.0000020, Total loss: 0.049, Loss x: 0.080, Loss s: 0.018, Mask ratio: 0.877
+[2026-12-02 14:59:27,191][    INFO] ===========> Epoch: 51, LR: 0.0000020, Previous best: 63.59
+[2026-12-02 14:59:29,011][    INFO] Iters: 0, LR: 0.0000020, Total loss: 0.039, Loss x: 0.061, Loss s: 0.017, Mask ratio: 0.877
+[2026-12-02 14:59:34,314][    INFO] Iters: 15, LR: 0.0000020, Total loss: 0.046, Loss x: 0.078, Loss s: 0.015, Mask ratio: 0.885
+[2026-12-02 14:59:39,588][    INFO] Iters: 30, LR: 0.0000020, Total loss: 0.047, Loss x: 0.079, Loss s: 0.015, Mask ratio: 0.882
+[2026-12-02 14:59:44,797][    INFO] Iters: 45, LR: 0.0000020, Total loss: 0.048, Loss x: 0.081, Loss s: 0.015, Mask ratio: 0.882
+[2026-12-02 14:59:50,001][    INFO] Iters: 60, LR: 0.0000020, Total loss: 0.048, Loss x: 0.081, Loss s: 0.015, Mask ratio: 0.881
+[2026-12-02 14:59:55,218][    INFO] Iters: 75, LR: 0.0000020, Total loss: 0.049, Loss x: 0.082, Loss s: 0.015, Mask ratio: 0.881
+[2026-12-02 15:00:00,480][    INFO] Iters: 90, LR: 0.0000020, Total loss: 0.048, Loss x: 0.081, Loss s: 0.015, Mask ratio: 0.880
+[2026-12-02 15:00:05,693][    INFO] Iters: 105, LR: 0.0000020, Total loss: 0.048, Loss x: 0.081, Loss s: 0.015, Mask ratio: 0.879
+[2026-12-02 15:00:10,892][    INFO] Iters: 120, LR: 0.0000019, Total loss: 0.048, Loss x: 0.081, Loss s: 0.015, Mask ratio: 0.878
+[2026-12-02 15:00:11,812][    INFO] ===========> Epoch: 52, LR: 0.0000019, Previous best: 63.59
+[2026-12-02 15:00:13,590][    INFO] Iters: 0, LR: 0.0000019, Total loss: 0.045, Loss x: 0.061, Loss s: 0.030, Mask ratio: 0.895
+[2026-12-02 15:00:18,792][    INFO] Iters: 15, LR: 0.0000019, Total loss: 0.048, Loss x: 0.082, Loss s: 0.014, Mask ratio: 0.874
+[2026-12-02 15:00:24,083][    INFO] Iters: 30, LR: 0.0000019, Total loss: 0.048, Loss x: 0.081, Loss s: 0.015, Mask ratio: 0.875
+[2026-12-02 15:00:29,291][    INFO] Iters: 45, LR: 0.0000019, Total loss: 0.047, Loss x: 0.080, Loss s: 0.015, Mask ratio: 0.877
+[2026-12-02 15:00:34,484][    INFO] Iters: 60, LR: 0.0000019, Total loss: 0.046, Loss x: 0.078, Loss s: 0.015, Mask ratio: 0.877
+[2026-12-02 15:00:39,750][    INFO] Iters: 75, LR: 0.0000019, Total loss: 0.046, Loss x: 0.078, Loss s: 0.014, Mask ratio: 0.880
+[2026-12-02 15:00:44,955][    INFO] Iters: 90, LR: 0.0000019, Total loss: 0.046, Loss x: 0.078, Loss s: 0.014, Mask ratio: 0.879
+[2026-12-02 15:00:50,164][    INFO] Iters: 105, LR: 0.0000019, Total loss: 0.046, Loss x: 0.078, Loss s: 0.014, Mask ratio: 0.879
+[2026-12-02 15:00:55,436][    INFO] Iters: 120, LR: 0.0000019, Total loss: 0.046, Loss x: 0.078, Loss s: 0.014, Mask ratio: 0.879
+[2026-12-02 15:00:56,328][    INFO] ===========> Epoch: 53, LR: 0.0000019, Previous best: 63.59
+[2026-12-02 15:00:57,997][    INFO] Iters: 0, LR: 0.0000019, Total loss: 0.045, Loss x: 0.065, Loss s: 0.024, Mask ratio: 0.841
+[2026-12-02 15:01:03,201][    INFO] Iters: 15, LR: 0.0000019, Total loss: 0.048, Loss x: 0.079, Loss s: 0.017, Mask ratio: 0.881
+[2026-12-02 15:01:08,508][    INFO] Iters: 30, LR: 0.0000019, Total loss: 0.048, Loss x: 0.078, Loss s: 0.018, Mask ratio: 0.880
+[2026-12-02 15:01:13,715][    INFO] Iters: 45, LR: 0.0000019, Total loss: 0.047, Loss x: 0.079, Loss s: 0.016, Mask ratio: 0.885
+[2026-12-02 15:01:18,924][    INFO] Iters: 60, LR: 0.0000019, Total loss: 0.047, Loss x: 0.079, Loss s: 0.015, Mask ratio: 0.883
+[2026-12-02 15:01:24,189][    INFO] Iters: 75, LR: 0.0000018, Total loss: 0.047, Loss x: 0.079, Loss s: 0.015, Mask ratio: 0.885
+[2026-12-02 15:01:29,395][    INFO] Iters: 90, LR: 0.0000018, Total loss: 0.047, Loss x: 0.079, Loss s: 0.016, Mask ratio: 0.883
+[2026-12-02 15:01:34,614][    INFO] Iters: 105, LR: 0.0000018, Total loss: 0.047, Loss x: 0.079, Loss s: 0.016, Mask ratio: 0.882
+[2026-12-02 15:01:39,877][    INFO] Iters: 120, LR: 0.0000018, Total loss: 0.047, Loss x: 0.078, Loss s: 0.016, Mask ratio: 0.881
+[2026-12-02 15:01:40,767][    INFO] ===========> Epoch: 54, LR: 0.0000018, Previous best: 63.59
+[2026-12-02 15:01:42,436][    INFO] Iters: 0, LR: 0.0000018, Total loss: 0.034, Loss x: 0.058, Loss s: 0.010, Mask ratio: 0.878
+[2026-12-02 15:01:47,723][    INFO] Iters: 15, LR: 0.0000018, Total loss: 0.044, Loss x: 0.072, Loss s: 0.016, Mask ratio: 0.885
+[2026-12-02 15:01:52,932][    INFO] Iters: 30, LR: 0.0000018, Total loss: 0.045, Loss x: 0.075, Loss s: 0.015, Mask ratio: 0.881
+[2026-12-02 15:01:58,147][    INFO] Iters: 45, LR: 0.0000018, Total loss: 0.046, Loss x: 0.078, Loss s: 0.015, Mask ratio: 0.880
+[2026-12-02 15:02:03,360][    INFO] Iters: 60, LR: 0.0000018, Total loss: 0.046, Loss x: 0.077, Loss s: 0.014, Mask ratio: 0.881
+[2026-12-02 15:02:08,621][    INFO] Iters: 75, LR: 0.0000018, Total loss: 0.045, Loss x: 0.077, Loss s: 0.014, Mask ratio: 0.883
+[2026-12-02 15:02:13,835][    INFO] Iters: 90, LR: 0.0000018, Total loss: 0.046, Loss x: 0.077, Loss s: 0.014, Mask ratio: 0.882
+[2026-12-02 15:02:19,109][    INFO] Iters: 105, LR: 0.0000018, Total loss: 0.045, Loss x: 0.077, Loss s: 0.014, Mask ratio: 0.882
+[2026-12-02 15:02:24,315][    INFO] Iters: 120, LR: 0.0000018, Total loss: 0.045, Loss x: 0.077, Loss s: 0.014, Mask ratio: 0.881
+[2026-12-02 15:02:25,199][    INFO] ===========> Epoch: 55, LR: 0.0000018, Previous best: 63.59
+[2026-12-02 15:02:26,918][    INFO] Iters: 0, LR: 0.0000018, Total loss: 0.040, Loss x: 0.066, Loss s: 0.014, Mask ratio: 0.834
+[2026-12-02 15:02:32,229][    INFO] Iters: 15, LR: 0.0000017, Total loss: 0.045, Loss x: 0.074, Loss s: 0.015, Mask ratio: 0.878
+[2026-12-02 15:02:37,436][    INFO] Iters: 30, LR: 0.0000017, Total loss: 0.045, Loss x: 0.077, Loss s: 0.014, Mask ratio: 0.878
+[2026-12-02 15:02:42,648][    INFO] Iters: 45, LR: 0.0000017, Total loss: 0.045, Loss x: 0.076, Loss s: 0.013, Mask ratio: 0.881
+[2026-12-02 15:02:47,916][    INFO] Iters: 60, LR: 0.0000017, Total loss: 0.045, Loss x: 0.076, Loss s: 0.013, Mask ratio: 0.880
+[2026-12-02 15:02:53,125][    INFO] Iters: 75, LR: 0.0000017, Total loss: 0.045, Loss x: 0.077, Loss s: 0.014, Mask ratio: 0.880
+[2026-12-02 15:02:58,336][    INFO] Iters: 90, LR: 0.0000017, Total loss: 0.045, Loss x: 0.076, Loss s: 0.013, Mask ratio: 0.880
+[2026-12-02 15:03:03,590][    INFO] Iters: 105, LR: 0.0000017, Total loss: 0.044, Loss x: 0.075, Loss s: 0.013, Mask ratio: 0.880
+[2026-12-02 15:03:08,787][    INFO] Iters: 120, LR: 0.0000017, Total loss: 0.044, Loss x: 0.075, Loss s: 0.013, Mask ratio: 0.881
+[2026-12-02 15:03:09,685][    INFO] ===========> Epoch: 56, LR: 0.0000017, Previous best: 63.59
+[2026-12-02 15:03:11,450][    INFO] Iters: 0, LR: 0.0000017, Total loss: 0.045, Loss x: 0.075, Loss s: 0.015, Mask ratio: 0.879
+[2026-12-02 15:03:16,654][    INFO] Iters: 15, LR: 0.0000017, Total loss: 0.049, Loss x: 0.087, Loss s: 0.011, Mask ratio: 0.886
+[2026-12-02 15:03:21,952][    INFO] Iters: 30, LR: 0.0000017, Total loss: 0.048, Loss x: 0.080, Loss s: 0.016, Mask ratio: 0.887
+[2026-12-02 15:03:27,167][    INFO] Iters: 45, LR: 0.0000017, Total loss: 0.047, Loss x: 0.080, Loss s: 0.015, Mask ratio: 0.884
+[2026-12-02 15:03:32,435][    INFO] Iters: 60, LR: 0.0000017, Total loss: 0.047, Loss x: 0.079, Loss s: 0.015, Mask ratio: 0.883
+[2026-12-02 15:03:37,651][    INFO] Iters: 75, LR: 0.0000017, Total loss: 0.047, Loss x: 0.079, Loss s: 0.015, Mask ratio: 0.885
+[2026-12-02 15:03:42,909][    INFO] Iters: 90, LR: 0.0000016, Total loss: 0.047, Loss x: 0.078, Loss s: 0.015, Mask ratio: 0.886
+[2026-12-02 15:03:48,120][    INFO] Iters: 105, LR: 0.0000016, Total loss: 0.046, Loss x: 0.078, Loss s: 0.015, Mask ratio: 0.886
+[2026-12-02 15:03:53,388][    INFO] Iters: 120, LR: 0.0000016, Total loss: 0.046, Loss x: 0.078, Loss s: 0.014, Mask ratio: 0.886
+[2026-12-02 15:03:54,270][    INFO] ===========> Epoch: 57, LR: 0.0000016, Previous best: 63.59
+[2026-12-02 15:03:55,923][    INFO] Iters: 0, LR: 0.0000016, Total loss: 0.060, Loss x: 0.098, Loss s: 0.021, Mask ratio: 0.880
+[2026-12-02 15:04:01,140][    INFO] Iters: 15, LR: 0.0000016, Total loss: 0.053, Loss x: 0.082, Loss s: 0.023, Mask ratio: 0.887
+[2026-12-02 15:04:06,348][    INFO] Iters: 30, LR: 0.0000016, Total loss: 0.049, Loss x: 0.079, Loss s: 0.019, Mask ratio: 0.885
+[2026-12-02 15:04:11,654][    INFO] Iters: 45, LR: 0.0000016, Total loss: 0.048, Loss x: 0.079, Loss s: 0.017, Mask ratio: 0.886
+[2026-12-02 15:04:16,943][    INFO] Iters: 60, LR: 0.0000016, Total loss: 0.046, Loss x: 0.076, Loss s: 0.016, Mask ratio: 0.888
+[2026-12-02 15:04:22,157][    INFO] Iters: 75, LR: 0.0000016, Total loss: 0.046, Loss x: 0.077, Loss s: 0.016, Mask ratio: 0.887
+[2026-12-02 15:04:27,360][    INFO] Iters: 90, LR: 0.0000016, Total loss: 0.046, Loss x: 0.076, Loss s: 0.016, Mask ratio: 0.885
+[2026-12-02 15:04:32,566][    INFO] Iters: 105, LR: 0.0000016, Total loss: 0.046, Loss x: 0.077, Loss s: 0.016, Mask ratio: 0.885
+[2026-12-02 15:04:37,826][    INFO] Iters: 120, LR: 0.0000016, Total loss: 0.046, Loss x: 0.077, Loss s: 0.016, Mask ratio: 0.883
+[2026-12-02 15:04:38,732][    INFO] ===========> Epoch: 58, LR: 0.0000016, Previous best: 63.59
+[2026-12-02 15:04:40,531][    INFO] Iters: 0, LR: 0.0000016, Total loss: 0.043, Loss x: 0.074, Loss s: 0.012, Mask ratio: 0.881
+[2026-12-02 15:04:45,723][    INFO] Iters: 15, LR: 0.0000016, Total loss: 0.047, Loss x: 0.076, Loss s: 0.018, Mask ratio: 0.883
+[2026-12-02 15:04:51,004][    INFO] Iters: 30, LR: 0.0000015, Total loss: 0.049, Loss x: 0.078, Loss s: 0.019, Mask ratio: 0.880
+[2026-12-02 15:04:56,215][    INFO] Iters: 45, LR: 0.0000015, Total loss: 0.048, Loss x: 0.077, Loss s: 0.019, Mask ratio: 0.878
+[2026-12-02 15:05:01,501][    INFO] Iters: 60, LR: 0.0000015, Total loss: 0.047, Loss x: 0.076, Loss s: 0.018, Mask ratio: 0.881
+[2026-12-02 15:05:06,714][    INFO] Iters: 75, LR: 0.0000015, Total loss: 0.046, Loss x: 0.076, Loss s: 0.017, Mask ratio: 0.882
+[2026-12-02 15:05:11,923][    INFO] Iters: 90, LR: 0.0000015, Total loss: 0.046, Loss x: 0.076, Loss s: 0.016, Mask ratio: 0.882
+[2026-12-02 15:05:17,195][    INFO] Iters: 105, LR: 0.0000015, Total loss: 0.046, Loss x: 0.076, Loss s: 0.015, Mask ratio: 0.883
+[2026-12-02 15:05:22,401][    INFO] Iters: 120, LR: 0.0000015, Total loss: 0.046, Loss x: 0.077, Loss s: 0.015, Mask ratio: 0.882
+[2026-12-02 15:05:23,286][    INFO] ===========> Epoch: 59, LR: 0.0000015, Previous best: 63.59
+[2026-12-02 15:05:25,054][    INFO] Iters: 0, LR: 0.0000015, Total loss: 0.051, Loss x: 0.089, Loss s: 0.013, Mask ratio: 0.890
+[2026-12-02 15:05:30,363][    INFO] Iters: 15, LR: 0.0000015, Total loss: 0.044, Loss x: 0.075, Loss s: 0.012, Mask ratio: 0.884
+[2026-12-02 15:05:35,563][    INFO] Iters: 30, LR: 0.0000015, Total loss: 0.045, Loss x: 0.076, Loss s: 0.013, Mask ratio: 0.881
+[2026-12-02 15:05:40,845][    INFO] Iters: 45, LR: 0.0000015, Total loss: 0.046, Loss x: 0.075, Loss s: 0.016, Mask ratio: 0.882
+[2026-12-02 15:05:46,059][    INFO] Iters: 60, LR: 0.0000015, Total loss: 0.046, Loss x: 0.075, Loss s: 0.016, Mask ratio: 0.882
+[2026-12-02 15:05:51,271][    INFO] Iters: 75, LR: 0.0000015, Total loss: 0.046, Loss x: 0.075, Loss s: 0.016, Mask ratio: 0.883
+[2026-12-02 15:05:56,639][    INFO] Iters: 90, LR: 0.0000015, Total loss: 0.046, Loss x: 0.076, Loss s: 0.016, Mask ratio: 0.883
+[2026-12-02 15:06:01,857][    INFO] Iters: 105, LR: 0.0000014, Total loss: 0.046, Loss x: 0.076, Loss s: 0.015, Mask ratio: 0.885
+[2026-12-02 15:06:07,059][    INFO] Iters: 120, LR: 0.0000014, Total loss: 0.046, Loss x: 0.076, Loss s: 0.015, Mask ratio: 0.885
+[2026-12-02 15:06:20,998][    INFO] ***** Evaluation original ***** >>>> MeanIoU: 62.29
+[2026-12-02 15:06:20,998][    INFO] ***** Evaluation student ***** >>>> MeanIoU: 62.95
+[2026-12-02 15:06:21,475][    INFO] ===========> Epoch: 60, LR: 0.0000014, Previous best: 63.59
+[2026-12-02 15:06:23,498][    INFO] Iters: 0, LR: 0.0000014, Total loss: 0.052, Loss x: 0.062, Loss s: 0.041, Mask ratio: 0.891
+[2026-12-02 15:06:28,761][    INFO] Iters: 15, LR: 0.0000014, Total loss: 0.042, Loss x: 0.071, Loss s: 0.014, Mask ratio: 0.890
+[2026-12-02 15:06:33,968][    INFO] Iters: 30, LR: 0.0000014, Total loss: 0.042, Loss x: 0.071, Loss s: 0.014, Mask ratio: 0.885
+[2026-12-02 15:06:39,258][    INFO] Iters: 45, LR: 0.0000014, Total loss: 0.043, Loss x: 0.073, Loss s: 0.012, Mask ratio: 0.885
+[2026-12-02 15:06:44,468][    INFO] Iters: 60, LR: 0.0000014, Total loss: 0.044, Loss x: 0.074, Loss s: 0.013, Mask ratio: 0.885
+[2026-12-02 15:06:49,760][    INFO] Iters: 75, LR: 0.0000014, Total loss: 0.045, Loss x: 0.075, Loss s: 0.014, Mask ratio: 0.883
+[2026-12-02 15:06:55,108][    INFO] Iters: 90, LR: 0.0000014, Total loss: 0.044, Loss x: 0.075, Loss s: 0.013, Mask ratio: 0.884
+[2026-12-02 15:07:00,310][    INFO] Iters: 105, LR: 0.0000014, Total loss: 0.044, Loss x: 0.075, Loss s: 0.014, Mask ratio: 0.884
+[2026-12-02 15:07:05,570][    INFO] Iters: 120, LR: 0.0000014, Total loss: 0.044, Loss x: 0.074, Loss s: 0.014, Mask ratio: 0.882
+[2026-12-02 15:07:06,465][    INFO] ===========> Epoch: 61, LR: 0.0000014, Previous best: 63.59
+[2026-12-02 15:07:08,154][    INFO] Iters: 0, LR: 0.0000014, Total loss: 0.055, Loss x: 0.104, Loss s: 0.007, Mask ratio: 0.886
+[2026-12-02 15:07:13,345][    INFO] Iters: 15, LR: 0.0000014, Total loss: 0.040, Loss x: 0.070, Loss s: 0.010, Mask ratio: 0.888
+[2026-12-02 15:07:18,653][    INFO] Iters: 30, LR: 0.0000014, Total loss: 0.042, Loss x: 0.073, Loss s: 0.012, Mask ratio: 0.887
+[2026-12-02 15:07:23,859][    INFO] Iters: 45, LR: 0.0000013, Total loss: 0.044, Loss x: 0.075, Loss s: 0.013, Mask ratio: 0.888
+[2026-12-02 15:07:29,068][    INFO] Iters: 60, LR: 0.0000013, Total loss: 0.045, Loss x: 0.076, Loss s: 0.014, Mask ratio: 0.886
+[2026-12-02 15:07:34,332][    INFO] Iters: 75, LR: 0.0000013, Total loss: 0.045, Loss x: 0.076, Loss s: 0.015, Mask ratio: 0.886
+[2026-12-02 15:07:39,540][    INFO] Iters: 90, LR: 0.0000013, Total loss: 0.045, Loss x: 0.076, Loss s: 0.015, Mask ratio: 0.886
+[2026-12-02 15:07:44,747][    INFO] Iters: 105, LR: 0.0000013, Total loss: 0.045, Loss x: 0.076, Loss s: 0.014, Mask ratio: 0.885
+[2026-12-02 15:07:49,996][    INFO] Iters: 120, LR: 0.0000013, Total loss: 0.045, Loss x: 0.076, Loss s: 0.014, Mask ratio: 0.885
+[2026-12-02 15:07:50,883][    INFO] ===========> Epoch: 62, LR: 0.0000013, Previous best: 63.59
+[2026-12-02 15:07:52,620][    INFO] Iters: 0, LR: 0.0000013, Total loss: 0.043, Loss x: 0.077, Loss s: 0.009, Mask ratio: 0.886
+[2026-12-02 15:07:57,938][    INFO] Iters: 15, LR: 0.0000013, Total loss: 0.047, Loss x: 0.077, Loss s: 0.017, Mask ratio: 0.879
+[2026-12-02 15:08:03,152][    INFO] Iters: 30, LR: 0.0000013, Total loss: 0.048, Loss x: 0.077, Loss s: 0.020, Mask ratio: 0.881
+[2026-12-02 15:08:08,359][    INFO] Iters: 45, LR: 0.0000013, Total loss: 0.047, Loss x: 0.076, Loss s: 0.018, Mask ratio: 0.881
+[2026-12-02 15:08:13,572][    INFO] Iters: 60, LR: 0.0000013, Total loss: 0.047, Loss x: 0.077, Loss s: 0.017, Mask ratio: 0.883
+[2026-12-02 15:08:18,827][    INFO] Iters: 75, LR: 0.0000013, Total loss: 0.047, Loss x: 0.077, Loss s: 0.016, Mask ratio: 0.884
+[2026-12-02 15:08:24,036][    INFO] Iters: 90, LR: 0.0000013, Total loss: 0.046, Loss x: 0.077, Loss s: 0.015, Mask ratio: 0.885
+[2026-12-02 15:08:29,299][    INFO] Iters: 105, LR: 0.0000012, Total loss: 0.045, Loss x: 0.076, Loss s: 0.015, Mask ratio: 0.885
+[2026-12-02 15:08:34,522][    INFO] Iters: 120, LR: 0.0000012, Total loss: 0.045, Loss x: 0.075, Loss s: 0.015, Mask ratio: 0.884
+[2026-12-02 15:08:35,421][    INFO] ===========> Epoch: 63, LR: 0.0000012, Previous best: 63.59
+[2026-12-02 15:08:37,283][    INFO] Iters: 0, LR: 0.0000012, Total loss: 0.048, Loss x: 0.072, Loss s: 0.025, Mask ratio: 0.896
+[2026-12-02 15:08:42,575][    INFO] Iters: 15, LR: 0.0000012, Total loss: 0.044, Loss x: 0.073, Loss s: 0.014, Mask ratio: 0.880
+[2026-12-02 15:08:47,771][    INFO] Iters: 30, LR: 0.0000012, Total loss: 0.048, Loss x: 0.080, Loss s: 0.015, Mask ratio: 0.882
+[2026-12-02 15:08:52,983][    INFO] Iters: 45, LR: 0.0000012, Total loss: 0.050, Loss x: 0.083, Loss s: 0.017, Mask ratio: 0.881
+[2026-12-02 15:08:58,246][    INFO] Iters: 60, LR: 0.0000012, Total loss: 0.050, Loss x: 0.083, Loss s: 0.017, Mask ratio: 0.882
+[2026-12-02 15:09:03,457][    INFO] Iters: 75, LR: 0.0000012, Total loss: 0.049, Loss x: 0.082, Loss s: 0.016, Mask ratio: 0.883
+[2026-12-02 15:09:08,718][    INFO] Iters: 90, LR: 0.0000012, Total loss: 0.049, Loss x: 0.083, Loss s: 0.016, Mask ratio: 0.884
+[2026-12-02 15:09:13,932][    INFO] Iters: 105, LR: 0.0000012, Total loss: 0.049, Loss x: 0.082, Loss s: 0.016, Mask ratio: 0.884
+[2026-12-02 15:09:19,214][    INFO] Iters: 120, LR: 0.0000012, Total loss: 0.049, Loss x: 0.082, Loss s: 0.016, Mask ratio: 0.884
+[2026-12-02 15:09:20,087][    INFO] ===========> Epoch: 64, LR: 0.0000012, Previous best: 63.59
+[2026-12-02 15:09:21,787][    INFO] Iters: 0, LR: 0.0000012, Total loss: 0.051, Loss x: 0.089, Loss s: 0.013, Mask ratio: 0.896
+[2026-12-02 15:09:27,017][    INFO] Iters: 15, LR: 0.0000012, Total loss: 0.049, Loss x: 0.083, Loss s: 0.014, Mask ratio: 0.881
+[2026-12-02 15:09:32,291][    INFO] Iters: 30, LR: 0.0000012, Total loss: 0.048, Loss x: 0.081, Loss s: 0.015, Mask ratio: 0.885
+[2026-12-02 15:09:37,495][    INFO] Iters: 45, LR: 0.0000012, Total loss: 0.047, Loss x: 0.079, Loss s: 0.015, Mask ratio: 0.882
+[2026-12-02 15:09:42,755][    INFO] Iters: 60, LR: 0.0000011, Total loss: 0.045, Loss x: 0.076, Loss s: 0.015, Mask ratio: 0.883
+[2026-12-02 15:09:47,962][    INFO] Iters: 75, LR: 0.0000011, Total loss: 0.044, Loss x: 0.074, Loss s: 0.014, Mask ratio: 0.883
+[2026-12-02 15:09:53,243][    INFO] Iters: 90, LR: 0.0000011, Total loss: 0.044, Loss x: 0.073, Loss s: 0.014, Mask ratio: 0.884
+[2026-12-02 15:09:58,458][    INFO] Iters: 105, LR: 0.0000011, Total loss: 0.044, Loss x: 0.074, Loss s: 0.015, Mask ratio: 0.885
+[2026-12-02 15:10:03,666][    INFO] Iters: 120, LR: 0.0000011, Total loss: 0.045, Loss x: 0.074, Loss s: 0.015, Mask ratio: 0.883
+[2026-12-02 15:10:04,562][    INFO] ===========> Epoch: 65, LR: 0.0000011, Previous best: 63.59
+[2026-12-02 15:10:06,384][    INFO] Iters: 0, LR: 0.0000011, Total loss: 0.040, Loss x: 0.071, Loss s: 0.008, Mask ratio: 0.909
+[2026-12-02 15:10:11,653][    INFO] Iters: 15, LR: 0.0000011, Total loss: 0.043, Loss x: 0.072, Loss s: 0.013, Mask ratio: 0.889
+[2026-12-02 15:10:16,865][    INFO] Iters: 30, LR: 0.0000011, Total loss: 0.045, Loss x: 0.075, Loss s: 0.015, Mask ratio: 0.887
+[2026-12-02 15:10:22,146][    INFO] Iters: 45, LR: 0.0000011, Total loss: 0.045, Loss x: 0.076, Loss s: 0.014, Mask ratio: 0.885
+[2026-12-02 15:10:27,352][    INFO] Iters: 60, LR: 0.0000011, Total loss: 0.044, Loss x: 0.075, Loss s: 0.013, Mask ratio: 0.883
+[2026-12-02 15:10:32,562][    INFO] Iters: 75, LR: 0.0000011, Total loss: 0.044, Loss x: 0.074, Loss s: 0.014, Mask ratio: 0.884
+[2026-12-02 15:10:37,841][    INFO] Iters: 90, LR: 0.0000011, Total loss: 0.044, Loss x: 0.074, Loss s: 0.014, Mask ratio: 0.885
+[2026-12-02 15:10:43,054][    INFO] Iters: 105, LR: 0.0000011, Total loss: 0.044, Loss x: 0.073, Loss s: 0.015, Mask ratio: 0.886
+[2026-12-02 15:10:48,260][    INFO] Iters: 120, LR: 0.0000010, Total loss: 0.044, Loss x: 0.074, Loss s: 0.015, Mask ratio: 0.885
+[2026-12-02 15:10:49,194][    INFO] ===========> Epoch: 66, LR: 0.0000010, Previous best: 63.59
+[2026-12-02 15:10:50,866][    INFO] Iters: 0, LR: 0.0000010, Total loss: 0.043, Loss x: 0.076, Loss s: 0.010, Mask ratio: 0.888
+[2026-12-02 15:10:56,073][    INFO] Iters: 15, LR: 0.0000010, Total loss: 0.044, Loss x: 0.071, Loss s: 0.017, Mask ratio: 0.883
+[2026-12-02 15:11:01,363][    INFO] Iters: 30, LR: 0.0000010, Total loss: 0.044, Loss x: 0.072, Loss s: 0.015, Mask ratio: 0.885
+[2026-12-02 15:11:06,569][    INFO] Iters: 45, LR: 0.0000010, Total loss: 0.045, Loss x: 0.075, Loss s: 0.014, Mask ratio: 0.887
+[2026-12-02 15:11:11,786][    INFO] Iters: 60, LR: 0.0000010, Total loss: 0.044, Loss x: 0.074, Loss s: 0.014, Mask ratio: 0.887
+[2026-12-02 15:11:17,060][    INFO] Iters: 75, LR: 0.0000010, Total loss: 0.044, Loss x: 0.074, Loss s: 0.014, Mask ratio: 0.888
+[2026-12-02 15:11:22,272][    INFO] Iters: 90, LR: 0.0000010, Total loss: 0.047, Loss x: 0.079, Loss s: 0.015, Mask ratio: 0.888
+[2026-12-02 15:11:27,485][    INFO] Iters: 105, LR: 0.0000010, Total loss: 0.047, Loss x: 0.079, Loss s: 0.015, Mask ratio: 0.888
+[2026-12-02 15:11:32,737][    INFO] Iters: 120, LR: 0.0000010, Total loss: 0.046, Loss x: 0.078, Loss s: 0.015, Mask ratio: 0.888
+[2026-12-02 15:11:33,664][    INFO] ===========> Epoch: 67, LR: 0.0000010, Previous best: 63.59
+[2026-12-02 15:11:35,449][    INFO] Iters: 0, LR: 0.0000010, Total loss: 0.048, Loss x: 0.087, Loss s: 0.008, Mask ratio: 0.877
+[2026-12-02 15:11:40,658][    INFO] Iters: 15, LR: 0.0000010, Total loss: 0.047, Loss x: 0.074, Loss s: 0.020, Mask ratio: 0.890
+[2026-12-02 15:11:45,872][    INFO] Iters: 30, LR: 0.0000010, Total loss: 0.046, Loss x: 0.075, Loss s: 0.018, Mask ratio: 0.889
+[2026-12-02 15:11:51,170][    INFO] Iters: 45, LR: 0.0000009, Total loss: 0.046, Loss x: 0.075, Loss s: 0.017, Mask ratio: 0.885
+[2026-12-02 15:11:56,385][    INFO] Iters: 60, LR: 0.0000009, Total loss: 0.045, Loss x: 0.074, Loss s: 0.016, Mask ratio: 0.884
+[2026-12-02 15:12:01,654][    INFO] Iters: 75, LR: 0.0000009, Total loss: 0.044, Loss x: 0.073, Loss s: 0.016, Mask ratio: 0.884
+[2026-12-02 15:12:06,876][    INFO] Iters: 90, LR: 0.0000009, Total loss: 0.044, Loss x: 0.073, Loss s: 0.015, Mask ratio: 0.884
+[2026-12-02 15:12:12,140][    INFO] Iters: 105, LR: 0.0000009, Total loss: 0.044, Loss x: 0.074, Loss s: 0.015, Mask ratio: 0.886
+[2026-12-02 15:12:17,348][    INFO] Iters: 120, LR: 0.0000009, Total loss: 0.044, Loss x: 0.074, Loss s: 0.014, Mask ratio: 0.886
+[2026-12-02 15:12:18,215][    INFO] ===========> Epoch: 68, LR: 0.0000009, Previous best: 63.59
+[2026-12-02 15:12:19,864][    INFO] Iters: 0, LR: 0.0000009, Total loss: 0.047, Loss x: 0.080, Loss s: 0.014, Mask ratio: 0.871
+[2026-12-02 15:12:25,146][    INFO] Iters: 15, LR: 0.0000009, Total loss: 0.042, Loss x: 0.071, Loss s: 0.014, Mask ratio: 0.888
+[2026-12-02 15:12:30,360][    INFO] Iters: 30, LR: 0.0000009, Total loss: 0.042, Loss x: 0.069, Loss s: 0.015, Mask ratio: 0.885
+[2026-12-02 15:12:35,570][    INFO] Iters: 45, LR: 0.0000009, Total loss: 0.042, Loss x: 0.069, Loss s: 0.015, Mask ratio: 0.885
+[2026-12-02 15:12:40,851][    INFO] Iters: 60, LR: 0.0000009, Total loss: 0.042, Loss x: 0.070, Loss s: 0.014, Mask ratio: 0.882
+[2026-12-02 15:12:46,067][    INFO] Iters: 75, LR: 0.0000009, Total loss: 0.043, Loss x: 0.071, Loss s: 0.014, Mask ratio: 0.884
+[2026-12-02 15:12:51,337][    INFO] Iters: 90, LR: 0.0000009, Total loss: 0.043, Loss x: 0.072, Loss s: 0.014, Mask ratio: 0.883
+[2026-12-02 15:12:56,547][    INFO] Iters: 105, LR: 0.0000008, Total loss: 0.043, Loss x: 0.073, Loss s: 0.014, Mask ratio: 0.884
+[2026-12-02 15:13:01,830][    INFO] Iters: 120, LR: 0.0000008, Total loss: 0.043, Loss x: 0.073, Loss s: 0.013, Mask ratio: 0.884
+[2026-12-02 15:13:02,736][    INFO] ===========> Epoch: 69, LR: 0.0000008, Previous best: 63.59
+[2026-12-02 15:13:04,542][    INFO] Iters: 0, LR: 0.0000008, Total loss: 0.029, Loss x: 0.052, Loss s: 0.007, Mask ratio: 0.903
+[2026-12-02 15:13:09,758][    INFO] Iters: 15, LR: 0.0000008, Total loss: 0.039, Loss x: 0.068, Loss s: 0.011, Mask ratio: 0.887
+[2026-12-02 15:13:15,071][    INFO] Iters: 30, LR: 0.0000008, Total loss: 0.041, Loss x: 0.069, Loss s: 0.013, Mask ratio: 0.888
+[2026-12-02 15:13:20,281][    INFO] Iters: 45, LR: 0.0000008, Total loss: 0.042, Loss x: 0.070, Loss s: 0.013, Mask ratio: 0.887
+[2026-12-02 15:13:25,546][    INFO] Iters: 60, LR: 0.0000008, Total loss: 0.042, Loss x: 0.071, Loss s: 0.013, Mask ratio: 0.891
+[2026-12-02 15:13:30,759][    INFO] Iters: 75, LR: 0.0000008, Total loss: 0.042, Loss x: 0.071, Loss s: 0.013, Mask ratio: 0.889
+[2026-12-02 15:13:36,049][    INFO] Iters: 90, LR: 0.0000008, Total loss: 0.042, Loss x: 0.071, Loss s: 0.013, Mask ratio: 0.889
+[2026-12-02 15:13:41,263][    INFO] Iters: 105, LR: 0.0000008, Total loss: 0.042, Loss x: 0.071, Loss s: 0.013, Mask ratio: 0.888
+[2026-12-02 15:13:46,475][    INFO] Iters: 120, LR: 0.0000008, Total loss: 0.042, Loss x: 0.071, Loss s: 0.013, Mask ratio: 0.887
+[2026-12-02 15:14:00,439][    INFO] ***** Evaluation original ***** >>>> MeanIoU: 63.11
+[2026-12-02 15:14:00,439][    INFO] ***** Evaluation student ***** >>>> MeanIoU: 63.21
+[2026-12-02 15:14:01,001][    INFO] ===========> Epoch: 70, LR: 0.0000008, Previous best: 63.59
+[2026-12-02 15:14:02,912][    INFO] Iters: 0, LR: 0.0000008, Total loss: 0.031, Loss x: 0.053, Loss s: 0.008, Mask ratio: 0.891
+[2026-12-02 15:14:08,210][    INFO] Iters: 15, LR: 0.0000008, Total loss: 0.041, Loss x: 0.071, Loss s: 0.012, Mask ratio: 0.894
+[2026-12-02 15:14:13,404][    INFO] Iters: 30, LR: 0.0000008, Total loss: 0.044, Loss x: 0.074, Loss s: 0.013, Mask ratio: 0.890
+[2026-12-02 15:14:18,674][    INFO] Iters: 45, LR: 0.0000007, Total loss: 0.043, Loss x: 0.073, Loss s: 0.013, Mask ratio: 0.892
+[2026-12-02 15:14:23,888][    INFO] Iters: 60, LR: 0.0000007, Total loss: 0.044, Loss x: 0.073, Loss s: 0.014, Mask ratio: 0.890
+[2026-12-02 15:14:29,093][    INFO] Iters: 75, LR: 0.0000007, Total loss: 0.044, Loss x: 0.073, Loss s: 0.015, Mask ratio: 0.890
+[2026-12-02 15:14:34,358][    INFO] Iters: 90, LR: 0.0000007, Total loss: 0.043, Loss x: 0.071, Loss s: 0.014, Mask ratio: 0.890
+[2026-12-02 15:14:39,560][    INFO] Iters: 105, LR: 0.0000007, Total loss: 0.043, Loss x: 0.072, Loss s: 0.014, Mask ratio: 0.891
+[2026-12-02 15:14:44,747][    INFO] Iters: 120, LR: 0.0000007, Total loss: 0.043, Loss x: 0.072, Loss s: 0.014, Mask ratio: 0.890
+[2026-12-02 15:14:45,643][    INFO] ===========> Epoch: 71, LR: 0.0000007, Previous best: 63.59
+[2026-12-02 15:14:47,420][    INFO] Iters: 0, LR: 0.0000007, Total loss: 0.062, Loss x: 0.070, Loss s: 0.053, Mask ratio: 0.900
+[2026-12-02 15:14:52,725][    INFO] Iters: 15, LR: 0.0000007, Total loss: 0.042, Loss x: 0.068, Loss s: 0.015, Mask ratio: 0.888
+[2026-12-02 15:14:57,924][    INFO] Iters: 30, LR: 0.0000007, Total loss: 0.043, Loss x: 0.071, Loss s: 0.016, Mask ratio: 0.885
+[2026-12-02 15:15:03,132][    INFO] Iters: 45, LR: 0.0000007, Total loss: 0.043, Loss x: 0.070, Loss s: 0.015, Mask ratio: 0.885
+[2026-12-02 15:15:08,392][    INFO] Iters: 60, LR: 0.0000007, Total loss: 0.042, Loss x: 0.069, Loss s: 0.014, Mask ratio: 0.886
+[2026-12-02 15:15:13,593][    INFO] Iters: 75, LR: 0.0000007, Total loss: 0.041, Loss x: 0.069, Loss s: 0.014, Mask ratio: 0.886
+[2026-12-02 15:15:18,787][    INFO] Iters: 90, LR: 0.0000006, Total loss: 0.041, Loss x: 0.068, Loss s: 0.014, Mask ratio: 0.887
+[2026-12-02 15:15:24,049][    INFO] Iters: 105, LR: 0.0000006, Total loss: 0.041, Loss x: 0.069, Loss s: 0.014, Mask ratio: 0.888
+[2026-12-02 15:15:29,246][    INFO] Iters: 120, LR: 0.0000006, Total loss: 0.042, Loss x: 0.070, Loss s: 0.013, Mask ratio: 0.890
+[2026-12-02 15:15:30,204][    INFO] ===========> Epoch: 72, LR: 0.0000006, Previous best: 63.59
+[2026-12-02 15:15:31,871][    INFO] Iters: 0, LR: 0.0000006, Total loss: 0.039, Loss x: 0.062, Loss s: 0.016, Mask ratio: 0.904
+[2026-12-02 15:15:37,084][    INFO] Iters: 15, LR: 0.0000006, Total loss: 0.039, Loss x: 0.065, Loss s: 0.014, Mask ratio: 0.893
+[2026-12-02 15:15:42,283][    INFO] Iters: 30, LR: 0.0000006, Total loss: 0.041, Loss x: 0.067, Loss s: 0.014, Mask ratio: 0.891
+[2026-12-02 15:15:47,564][    INFO] Iters: 45, LR: 0.0000006, Total loss: 0.041, Loss x: 0.068, Loss s: 0.013, Mask ratio: 0.893
+[2026-12-02 15:15:52,772][    INFO] Iters: 60, LR: 0.0000006, Total loss: 0.041, Loss x: 0.069, Loss s: 0.013, Mask ratio: 0.892
+[2026-12-02 15:15:58,051][    INFO] Iters: 75, LR: 0.0000006, Total loss: 0.041, Loss x: 0.069, Loss s: 0.013, Mask ratio: 0.891
+[2026-12-02 15:16:03,406][    INFO] Iters: 90, LR: 0.0000006, Total loss: 0.040, Loss x: 0.068, Loss s: 0.013, Mask ratio: 0.890
+[2026-12-02 15:16:08,619][    INFO] Iters: 105, LR: 0.0000006, Total loss: 0.040, Loss x: 0.068, Loss s: 0.013, Mask ratio: 0.891
+[2026-12-02 15:16:13,879][    INFO] Iters: 120, LR: 0.0000006, Total loss: 0.041, Loss x: 0.069, Loss s: 0.013, Mask ratio: 0.891
+[2026-12-02 15:16:14,801][    INFO] ===========> Epoch: 73, LR: 0.0000006, Previous best: 63.59
+[2026-12-02 15:16:16,608][    INFO] Iters: 0, LR: 0.0000006, Total loss: 0.027, Loss x: 0.048, Loss s: 0.006, Mask ratio: 0.917
+[2026-12-02 15:16:21,820][    INFO] Iters: 15, LR: 0.0000005, Total loss: 0.040, Loss x: 0.068, Loss s: 0.013, Mask ratio: 0.878
+[2026-12-02 15:16:27,107][    INFO] Iters: 30, LR: 0.0000005, Total loss: 0.041, Loss x: 0.068, Loss s: 0.014, Mask ratio: 0.883
+[2026-12-02 15:16:32,307][    INFO] Iters: 45, LR: 0.0000005, Total loss: 0.042, Loss x: 0.069, Loss s: 0.015, Mask ratio: 0.888
+[2026-12-02 15:16:37,589][    INFO] Iters: 60, LR: 0.0000005, Total loss: 0.042, Loss x: 0.069, Loss s: 0.014, Mask ratio: 0.889
+[2026-12-02 15:16:42,814][    INFO] Iters: 75, LR: 0.0000005, Total loss: 0.042, Loss x: 0.070, Loss s: 0.014, Mask ratio: 0.888
+[2026-12-02 15:16:48,026][    INFO] Iters: 90, LR: 0.0000005, Total loss: 0.043, Loss x: 0.071, Loss s: 0.014, Mask ratio: 0.888
+[2026-12-02 15:16:53,288][    INFO] Iters: 105, LR: 0.0000005, Total loss: 0.042, Loss x: 0.070, Loss s: 0.014, Mask ratio: 0.889
+[2026-12-02 15:16:58,495][    INFO] Iters: 120, LR: 0.0000005, Total loss: 0.042, Loss x: 0.070, Loss s: 0.014, Mask ratio: 0.890
+[2026-12-02 15:16:59,403][    INFO] ===========> Epoch: 74, LR: 0.0000005, Previous best: 63.59
+[2026-12-02 15:17:01,064][    INFO] Iters: 0, LR: 0.0000005, Total loss: 0.037, Loss x: 0.062, Loss s: 0.012, Mask ratio: 0.877
+[2026-12-02 15:17:06,357][    INFO] Iters: 15, LR: 0.0000005, Total loss: 0.041, Loss x: 0.069, Loss s: 0.013, Mask ratio: 0.893
+[2026-12-02 15:17:11,727][    INFO] Iters: 30, LR: 0.0000005, Total loss: 0.043, Loss x: 0.071, Loss s: 0.015, Mask ratio: 0.893
+[2026-12-02 15:17:16,938][    INFO] Iters: 45, LR: 0.0000005, Total loss: 0.043, Loss x: 0.070, Loss s: 0.016, Mask ratio: 0.892
+[2026-12-02 15:17:22,203][    INFO] Iters: 60, LR: 0.0000004, Total loss: 0.043, Loss x: 0.070, Loss s: 0.016, Mask ratio: 0.890
+[2026-12-02 15:17:27,423][    INFO] Iters: 75, LR: 0.0000004, Total loss: 0.043, Loss x: 0.070, Loss s: 0.015, Mask ratio: 0.892
+[2026-12-02 15:17:32,639][    INFO] Iters: 90, LR: 0.0000004, Total loss: 0.043, Loss x: 0.070, Loss s: 0.015, Mask ratio: 0.893
+[2026-12-02 15:17:37,912][    INFO] Iters: 105, LR: 0.0000004, Total loss: 0.042, Loss x: 0.070, Loss s: 0.015, Mask ratio: 0.892
+[2026-12-02 15:17:43,119][    INFO] Iters: 120, LR: 0.0000004, Total loss: 0.042, Loss x: 0.069, Loss s: 0.015, Mask ratio: 0.892
+[2026-12-02 15:17:44,043][    INFO] ===========> Epoch: 75, LR: 0.0000004, Previous best: 63.59
+[2026-12-02 15:17:45,779][    INFO] Iters: 0, LR: 0.0000004, Total loss: 0.052, Loss x: 0.084, Loss s: 0.019, Mask ratio: 0.880
+[2026-12-02 15:17:51,064][    INFO] Iters: 15, LR: 0.0000004, Total loss: 0.041, Loss x: 0.070, Loss s: 0.011, Mask ratio: 0.896
+[2026-12-02 15:17:56,275][    INFO] Iters: 30, LR: 0.0000004, Total loss: 0.040, Loss x: 0.068, Loss s: 0.012, Mask ratio: 0.893
+[2026-12-02 15:18:01,488][    INFO] Iters: 45, LR: 0.0000004, Total loss: 0.040, Loss x: 0.067, Loss s: 0.013, Mask ratio: 0.891
+[2026-12-02 15:18:06,746][    INFO] Iters: 60, LR: 0.0000004, Total loss: 0.041, Loss x: 0.068, Loss s: 0.014, Mask ratio: 0.890
+[2026-12-02 15:18:11,956][    INFO] Iters: 75, LR: 0.0000004, Total loss: 0.041, Loss x: 0.068, Loss s: 0.014, Mask ratio: 0.890
+[2026-12-02 15:18:17,223][    INFO] Iters: 90, LR: 0.0000004, Total loss: 0.041, Loss x: 0.069, Loss s: 0.013, Mask ratio: 0.890
+[2026-12-02 15:18:22,436][    INFO] Iters: 105, LR: 0.0000003, Total loss: 0.041, Loss x: 0.069, Loss s: 0.013, Mask ratio: 0.890
+[2026-12-02 15:18:27,729][    INFO] Iters: 120, LR: 0.0000003, Total loss: 0.041, Loss x: 0.069, Loss s: 0.013, Mask ratio: 0.890
+[2026-12-02 15:18:28,624][    INFO] ===========> Epoch: 76, LR: 0.0000003, Previous best: 63.59
+[2026-12-02 15:18:30,346][    INFO] Iters: 0, LR: 0.0000003, Total loss: 0.052, Loss x: 0.095, Loss s: 0.010, Mask ratio: 0.901
+[2026-12-02 15:18:35,551][    INFO] Iters: 15, LR: 0.0000003, Total loss: 0.044, Loss x: 0.075, Loss s: 0.013, Mask ratio: 0.891
+[2026-12-02 15:18:40,855][    INFO] Iters: 30, LR: 0.0000003, Total loss: 0.044, Loss x: 0.074, Loss s: 0.014, Mask ratio: 0.890
+[2026-12-02 15:18:46,064][    INFO] Iters: 45, LR: 0.0000003, Total loss: 0.043, Loss x: 0.073, Loss s: 0.013, Mask ratio: 0.891
+[2026-12-02 15:18:51,352][    INFO] Iters: 60, LR: 0.0000003, Total loss: 0.043, Loss x: 0.073, Loss s: 0.013, Mask ratio: 0.892
+[2026-12-02 15:18:56,565][    INFO] Iters: 75, LR: 0.0000003, Total loss: 0.042, Loss x: 0.070, Loss s: 0.013, Mask ratio: 0.892
+[2026-12-02 15:19:01,783][    INFO] Iters: 90, LR: 0.0000003, Total loss: 0.042, Loss x: 0.071, Loss s: 0.013, Mask ratio: 0.891
+[2026-12-02 15:19:07,065][    INFO] Iters: 105, LR: 0.0000003, Total loss: 0.042, Loss x: 0.071, Loss s: 0.013, Mask ratio: 0.893
+[2026-12-02 15:19:12,270][    INFO] Iters: 120, LR: 0.0000003, Total loss: 0.042, Loss x: 0.071, Loss s: 0.013, Mask ratio: 0.893
+[2026-12-02 15:19:13,161][    INFO] ===========> Epoch: 77, LR: 0.0000003, Previous best: 63.59
+[2026-12-02 15:19:14,960][    INFO] Iters: 0, LR: 0.0000003, Total loss: 0.037, Loss x: 0.064, Loss s: 0.009, Mask ratio: 0.899
+[2026-12-02 15:19:20,222][    INFO] Iters: 15, LR: 0.0000003, Total loss: 0.040, Loss x: 0.065, Loss s: 0.015, Mask ratio: 0.896
+[2026-12-02 15:19:25,430][    INFO] Iters: 30, LR: 0.0000002, Total loss: 0.039, Loss x: 0.064, Loss s: 0.014, Mask ratio: 0.892
+[2026-12-02 15:19:30,712][    INFO] Iters: 45, LR: 0.0000002, Total loss: 0.039, Loss x: 0.066, Loss s: 0.013, Mask ratio: 0.894
+[2026-12-02 15:19:35,928][    INFO] Iters: 60, LR: 0.0000002, Total loss: 0.040, Loss x: 0.067, Loss s: 0.014, Mask ratio: 0.896
+[2026-12-02 15:19:41,149][    INFO] Iters: 75, LR: 0.0000002, Total loss: 0.040, Loss x: 0.067, Loss s: 0.014, Mask ratio: 0.896
+[2026-12-02 15:19:46,437][    INFO] Iters: 90, LR: 0.0000002, Total loss: 0.040, Loss x: 0.067, Loss s: 0.014, Mask ratio: 0.894
+[2026-12-02 15:19:51,648][    INFO] Iters: 105, LR: 0.0000002, Total loss: 0.040, Loss x: 0.067, Loss s: 0.013, Mask ratio: 0.894
+[2026-12-02 15:19:56,853][    INFO] Iters: 120, LR: 0.0000002, Total loss: 0.041, Loss x: 0.068, Loss s: 0.013, Mask ratio: 0.894
+[2026-12-02 15:19:57,736][    INFO] ===========> Epoch: 78, LR: 0.0000002, Previous best: 63.59
+[2026-12-02 15:19:59,348][    INFO] Iters: 0, LR: 0.0000002, Total loss: 0.036, Loss x: 0.061, Loss s: 0.012, Mask ratio: 0.896
+[2026-12-02 15:20:04,662][    INFO] Iters: 15, LR: 0.0000002, Total loss: 0.041, Loss x: 0.067, Loss s: 0.014, Mask ratio: 0.891
+[2026-12-02 15:20:09,869][    INFO] Iters: 30, LR: 0.0000002, Total loss: 0.040, Loss x: 0.067, Loss s: 0.014, Mask ratio: 0.889
+[2026-12-02 15:20:15,078][    INFO] Iters: 45, LR: 0.0000002, Total loss: 0.039, Loss x: 0.066, Loss s: 0.013, Mask ratio: 0.890
+[2026-12-02 15:20:20,348][    INFO] Iters: 60, LR: 0.0000001, Total loss: 0.039, Loss x: 0.066, Loss s: 0.013, Mask ratio: 0.891
+[2026-12-02 15:20:25,562][    INFO] Iters: 75, LR: 0.0000001, Total loss: 0.040, Loss x: 0.067, Loss s: 0.012, Mask ratio: 0.892
+[2026-12-02 15:20:30,768][    INFO] Iters: 90, LR: 0.0000001, Total loss: 0.040, Loss x: 0.068, Loss s: 0.013, Mask ratio: 0.893
+[2026-12-02 15:20:36,029][    INFO] Iters: 105, LR: 0.0000001, Total loss: 0.040, Loss x: 0.068, Loss s: 0.013, Mask ratio: 0.893
+[2026-12-02 15:20:41,228][    INFO] Iters: 120, LR: 0.0000001, Total loss: 0.041, Loss x: 0.068, Loss s: 0.013, Mask ratio: 0.893
+[2026-12-02 15:20:42,145][    INFO] ===========> Epoch: 79, LR: 0.0000001, Previous best: 63.59
+[2026-12-02 15:20:43,759][    INFO] Iters: 0, LR: 0.0000001, Total loss: 0.045, Loss x: 0.078, Loss s: 0.013, Mask ratio: 0.863
+[2026-12-02 15:20:49,078][    INFO] Iters: 15, LR: 0.0000001, Total loss: 0.042, Loss x: 0.067, Loss s: 0.016, Mask ratio: 0.890
+[2026-12-02 15:20:54,294][    INFO] Iters: 30, LR: 0.0000001, Total loss: 0.042, Loss x: 0.069, Loss s: 0.015, Mask ratio: 0.889
+[2026-12-02 15:20:59,502][    INFO] Iters: 45, LR: 0.0000001, Total loss: 0.040, Loss x: 0.065, Loss s: 0.015, Mask ratio: 0.892
+[2026-12-02 15:21:04,785][    INFO] Iters: 60, LR: 0.0000001, Total loss: 0.041, Loss x: 0.066, Loss s: 0.016, Mask ratio: 0.891
+[2026-12-02 15:21:09,998][    INFO] Iters: 75, LR: 0.0000000, Total loss: 0.041, Loss x: 0.067, Loss s: 0.015, Mask ratio: 0.890
+[2026-12-02 15:21:15,224][    INFO] Iters: 90, LR: 0.0000000, Total loss: 0.041, Loss x: 0.067, Loss s: 0.014, Mask ratio: 0.891
+[2026-12-02 15:21:20,491][    INFO] Iters: 105, LR: 0.0000000, Total loss: 0.041, Loss x: 0.067, Loss s: 0.014, Mask ratio: 0.891
+[2026-12-02 15:21:25,700][    INFO] Iters: 120, LR: 0.0000000, Total loss: 0.041, Loss x: 0.067, Loss s: 0.014, Mask ratio: 0.891
+[2026-12-02 15:21:39,143][    INFO] ***** Evaluation original ***** >>>> MeanIoU: 62.63
+[2026-12-02 15:21:39,143][    INFO] ***** Evaluation student ***** >>>> MeanIoU: 62.53
+[2026-12-02 15:21:39,143][    INFO] ***** FINAL (epoch 79) ***** >>>> MeanIoU: 62.63
+[2026-12-02 15:22:14,237][    INFO] ***** TEST ***** >>>> Class [0 road] IoU: 88.64
+[2026-12-02 15:22:14,238][    INFO] ***** TEST ***** >>>> Class [1 sidewalk] IoU: 41.21
+[2026-12-02 15:22:14,238][    INFO] ***** TEST ***** >>>> Class [2 building] IoU: 85.36
+[2026-12-02 15:22:14,238][    INFO] ***** TEST ***** >>>> Class [3 traffic light] IoU: 21.44
+[2026-12-02 15:22:14,238][    INFO] ***** TEST ***** >>>> Class [4 traffic sign] IoU: 81.58
+[2026-12-02 15:22:14,238][    INFO] ***** TEST ***** >>>> Class [5 vegetation] IoU: 87.53
+[2026-12-02 15:22:14,238][    INFO] ***** TEST ***** >>>> Class [6 sky] IoU: 95.76
+[2026-12-02 15:22:14,238][    INFO] ***** TEST ***** >>>> Class [7 person] IoU: 71.88
+[2026-12-02 15:22:14,238][    INFO] ***** TEST ***** >>>> Class [8 car] IoU: 83.03
+[2026-12-02 15:22:14,238][    INFO] ***** TEST ***** >>>> Class [9 truck] IoU: 35.35
+[2026-12-02 15:22:14,238][    INFO] ***** TEST ***** >>>> Class [10 bus] IoU: 73.42
+[2026-12-02 15:22:14,238][    INFO] ***** TEST ***** >>>> Class [11 motorcycle] IoU: 31.85
+[2026-12-02 15:22:14,238][    INFO] ***** TEST ***** >>>> Class [12 bicycle] IoU: 0.00
+[2026-12-02 15:22:14,238][    INFO] ***** TEST ***** >>>> Class [13 pole] IoU: 47.69
+[2026-12-02 15:22:14,238][    INFO] ***** TEST FINAL (epoch 79) ***** >>>> MeanIoU: 64.98
+[2026-12-02 15:22:14,238][    INFO] ***** TEST student (epoch 79) ***** >>>> MeanIoU: 64.80
+[rank0]:[W1202 15:22:14.179146668 ProcessGroupNCCL.cpp:1250] Warning: WARNING: process group has NOT been destroyed before we destruct ProcessGroupNCCL. On normal program exit, the application should call destroy_process_group to ensure that any pending NCCL operations have finished in this process. In rare cases this process can exit before this point and block the progress of another member of the process group. This constraint has always been present,  but this warning has only been added since PyTorch 2.4 (function operator())

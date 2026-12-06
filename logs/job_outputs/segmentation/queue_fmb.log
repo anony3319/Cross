@@ -1,0 +1,300 @@
+[2026-11-29 22:33:03,507][    INFO] Iters: 105, Total loss: 0.136, Loss x: 0.079, Loss s: 0.033, Loss w_fp: 0.010, Mask ratio: 0.860 | clean_key_frac 0.521 | xs_keys_aux_frac 1.000 | plg_used 0.999 | plg_valid_classes 13.000 | hnm_mined_frac 1.000 | hnm_strict_frac 0.040 | plg_nonfinite 0.000 | lambda 0.633 | silhouette 0.633 | loss_plg 5.100 | w_plg 0.005 | n_regions 128.000 | n_pixels 2288.906 | loss_xs 0.120 | w_xs 0.500 | xs_cells 1024.000 | xs_std 1.257
+[2026-11-29 22:33:16,935][    INFO] Iters: 120, Total loss: 0.137, Loss x: 0.080, Loss s: 0.033, Loss w_fp: 0.010, Mask ratio: 0.859 | clean_key_frac 0.521 | xs_keys_aux_frac 1.000 | plg_used 0.999 | plg_valid_classes 13.000 | hnm_mined_frac 1.000 | hnm_strict_frac 0.039 | plg_nonfinite 0.000 | lambda 0.632 | silhouette 0.632 | loss_plg 5.099 | w_plg 0.005 | n_regions 128.000 | n_pixels 2308.372 | loss_xs 0.120 | w_xs 0.500 | xs_cells 1024.000 | xs_std 1.255
+[2026-11-29 22:33:18,894][    INFO] ===========> Epoch: 69, LR: 0.00017, Previous best: 63.35
+[2026-11-29 22:33:22,139][    INFO] Iters: 0, Total loss: 0.132, Loss x: 0.082, Loss s: 0.032, Loss w_fp: 0.010, Mask ratio: 0.867 | clean_key_frac 0.504 | xs_keys_aux_frac 1.000 | plg_used 1.000 | plg_valid_classes 13.000 | hnm_mined_frac 1.000 | hnm_strict_frac 0.035 | plg_nonfinite 0.000 | lambda 0.623 | silhouette 0.623 | loss_plg 5.155 | w_plg 0.005 | n_regions 128.000 | n_pixels 2592.000 | loss_xs 0.112 | w_xs 0.500 | xs_cells 1024.000 | xs_std 1.186
+[2026-11-29 22:33:35,521][    INFO] Iters: 15, Total loss: 0.146, Loss x: 0.082, Loss s: 0.041, Loss w_fp: 0.012, Mask ratio: 0.861 | clean_key_frac 0.530 | xs_keys_aux_frac 1.000 | plg_used 1.000 | plg_valid_classes 13.000 | hnm_mined_frac 1.000 | hnm_strict_frac 0.046 | plg_nonfinite 0.000 | lambda 0.624 | silhouette 0.624 | loss_plg 5.110 | w_plg 0.005 | n_regions 128.000 | n_pixels 2294.562 | loss_xs 0.137 | w_xs 0.500 | xs_cells 1024.000 | xs_std 1.270
+[2026-11-29 22:33:48,956][    INFO] Iters: 30, Total loss: 0.138, Loss x: 0.082, Loss s: 0.036, Loss w_fp: 0.011, Mask ratio: 0.865 | clean_key_frac 0.521 | xs_keys_aux_frac 1.000 | plg_used 0.999 | plg_valid_classes 13.000 | hnm_mined_frac 1.000 | hnm_strict_frac 0.046 | plg_nonfinite 0.000 | lambda 0.624 | silhouette 0.624 | loss_plg 5.117 | w_plg 0.004 | n_regions 128.000 | n_pixels 2356.097 | loss_xs 0.126 | w_xs 0.500 | xs_cells 1024.000 | xs_std 1.267
+[2026-11-29 22:34:02,371][    INFO] Iters: 45, Total loss: 0.137, Loss x: 0.081, Loss s: 0.035, Loss w_fp: 0.010, Mask ratio: 0.861 | clean_key_frac 0.529 | xs_keys_aux_frac 1.000 | plg_used 0.999 | plg_valid_classes 13.000 | hnm_mined_frac 1.000 | hnm_strict_frac 0.049 | plg_nonfinite 0.000 | lambda 0.624 | silhouette 0.624 | loss_plg 5.108 | w_plg 0.004 | n_regions 128.000 | n_pixels 2339.978 | loss_xs 0.126 | w_xs 0.500 | xs_cells 1024.000 | xs_std 1.265
+[2026-11-29 22:34:15,804][    INFO] Iters: 60, Total loss: 0.136, Loss x: 0.082, Loss s: 0.034, Loss w_fp: 0.010, Mask ratio: 0.863 | clean_key_frac 0.524 | xs_keys_aux_frac 1.000 | plg_used 0.999 | plg_valid_classes 13.000 | hnm_mined_frac 1.000 | hnm_strict_frac 0.049 | plg_nonfinite 0.000 | lambda 0.625 | silhouette 0.625 | loss_plg 5.104 | w_plg 0.004 | n_regions 128.000 | n_pixels 2335.426 | loss_xs 0.123 | w_xs 0.500 | xs_cells 1024.000 | xs_std 1.267
+[2026-11-29 22:34:29,207][    INFO] Iters: 75, Total loss: 0.136, Loss x: 0.082, Loss s: 0.034, Loss w_fp: 0.010, Mask ratio: 0.863 | clean_key_frac 0.528 | xs_keys_aux_frac 1.000 | plg_used 0.999 | plg_valid_classes 13.000 | hnm_mined_frac 1.000 | hnm_strict_frac 0.050 | plg_nonfinite 0.000 | lambda 0.625 | silhouette 0.625 | loss_plg 5.095 | w_plg 0.004 | n_regions 128.000 | n_pixels 2328.750 | loss_xs 0.123 | w_xs 0.500 | xs_cells 1024.000 | xs_std 1.263
+[2026-11-29 22:34:42,614][    INFO] Iters: 90, Total loss: 0.134, Loss x: 0.082, Loss s: 0.034, Loss w_fp: 0.010, Mask ratio: 0.863 | clean_key_frac 0.529 | xs_keys_aux_frac 1.000 | plg_used 0.999 | plg_valid_classes 13.000 | hnm_mined_frac 1.000 | hnm_strict_frac 0.048 | plg_nonfinite 0.000 | lambda 0.626 | silhouette 0.626 | loss_plg 5.094 | w_plg 0.004 | n_regions 128.000 | n_pixels 2333.956 | loss_xs 0.122 | w_xs 0.500 | xs_cells 1024.000 | xs_std 1.260
+[2026-11-29 22:34:56,025][    INFO] Iters: 105, Total loss: 0.134, Loss x: 0.081, Loss s: 0.034, Loss w_fp: 0.010, Mask ratio: 0.863 | clean_key_frac 0.528 | xs_keys_aux_frac 1.000 | plg_used 0.999 | plg_valid_classes 13.000 | hnm_mined_frac 1.000 | hnm_strict_frac 0.045 | plg_nonfinite 0.000 | lambda 0.628 | silhouette 0.628 | loss_plg 5.096 | w_plg 0.004 | n_regions 128.000 | n_pixels 2327.123 | loss_xs 0.121 | w_xs 0.500 | xs_cells 1024.000 | xs_std 1.260
+[2026-11-29 22:35:09,407][    INFO] Iters: 120, Total loss: 0.133, Loss x: 0.081, Loss s: 0.033, Loss w_fp: 0.009, Mask ratio: 0.862 | clean_key_frac 0.529 | xs_keys_aux_frac 1.000 | plg_used 0.999 | plg_valid_classes 13.000 | hnm_mined_frac 1.000 | hnm_strict_frac 0.041 | plg_nonfinite 0.000 | lambda 0.628 | silhouette 0.628 | loss_plg 5.092 | w_plg 0.004 | n_regions 128.000 | n_pixels 2327.909 | loss_xs 0.122 | w_xs 0.500 | xs_cells 1024.000 | xs_std 1.261
+[2026-11-29 22:35:16,785][    INFO] ***** Evaluation ***** >>>> Class [0 road] IoU: 88.42
+[2026-11-29 22:35:16,785][    INFO] ***** Evaluation ***** >>>> Class [1 sidewalk] IoU: 42.06
+[2026-11-29 22:35:16,785][    INFO] ***** Evaluation ***** >>>> Class [2 building] IoU: 86.62
+[2026-11-29 22:35:16,785][    INFO] ***** Evaluation ***** >>>> Class [3 traffic light] IoU: 46.50
+[2026-11-29 22:35:16,785][    INFO] ***** Evaluation ***** >>>> Class [4 traffic sign] IoU: 80.11
+[2026-11-29 22:35:16,785][    INFO] ***** Evaluation ***** >>>> Class [5 vegetation] IoU: 87.95
+[2026-11-29 22:35:16,785][    INFO] ***** Evaluation ***** >>>> Class [6 sky] IoU: 95.94
+[2026-11-29 22:35:16,785][    INFO] ***** Evaluation ***** >>>> Class [7 person] IoU: 53.16
+[2026-11-29 22:35:16,785][    INFO] ***** Evaluation ***** >>>> Class [8 car] IoU: 81.96
+[2026-11-29 22:35:16,785][    INFO] ***** Evaluation ***** >>>> Class [9 truck] IoU: 4.04
+[2026-11-29 22:35:16,785][    INFO] ***** Evaluation ***** >>>> Class [10 bus] IoU: 27.15
+[2026-11-29 22:35:16,785][    INFO] ***** Evaluation ***** >>>> Class [11 motorcycle] IoU: 76.47
+[2026-11-29 22:35:16,785][    INFO] ***** Evaluation ***** >>>> Class [12 bicycle] IoU: 0.00
+[2026-11-29 22:35:16,785][    INFO] ***** Evaluation ***** >>>> Class [13 pole] IoU: 51.76
+[2026-11-29 22:35:16,785][    INFO] ***** Evaluation original ***** >>>> MeanIoU: 63.24
+
+[2026-11-29 22:35:17,989][    INFO] ===========> Epoch: 70, LR: 0.00015, Previous best: 63.35
+[2026-11-29 22:35:21,445][    INFO] Iters: 0, Total loss: 0.110, Loss x: 0.072, Loss s: 0.019, Loss w_fp: 0.008, Mask ratio: 0.881 | clean_key_frac 0.551 | xs_keys_aux_frac 1.000 | plg_used 1.000 | plg_valid_classes 13.000 | hnm_mined_frac 1.000 | hnm_strict_frac 0.019 | plg_nonfinite 0.000 | lambda 0.636 | silhouette 0.636 | loss_plg 4.991 | w_plg 0.004 | n_regions 128.000 | n_pixels 2984.000 | loss_xs 0.095 | w_xs 0.500 | xs_cells 1024.000 | xs_std 1.270
+[2026-11-29 22:35:34,849][    INFO] Iters: 15, Total loss: 0.123, Loss x: 0.080, Loss s: 0.024, Loss w_fp: 0.009, Mask ratio: 0.869 | clean_key_frac 0.536 | xs_keys_aux_frac 1.000 | plg_used 0.998 | plg_valid_classes 13.000 | hnm_mined_frac 1.000 | hnm_strict_frac 0.027 | plg_nonfinite 0.000 | lambda 0.636 | silhouette 0.636 | loss_plg 5.074 | w_plg 0.004 | n_regions 128.000 | n_pixels 2381.750 | loss_xs 0.112 | w_xs 0.500 | xs_cells 1024.000 | xs_std 1.245
+[2026-11-29 22:35:48,261][    INFO] Iters: 30, Total loss: 0.128, Loss x: 0.085, Loss s: 0.027, Loss w_fp: 0.009, Mask ratio: 0.866 | clean_key_frac 0.528 | xs_keys_aux_frac 1.000 | plg_used 0.998 | plg_valid_classes 13.000 | hnm_mined_frac 1.000 | hnm_strict_frac 0.026 | plg_nonfinite 0.000 | lambda 0.635 | silhouette 0.635 | loss_plg 5.097 | w_plg 0.004 | n_regions 128.000 | n_pixels 2401.452 | loss_xs 0.116 | w_xs 0.500 | xs_cells 1024.000 | xs_std 1.248
+[2026-11-29 22:36:02,158][    INFO] Iters: 45, Total loss: 0.128, Loss x: 0.084, Loss s: 0.028, Loss w_fp: 0.010, Mask ratio: 0.868 | clean_key_frac 0.528 | xs_keys_aux_frac 1.000 | plg_used 0.998 | plg_valid_classes 13.000 | hnm_mined_frac 1.000 | hnm_strict_frac 0.033 | plg_nonfinite 0.000 | lambda 0.634 | silhouette 0.634 | loss_plg 5.094 | w_plg 0.004 | n_regions 128.000 | n_pixels 2399.457 | loss_xs 0.116 | w_xs 0.500 | xs_cells 1024.000 | xs_std 1.251
+[2026-11-29 22:36:15,636][    INFO] Iters: 60, Total loss: 0.127, Loss x: 0.082, Loss s: 0.028, Loss w_fp: 0.010, Mask ratio: 0.866 | clean_key_frac 0.526 | xs_keys_aux_frac 1.000 | plg_used 0.997 | plg_valid_classes 13.000 | hnm_mined_frac 1.000 | hnm_strict_frac 0.035 | plg_nonfinite 0.000 | lambda 0.633 | silhouette 0.633 | loss_plg 5.098 | w_plg 0.004 | n_regions 128.000 | n_pixels 2391.410 | loss_xs 0.116 | w_xs 0.500 | xs_cells 1024.000 | xs_std 1.259
+[2026-11-29 22:36:29,028][    INFO] Iters: 75, Total loss: 0.128, Loss x: 0.082, Loss s: 0.028, Loss w_fp: 0.010, Mask ratio: 0.865 | clean_key_frac 0.522 | xs_keys_aux_frac 1.000 | plg_used 0.998 | plg_valid_classes 13.000 | hnm_mined_frac 1.000 | hnm_strict_frac 0.034 | plg_nonfinite 0.000 | lambda 0.633 | silhouette 0.633 | loss_plg 5.102 | w_plg 0.004 | n_regions 128.000 | n_pixels 2354.842 | loss_xs 0.118 | w_xs 0.500 | xs_cells 1024.000 | xs_std 1.259
+[2026-11-29 22:36:42,448][    INFO] Iters: 90, Total loss: 0.128, Loss x: 0.082, Loss s: 0.029, Loss w_fp: 0.010, Mask ratio: 0.864 | clean_key_frac 0.524 | xs_keys_aux_frac 1.000 | plg_used 0.998 | plg_valid_classes 13.000 | hnm_mined_frac 1.000 | hnm_strict_frac 0.036 | plg_nonfinite 0.000 | lambda 0.632 | silhouette 0.632 | loss_plg 5.098 | w_plg 0.004 | n_regions 128.000 | n_pixels 2369.022 | loss_xs 0.118 | w_xs 0.500 | xs_cells 1024.000 | xs_std 1.256
+[2026-11-29 22:36:55,921][    INFO] Iters: 105, Total loss: 0.128, Loss x: 0.082, Loss s: 0.029, Loss w_fp: 0.010, Mask ratio: 0.865 | clean_key_frac 0.522 | xs_keys_aux_frac 1.000 | plg_used 0.998 | plg_valid_classes 13.000 | hnm_mined_frac 1.000 | hnm_strict_frac 0.036 | plg_nonfinite 0.000 | lambda 0.632 | silhouette 0.632 | loss_plg 5.100 | w_plg 0.003 | n_regions 128.000 | n_pixels 2368.972 | loss_xs 0.119 | w_xs 0.500 | xs_cells 1024.000 | xs_std 1.255
+[2026-11-29 22:37:09,313][    INFO] Iters: 120, Total loss: 0.127, Loss x: 0.081, Loss s: 0.028, Loss w_fp: 0.010, Mask ratio: 0.864 | clean_key_frac 0.523 | xs_keys_aux_frac 1.000 | plg_used 0.999 | plg_valid_classes 13.000 | hnm_mined_frac 1.000 | hnm_strict_frac 0.036 | plg_nonfinite 0.000 | lambda 0.631 | silhouette 0.631 | loss_plg 5.101 | w_plg 0.003 | n_regions 128.000 | n_pixels 2358.215 | loss_xs 0.119 | w_xs 0.500 | xs_cells 1024.000 | xs_std 1.257
+[2026-11-29 22:37:11,292][    INFO] ===========> Epoch: 71, LR: 0.00014, Previous best: 63.35
+[2026-11-29 22:37:14,687][    INFO] Iters: 0, Total loss: 0.122, Loss x: 0.084, Loss s: 0.015, Loss w_fp: 0.009, Mask ratio: 0.868 | clean_key_frac 0.461 | xs_keys_aux_frac 1.000 | plg_used 1.000 | plg_valid_classes 13.000 | hnm_mined_frac 1.000 | hnm_strict_frac 0.050 | plg_nonfinite 0.000 | lambda 0.626 | silhouette 0.626 | loss_plg 5.079 | w_plg 0.003 | n_regions 128.000 | n_pixels 2168.000 | loss_xs 0.118 | w_xs 0.500 | xs_cells 1024.000 | xs_std 1.178
+[2026-11-29 22:37:28,142][    INFO] Iters: 15, Total loss: 0.119, Loss x: 0.084, Loss s: 0.025, Loss w_fp: 0.008, Mask ratio: 0.871 | clean_key_frac 0.525 | xs_keys_aux_frac 1.000 | plg_used 1.000 | plg_valid_classes 13.000 | hnm_mined_frac 1.000 | hnm_strict_frac 0.030 | plg_nonfinite 0.000 | lambda 0.625 | silhouette 0.625 | loss_plg 5.124 | w_plg 0.003 | n_regions 128.000 | n_pixels 2443.625 | loss_xs 0.106 | w_xs 0.500 | xs_cells 1024.000 | xs_std 1.239
+[2026-11-29 22:37:41,537][    INFO] Iters: 30, Total loss: 0.123, Loss x: 0.084, Loss s: 0.024, Loss w_fp: 0.008, Mask ratio: 0.871 | clean_key_frac 0.525 | xs_keys_aux_frac 1.000 | plg_used 1.000 | plg_valid_classes 13.000 | hnm_mined_frac 1.000 | hnm_strict_frac 0.031 | plg_nonfinite 0.000 | lambda 0.624 | silhouette 0.624 | loss_plg 5.093 | w_plg 0.003 | n_regions 128.000 | n_pixels 2391.323 | loss_xs 0.115 | w_xs 0.500 | xs_cells 1024.000 | xs_std 1.245
+[2026-11-29 22:37:54,954][    INFO] Iters: 45, Total loss: 0.125, Loss x: 0.085, Loss s: 0.034, Loss w_fp: 0.009, Mask ratio: 0.867 | clean_key_frac 0.522 | xs_keys_aux_frac 1.000 | plg_used 1.000 | plg_valid_classes 13.000 | hnm_mined_frac 1.000 | hnm_strict_frac 0.034 | plg_nonfinite 0.000 | lambda 0.625 | silhouette 0.625 | loss_plg 5.088 | w_plg 0.003 | n_regions 128.000 | n_pixels 2382.370 | loss_xs 0.113 | w_xs 0.500 | xs_cells 1024.000 | xs_std 1.246
+[2026-11-29 22:38:08,333][    INFO] Iters: 60, Total loss: 0.127, Loss x: 0.082, Loss s: 0.036, Loss w_fp: 0.009, Mask ratio: 0.864 | clean_key_frac 0.529 | xs_keys_aux_frac 1.000 | plg_used 1.000 | plg_valid_classes 13.000 | hnm_mined_frac 1.000 | hnm_strict_frac 0.036 | plg_nonfinite 0.000 | lambda 0.625 | silhouette 0.625 | loss_plg 5.073 | w_plg 0.003 | n_regions 128.000 | n_pixels 2370.426 | loss_xs 0.119 | w_xs 0.500 | xs_cells 1024.000 | xs_std 1.251
+[2026-11-29 22:38:21,751][    INFO] Iters: 75, Total loss: 0.124, Loss x: 0.081, Loss s: 0.034, Loss w_fp: 0.009, Mask ratio: 0.863 | clean_key_frac 0.526 | xs_keys_aux_frac 1.000 | plg_used 1.000 | plg_valid_classes 13.000 | hnm_mined_frac 1.000 | hnm_strict_frac 0.037 | plg_nonfinite 0.000 | lambda 0.626 | silhouette 0.626 | loss_plg 5.080 | w_plg 0.003 | n_regions 128.000 | n_pixels 2374.289 | loss_xs 0.117 | w_xs 0.500 | xs_cells 1024.000 | xs_std 1.253
+[2026-11-29 22:38:35,134][    INFO] Iters: 90, Total loss: 0.124, Loss x: 0.081, Loss s: 0.034, Loss w_fp: 0.009, Mask ratio: 0.864 | clean_key_frac 0.528 | xs_keys_aux_frac 1.000 | plg_used 1.000 | plg_valid_classes 13.000 | hnm_mined_frac 1.000 | hnm_strict_frac 0.037 | plg_nonfinite 0.000 | lambda 0.626 | silhouette 0.626 | loss_plg 5.086 | w_plg 0.003 | n_regions 128.000 | n_pixels 2341.154 | loss_xs 0.117 | w_xs 0.500 | xs_cells 1024.000 | xs_std 1.256
+[2026-11-29 22:38:48,605][    INFO] Iters: 105, Total loss: 0.124, Loss x: 0.081, Loss s: 0.033, Loss w_fp: 0.009, Mask ratio: 0.863 | clean_key_frac 0.526 | xs_keys_aux_frac 1.000 | plg_used 0.999 | plg_valid_classes 13.000 | hnm_mined_frac 1.000 | hnm_strict_frac 0.037 | plg_nonfinite 0.000 | lambda 0.627 | silhouette 0.627 | loss_plg 5.093 | w_plg 0.003 | n_regions 128.000 | n_pixels 2346.547 | loss_xs 0.118 | w_xs 0.500 | xs_cells 1024.000 | xs_std 1.258
+[2026-11-29 22:39:02,030][    INFO] Iters: 120, Total loss: 0.124, Loss x: 0.081, Loss s: 0.033, Loss w_fp: 0.009, Mask ratio: 0.864 | clean_key_frac 0.525 | xs_keys_aux_frac 1.000 | plg_used 0.999 | plg_valid_classes 13.000 | hnm_mined_frac 1.000 | hnm_strict_frac 0.037 | plg_nonfinite 0.000 | lambda 0.627 | silhouette 0.627 | loss_plg 5.093 | w_plg 0.003 | n_regions 128.000 | n_pixels 2344.306 | loss_xs 0.118 | w_xs 0.500 | xs_cells 1024.000 | xs_std 1.262
+[2026-11-29 22:39:04,251][    INFO] ===========> Epoch: 72, LR: 0.00013, Previous best: 63.35
+[2026-11-29 22:39:07,545][    INFO] Iters: 0, Total loss: 0.134, Loss x: 0.070, Loss s: 0.050, Loss w_fp: 0.012, Mask ratio: 0.866 | clean_key_frac 0.594 | xs_keys_aux_frac 1.000 | plg_used 1.000 | plg_valid_classes 13.000 | hnm_mined_frac 1.000 | hnm_strict_frac 0.025 | plg_nonfinite 0.000 | lambda 0.635 | silhouette 0.635 | loss_plg 4.848 | w_plg 0.002 | n_regions 128.000 | n_pixels 1968.000 | loss_xs 0.143 | w_xs 0.500 | xs_cells 1024.000 | xs_std 1.225
+[2026-11-29 22:39:20,955][    INFO] Iters: 15, Total loss: 0.120, Loss x: 0.078, Loss s: 0.035, Loss w_fp: 0.010, Mask ratio: 0.859 | clean_key_frac 0.528 | xs_keys_aux_frac 1.000 | plg_used 0.999 | plg_valid_classes 13.000 | hnm_mined_frac 1.000 | hnm_strict_frac 0.036 | plg_nonfinite 0.000 | lambda 0.635 | silhouette 0.635 | loss_plg 5.043 | w_plg 0.002 | n_regions 128.000 | n_pixels 2289.938 | loss_xs 0.115 | w_xs 0.500 | xs_cells 1024.000 | xs_std 1.245
+[2026-11-29 22:39:34,345][    INFO] Iters: 30, Total loss: 0.119, Loss x: 0.078, Loss s: 0.031, Loss w_fp: 0.010, Mask ratio: 0.864 | clean_key_frac 0.527 | xs_keys_aux_frac 1.000 | plg_used 0.999 | plg_valid_classes 13.000 | hnm_mined_frac 1.000 | hnm_strict_frac 0.039 | plg_nonfinite 0.000 | lambda 0.636 | silhouette 0.636 | loss_plg 5.042 | w_plg 0.002 | n_regions 128.000 | n_pixels 2344.290 | loss_xs 0.115 | w_xs 0.500 | xs_cells 1024.000 | xs_std 1.248
+[2026-11-29 22:39:48,394][    INFO] Iters: 45, Total loss: 0.119, Loss x: 0.079, Loss s: 0.031, Loss w_fp: 0.010, Mask ratio: 0.862 | clean_key_frac 0.521 | xs_keys_aux_frac 1.000 | plg_used 0.999 | plg_valid_classes 13.000 | hnm_mined_frac 1.000 | hnm_strict_frac 0.044 | plg_nonfinite 0.000 | lambda 0.636 | silhouette 0.636 | loss_plg 5.058 | w_plg 0.002 | n_regions 128.000 | n_pixels 2364.043 | loss_xs 0.115 | w_xs 0.500 | xs_cells 1024.000 | xs_std 1.247
+[2026-11-29 22:40:01,831][    INFO] Iters: 60, Total loss: 0.121, Loss x: 0.081, Loss s: 0.031, Loss w_fp: 0.010, Mask ratio: 0.861 | clean_key_frac 0.514 | xs_keys_aux_frac 1.000 | plg_used 0.999 | plg_valid_classes 13.000 | hnm_mined_frac 1.000 | hnm_strict_frac 0.048 | plg_nonfinite 0.000 | lambda 0.635 | silhouette 0.635 | loss_plg 5.092 | w_plg 0.002 | n_regions 128.000 | n_pixels 2363.279 | loss_xs 0.118 | w_xs 0.500 | xs_cells 1024.000 | xs_std 1.248
+[2026-11-29 22:40:15,287][    INFO] Iters: 75, Total loss: 0.121, Loss x: 0.081, Loss s: 0.031, Loss w_fp: 0.009, Mask ratio: 0.860 | clean_key_frac 0.514 | xs_keys_aux_frac 1.000 | plg_used 0.999 | plg_valid_classes 13.000 | hnm_mined_frac 1.000 | hnm_strict_frac 0.048 | plg_nonfinite 0.000 | lambda 0.634 | silhouette 0.634 | loss_plg 5.091 | w_plg 0.002 | n_regions 128.000 | n_pixels 2357.750 | loss_xs 0.117 | w_xs 0.500 | xs_cells 1024.000 | xs_std 1.248
+[2026-11-29 22:40:28,731][    INFO] Iters: 90, Total loss: 0.120, Loss x: 0.080, Loss s: 0.031, Loss w_fp: 0.009, Mask ratio: 0.861 | clean_key_frac 0.521 | xs_keys_aux_frac 1.000 | plg_used 0.999 | plg_valid_classes 13.000 | hnm_mined_frac 1.000 | hnm_strict_frac 0.048 | plg_nonfinite 0.000 | lambda 0.634 | silhouette 0.634 | loss_plg 5.081 | w_plg 0.002 | n_regions 128.000 | n_pixels 2363.176 | loss_xs 0.116 | w_xs 0.500 | xs_cells 1024.000 | xs_std 1.253
+[2026-11-29 22:40:42,140][    INFO] Iters: 105, Total loss: 0.119, Loss x: 0.079, Loss s: 0.031, Loss w_fp: 0.009, Mask ratio: 0.862 | clean_key_frac 0.522 | xs_keys_aux_frac 1.000 | plg_used 0.999 | plg_valid_classes 13.000 | hnm_mined_frac 1.000 | hnm_strict_frac 0.049 | plg_nonfinite 0.000 | lambda 0.634 | silhouette 0.634 | loss_plg 5.081 | w_plg 0.002 | n_regions 128.000 | n_pixels 2360.491 | loss_xs 0.117 | w_xs 0.500 | xs_cells 1024.000 | xs_std 1.258
+[2026-11-29 22:40:55,522][    INFO] Iters: 120, Total loss: 0.120, Loss x: 0.080, Loss s: 0.033, Loss w_fp: 0.009, Mask ratio: 0.863 | clean_key_frac 0.524 | xs_keys_aux_frac 1.000 | plg_used 0.999 | plg_valid_classes 13.000 | hnm_mined_frac 1.000 | hnm_strict_frac 0.051 | plg_nonfinite 0.000 | lambda 0.634 | silhouette 0.634 | loss_plg 5.077 | w_plg 0.002 | n_regions 128.000 | n_pixels 2352.950 | loss_xs 0.118 | w_xs 0.500 | xs_cells 1024.000 | xs_std 1.258
+[2026-11-29 22:40:57,487][    INFO] ===========> Epoch: 73, LR: 0.00011, Previous best: 63.35
+[2026-11-29 22:41:00,694][    INFO] Iters: 0, Total loss: 0.132, Loss x: 0.098, Loss s: 0.034, Loss w_fp: 0.009, Mask ratio: 0.844 | clean_key_frac 0.441 | xs_keys_aux_frac 1.000 | plg_used 1.000 | plg_valid_classes 13.000 | hnm_mined_frac 1.000 | hnm_strict_frac 0.076 | plg_nonfinite 0.000 | lambda 0.634 | silhouette 0.634 | loss_plg 5.160 | w_plg 0.002 | n_regions 128.000 | n_pixels 2614.000 | loss_xs 0.125 | w_xs 0.500 | xs_cells 1024.000 | xs_std 1.324
+[2026-11-29 22:41:14,143][    INFO] Iters: 15, Total loss: 0.126, Loss x: 0.086, Loss s: 0.033, Loss w_fp: 0.008, Mask ratio: 0.858 | clean_key_frac 0.523 | xs_keys_aux_frac 1.000 | plg_used 0.996 | plg_valid_classes 13.000 | hnm_mined_frac 1.000 | hnm_strict_frac 0.054 | plg_nonfinite 0.000 | lambda 0.632 | silhouette 0.632 | loss_plg 5.093 | w_plg 0.002 | n_regions 128.000 | n_pixels 2481.375 | loss_xs 0.127 | w_xs 0.500 | xs_cells 1024.000 | xs_std 1.254
+[2026-11-29 22:41:27,559][    INFO] Iters: 30, Total loss: 0.123, Loss x: 0.080, Loss s: 0.033, Loss w_fp: 0.008, Mask ratio: 0.864 | clean_key_frac 0.530 | xs_keys_aux_frac 1.000 | plg_used 0.997 | plg_valid_classes 13.000 | hnm_mined_frac 1.000 | hnm_strict_frac 0.056 | plg_nonfinite 0.000 | lambda 0.632 | silhouette 0.632 | loss_plg 5.104 | w_plg 0.002 | n_regions 128.000 | n_pixels 2383.839 | loss_xs 0.126 | w_xs 0.500 | xs_cells 1024.000 | xs_std 1.265
+[2026-11-29 22:41:41,100][    INFO] Iters: 45, Total loss: 0.121, Loss x: 0.083, Loss s: 0.032, Loss w_fp: 0.008, Mask ratio: 0.866 | clean_key_frac 0.530 | xs_keys_aux_frac 1.000 | plg_used 0.998 | plg_valid_classes 13.000 | hnm_mined_frac 1.000 | hnm_strict_frac 0.057 | plg_nonfinite 0.000 | lambda 0.631 | silhouette 0.631 | loss_plg 5.099 | w_plg 0.002 | n_regions 128.000 | n_pixels 2374.174 | loss_xs 0.122 | w_xs 0.500 | xs_cells 1024.000 | xs_std 1.260
+[2026-11-29 22:41:54,526][    INFO] Iters: 60, Total loss: 0.121, Loss x: 0.082, Loss s: 0.032, Loss w_fp: 0.009, Mask ratio: 0.865 | clean_key_frac 0.526 | xs_keys_aux_frac 1.000 | plg_used 0.998 | plg_valid_classes 13.000 | hnm_mined_frac 1.000 | hnm_strict_frac 0.055 | plg_nonfinite 0.000 | lambda 0.631 | silhouette 0.631 | loss_plg 5.100 | w_plg 0.002 | n_regions 128.000 | n_pixels 2356.492 | loss_xs 0.121 | w_xs 0.500 | xs_cells 1024.000 | xs_std 1.258
+[2026-11-29 22:42:07,948][    INFO] Iters: 75, Total loss: 0.119, Loss x: 0.081, Loss s: 0.032, Loss w_fp: 0.008, Mask ratio: 0.866 | clean_key_frac 0.525 | xs_keys_aux_frac 1.000 | plg_used 0.998 | plg_valid_classes 13.000 | hnm_mined_frac 1.000 | hnm_strict_frac 0.055 | plg_nonfinite 0.000 | lambda 0.631 | silhouette 0.631 | loss_plg 5.098 | w_plg 0.002 | n_regions 128.000 | n_pixels 2352.724 | loss_xs 0.120 | w_xs 0.500 | xs_cells 1024.000 | xs_std 1.258
+[2026-11-29 22:42:21,367][    INFO] Iters: 90, Total loss: 0.120, Loss x: 0.082, Loss s: 0.032, Loss w_fp: 0.009, Mask ratio: 0.865 | clean_key_frac 0.525 | xs_keys_aux_frac 1.000 | plg_used 0.999 | plg_valid_classes 13.000 | hnm_mined_frac 1.000 | hnm_strict_frac 0.052 | plg_nonfinite 0.000 | lambda 0.631 | silhouette 0.631 | loss_plg 5.099 | w_plg 0.002 | n_regions 128.000 | n_pixels 2355.879 | loss_xs 0.120 | w_xs 0.500 | xs_cells 1024.000 | xs_std 1.256
+[2026-11-29 22:42:34,781][    INFO] Iters: 105, Total loss: 0.120, Loss x: 0.081, Loss s: 0.034, Loss w_fp: 0.009, Mask ratio: 0.864 | clean_key_frac 0.522 | xs_keys_aux_frac 1.000 | plg_used 0.999 | plg_valid_classes 13.000 | hnm_mined_frac 1.000 | hnm_strict_frac 0.053 | plg_nonfinite 0.000 | lambda 0.631 | silhouette 0.631 | loss_plg 5.099 | w_plg 0.002 | n_regions 128.000 | n_pixels 2334.066 | loss_xs 0.120 | w_xs 0.500 | xs_cells 1024.000 | xs_std 1.257
+[2026-11-29 22:42:48,205][    INFO] Iters: 120, Total loss: 0.119, Loss x: 0.081, Loss s: 0.034, Loss w_fp: 0.009, Mask ratio: 0.864 | clean_key_frac 0.524 | xs_keys_aux_frac 1.000 | plg_used 0.999 | plg_valid_classes 13.000 | hnm_mined_frac 1.000 | hnm_strict_frac 0.055 | plg_nonfinite 0.000 | lambda 0.632 | silhouette 0.632 | loss_plg 5.098 | w_plg 0.002 | n_regions 128.000 | n_pixels 2342.860 | loss_xs 0.119 | w_xs 0.500 | xs_cells 1024.000 | xs_std 1.257
+[2026-11-29 22:42:50,169][    INFO] ===========> Epoch: 74, LR: 0.00010, Previous best: 63.35
+[2026-11-29 22:42:53,607][    INFO] Iters: 0, Total loss: 0.099, Loss x: 0.089, Loss s: 0.013, Loss w_fp: 0.008, Mask ratio: 0.890 | clean_key_frac 0.430 | xs_keys_aux_frac 1.000 | plg_used 1.000 | plg_valid_classes 13.000 | hnm_mined_frac 1.000 | hnm_strict_frac 0.076 | plg_nonfinite 0.000 | lambda 0.637 | silhouette 0.637 | loss_plg 5.222 | w_plg 0.001 | n_regions 128.000 | n_pixels 2372.000 | loss_xs 0.084 | w_xs 0.500 | xs_cells 1024.000 | xs_std 1.288
+[2026-11-29 22:43:07,008][    INFO] Iters: 15, Total loss: 0.120, Loss x: 0.082, Loss s: 0.036, Loss w_fp: 0.011, Mask ratio: 0.853 | clean_key_frac 0.507 | xs_keys_aux_frac 1.000 | plg_used 0.999 | plg_valid_classes 13.000 | hnm_mined_frac 1.000 | hnm_strict_frac 0.074 | plg_nonfinite 0.000 | lambda 0.637 | silhouette 0.637 | loss_plg 5.134 | w_plg 0.001 | n_regions 128.000 | n_pixels 2334.688 | loss_xs 0.121 | w_xs 0.500 | xs_cells 1024.000 | xs_std 1.258
+[2026-11-29 22:43:20,414][    INFO] Iters: 30, Total loss: 0.124, Loss x: 0.085, Loss s: 0.033, Loss w_fp: 0.010, Mask ratio: 0.859 | clean_key_frac 0.518 | xs_keys_aux_frac 1.000 | plg_used 1.000 | plg_valid_classes 13.000 | hnm_mined_frac 1.000 | hnm_strict_frac 0.072 | plg_nonfinite 0.000 | lambda 0.635 | silhouette 0.635 | loss_plg 5.152 | w_plg 0.001 | n_regions 128.000 | n_pixels 2320.097 | loss_xs 0.127 | w_xs 0.500 | xs_cells 1024.000 | xs_std 1.249
+[2026-11-29 22:43:33,860][    INFO] Iters: 45, Total loss: 0.120, Loss x: 0.082, Loss s: 0.033, Loss w_fp: 0.010, Mask ratio: 0.859 | clean_key_frac 0.527 | xs_keys_aux_frac 1.000 | plg_used 1.000 | plg_valid_classes 13.000 | hnm_mined_frac 1.000 | hnm_strict_frac 0.061 | plg_nonfinite 0.000 | lambda 0.634 | silhouette 0.634 | loss_plg 5.137 | w_plg 0.001 | n_regions 128.000 | n_pixels 2329.935 | loss_xs 0.122 | w_xs 0.500 | xs_cells 1024.000 | xs_std 1.260
+[2026-11-29 22:43:47,253][    INFO] Iters: 60, Total loss: 0.119, Loss x: 0.081, Loss s: 0.033, Loss w_fp: 0.010, Mask ratio: 0.861 | clean_key_frac 0.527 | xs_keys_aux_frac 1.000 | plg_used 0.999 | plg_valid_classes 13.000 | hnm_mined_frac 1.000 | hnm_strict_frac 0.059 | plg_nonfinite 0.000 | lambda 0.635 | silhouette 0.635 | loss_plg 5.125 | w_plg 0.001 | n_regions 128.000 | n_pixels 2332.115 | loss_xs 0.122 | w_xs 0.500 | xs_cells 1024.000 | xs_std 1.260
+[2026-11-29 22:44:00,642][    INFO] Iters: 75, Total loss: 0.118, Loss x: 0.081, Loss s: 0.032, Loss w_fp: 0.010, Mask ratio: 0.861 | clean_key_frac 0.524 | xs_keys_aux_frac 1.000 | plg_used 0.999 | plg_valid_classes 13.000 | hnm_mined_frac 1.000 | hnm_strict_frac 0.058 | plg_nonfinite 0.000 | lambda 0.636 | silhouette 0.636 | loss_plg 5.117 | w_plg 0.001 | n_regions 128.000 | n_pixels 2303.724 | loss_xs 0.121 | w_xs 0.500 | xs_cells 1024.000 | xs_std 1.264
+[2026-11-29 22:44:14,086][    INFO] Iters: 90, Total loss: 0.117, Loss x: 0.080, Loss s: 0.031, Loss w_fp: 0.010, Mask ratio: 0.861 | clean_key_frac 0.521 | xs_keys_aux_frac 1.000 | plg_used 0.999 | plg_valid_classes 13.000 | hnm_mined_frac 1.000 | hnm_strict_frac 0.057 | plg_nonfinite 0.000 | lambda 0.636 | silhouette 0.636 | loss_plg 5.111 | w_plg 0.001 | n_regions 128.000 | n_pixels 2312.846 | loss_xs 0.121 | w_xs 0.500 | xs_cells 1024.000 | xs_std 1.265
+[2026-11-29 22:44:27,498][    INFO] Iters: 105, Total loss: 0.116, Loss x: 0.080, Loss s: 0.031, Loss w_fp: 0.010, Mask ratio: 0.862 | clean_key_frac 0.521 | xs_keys_aux_frac 1.000 | plg_used 0.999 | plg_valid_classes 13.000 | hnm_mined_frac 1.000 | hnm_strict_frac 0.057 | plg_nonfinite 0.000 | lambda 0.637 | silhouette 0.637 | loss_plg 5.110 | w_plg 0.001 | n_regions 128.000 | n_pixels 2304.915 | loss_xs 0.120 | w_xs 0.500 | xs_cells 1024.000 | xs_std 1.263
+[2026-11-29 22:44:40,870][    INFO] Iters: 120, Total loss: 0.116, Loss x: 0.080, Loss s: 0.031, Loss w_fp: 0.009, Mask ratio: 0.862 | clean_key_frac 0.521 | xs_keys_aux_frac 1.000 | plg_used 0.999 | plg_valid_classes 13.000 | hnm_mined_frac 1.000 | hnm_strict_frac 0.055 | plg_nonfinite 0.000 | lambda 0.637 | silhouette 0.637 | loss_plg 5.109 | w_plg 0.001 | n_regions 128.000 | n_pixels 2297.289 | loss_xs 0.119 | w_xs 0.500 | xs_cells 1024.000 | xs_std 1.266
+[2026-11-29 22:44:42,833][    INFO] ===========> Epoch: 75, LR: 0.00008, Previous best: 63.35
+[2026-11-29 22:44:45,652][    INFO] Iters: 0, Total loss: 0.114, Loss x: 0.085, Loss s: 0.015, Loss w_fp: 0.006, Mask ratio: 0.874 | clean_key_frac 0.508 | xs_keys_aux_frac 1.000 | plg_used 0.971 | plg_valid_classes 13.000 | hnm_mined_frac 1.000 | hnm_strict_frac 0.035 | plg_nonfinite 0.000 | lambda 0.633 | silhouette 0.633 | loss_plg 5.071 | w_plg 0.001 | n_regions 128.000 | n_pixels 2261.000 | loss_xs 0.123 | w_xs 0.500 | xs_cells 1024.000 | xs_std 1.268
+[2026-11-29 22:44:59,064][    INFO] Iters: 15, Total loss: 0.114, Loss x: 0.079, Loss s: 0.031, Loss w_fp: 0.010, Mask ratio: 0.862 | clean_key_frac 0.560 | xs_keys_aux_frac 1.000 | plg_used 0.998 | plg_valid_classes 13.000 | hnm_mined_frac 1.000 | hnm_strict_frac 0.052 | plg_nonfinite 0.000 | lambda 0.636 | silhouette 0.636 | loss_plg 5.066 | w_plg 0.001 | n_regions 128.000 | n_pixels 2142.438 | loss_xs 0.119 | w_xs 0.500 | xs_cells 1024.000 | xs_std 1.266
+[2026-11-29 22:45:12,716][    INFO] Iters: 30, Total loss: 0.112, Loss x: 0.076, Loss s: 0.030, Loss w_fp: 0.009, Mask ratio: 0.866 | clean_key_frac 0.550 | xs_keys_aux_frac 1.000 | plg_used 0.999 | plg_valid_classes 13.000 | hnm_mined_frac 1.000 | hnm_strict_frac 0.042 | plg_nonfinite 0.000 | lambda 0.636 | silhouette 0.636 | loss_plg 5.051 | w_plg 0.001 | n_regions 128.000 | n_pixels 2201.839 | loss_xs 0.119 | w_xs 0.500 | xs_cells 1024.000 | xs_std 1.262
+[2026-11-29 22:45:26,164][    INFO] Iters: 45, Total loss: 0.115, Loss x: 0.080, Loss s: 0.031, Loss w_fp: 0.010, Mask ratio: 0.865 | clean_key_frac 0.536 | xs_keys_aux_frac 1.000 | plg_used 0.999 | plg_valid_classes 13.000 | hnm_mined_frac 1.000 | hnm_strict_frac 0.039 | plg_nonfinite 0.000 | lambda 0.636 | silhouette 0.636 | loss_plg 5.062 | w_plg 0.001 | n_regions 128.000 | n_pixels 2245.500 | loss_xs 0.120 | w_xs 0.500 | xs_cells 1024.000 | xs_std 1.257
+[2026-11-29 22:45:39,582][    INFO] Iters: 60, Total loss: 0.115, Loss x: 0.080, Loss s: 0.031, Loss w_fp: 0.010, Mask ratio: 0.865 | clean_key_frac 0.536 | xs_keys_aux_frac 1.000 | plg_used 0.999 | plg_valid_classes 13.000 | hnm_mined_frac 1.000 | hnm_strict_frac 0.038 | plg_nonfinite 0.000 | lambda 0.636 | silhouette 0.636 | loss_plg 5.052 | w_plg 0.001 | n_regions 128.000 | n_pixels 2241.311 | loss_xs 0.122 | w_xs 0.500 | xs_cells 1024.000 | xs_std 1.267
+[2026-11-29 22:45:52,991][    INFO] Iters: 75, Total loss: 0.113, Loss x: 0.079, Loss s: 0.031, Loss w_fp: 0.010, Mask ratio: 0.863 | clean_key_frac 0.535 | xs_keys_aux_frac 1.000 | plg_used 0.999 | plg_valid_classes 13.000 | hnm_mined_frac 1.000 | hnm_strict_frac 0.035 | plg_nonfinite 0.000 | lambda 0.637 | silhouette 0.637 | loss_plg 5.055 | w_plg 0.001 | n_regions 128.000 | n_pixels 2245.750 | loss_xs 0.119 | w_xs 0.500 | xs_cells 1024.000 | xs_std 1.268
+[2026-11-29 22:46:06,428][    INFO] Iters: 90, Total loss: 0.114, Loss x: 0.080, Loss s: 0.030, Loss w_fp: 0.009, Mask ratio: 0.865 | clean_key_frac 0.529 | xs_keys_aux_frac 1.000 | plg_used 0.999 | plg_valid_classes 13.000 | hnm_mined_frac 1.000 | hnm_strict_frac 0.036 | plg_nonfinite 0.000 | lambda 0.637 | silhouette 0.637 | loss_plg 5.068 | w_plg 0.001 | n_regions 128.000 | n_pixels 2257.220 | loss_xs 0.119 | w_xs 0.500 | xs_cells 1024.000 | xs_std 1.269
+[2026-11-29 22:46:19,837][    INFO] Iters: 105, Total loss: 0.114, Loss x: 0.080, Loss s: 0.030, Loss w_fp: 0.009, Mask ratio: 0.863 | clean_key_frac 0.531 | xs_keys_aux_frac 1.000 | plg_used 0.999 | plg_valid_classes 13.000 | hnm_mined_frac 1.000 | hnm_strict_frac 0.037 | plg_nonfinite 0.000 | lambda 0.637 | silhouette 0.637 | loss_plg 5.076 | w_plg 0.001 | n_regions 128.000 | n_pixels 2270.726 | loss_xs 0.119 | w_xs 0.500 | xs_cells 1024.000 | xs_std 1.264
+[2026-11-29 22:46:33,243][    INFO] Iters: 120, Total loss: 0.114, Loss x: 0.080, Loss s: 0.030, Loss w_fp: 0.009, Mask ratio: 0.862 | clean_key_frac 0.529 | xs_keys_aux_frac 1.000 | plg_used 0.999 | plg_valid_classes 13.000 | hnm_mined_frac 1.000 | hnm_strict_frac 0.040 | plg_nonfinite 0.000 | lambda 0.637 | silhouette 0.637 | loss_plg 5.075 | w_plg 0.001 | n_regions 128.000 | n_pixels 2281.355 | loss_xs 0.120 | w_xs 0.500 | xs_cells 1024.000 | xs_std 1.262
+[2026-11-29 22:46:35,232][    INFO] ===========> Epoch: 76, LR: 0.00007, Previous best: 63.35
+[2026-11-29 22:46:38,354][    INFO] Iters: 0, Total loss: 0.134, Loss x: 0.074, Loss s: 0.039, Loss w_fp: 0.020, Mask ratio: 0.792 | clean_key_frac 0.547 | xs_keys_aux_frac 1.000 | plg_used 1.000 | plg_valid_classes 13.000 | hnm_mined_frac 1.000 | hnm_strict_frac 0.061 | plg_nonfinite 0.000 | lambda 0.640 | silhouette 0.640 | loss_plg 5.041 | w_plg 0.001 | n_regions 128.000 | n_pixels 2335.000 | loss_xs 0.158 | w_xs 0.500 | xs_cells 1024.000 | xs_std 1.250
+[2026-11-29 22:46:51,776][    INFO] Iters: 15, Total loss: 0.117, Loss x: 0.082, Loss s: 0.031, Loss w_fp: 0.011, Mask ratio: 0.854 | clean_key_frac 0.545 | xs_keys_aux_frac 1.000 | plg_used 1.000 | plg_valid_classes 13.000 | hnm_mined_frac 1.000 | hnm_strict_frac 0.043 | plg_nonfinite 0.000 | lambda 0.638 | silhouette 0.638 | loss_plg 5.162 | w_plg 0.001 | n_regions 128.000 | n_pixels 2346.500 | loss_xs 0.124 | w_xs 0.500 | xs_cells 1024.000 | xs_std 1.257
+[2026-11-29 22:47:05,202][    INFO] Iters: 30, Total loss: 0.117, Loss x: 0.081, Loss s: 0.029, Loss w_fp: 0.011, Mask ratio: 0.854 | clean_key_frac 0.540 | xs_keys_aux_frac 1.000 | plg_used 1.000 | plg_valid_classes 13.000 | hnm_mined_frac 1.000 | hnm_strict_frac 0.047 | plg_nonfinite 0.000 | lambda 0.637 | silhouette 0.637 | loss_plg 5.136 | w_plg 0.001 | n_regions 128.000 | n_pixels 2399.097 | loss_xs 0.128 | w_xs 0.500 | xs_cells 1024.000 | xs_std 1.252
+[2026-11-29 22:47:18,775][    INFO] Iters: 45, Total loss: 0.114, Loss x: 0.081, Loss s: 0.028, Loss w_fp: 0.010, Mask ratio: 0.859 | clean_key_frac 0.536 | xs_keys_aux_frac 1.000 | plg_used 1.000 | plg_valid_classes 13.000 | hnm_mined_frac 1.000 | hnm_strict_frac 0.046 | plg_nonfinite 0.000 | lambda 0.636 | silhouette 0.636 | loss_plg 5.110 | w_plg 0.001 | n_regions 128.000 | n_pixels 2393.348 | loss_xs 0.124 | w_xs 0.500 | xs_cells 1024.000 | xs_std 1.257
+[2026-11-29 22:47:32,183][    INFO] Iters: 60, Total loss: 0.114, Loss x: 0.080, Loss s: 0.028, Loss w_fp: 0.010, Mask ratio: 0.863 | clean_key_frac 0.538 | xs_keys_aux_frac 1.000 | plg_used 0.999 | plg_valid_classes 13.000 | hnm_mined_frac 1.000 | hnm_strict_frac 0.046 | plg_nonfinite 0.000 | lambda 0.636 | silhouette 0.636 | loss_plg 5.104 | w_plg 0.001 | n_regions 128.000 | n_pixels 2396.000 | loss_xs 0.123 | w_xs 0.500 | xs_cells 1024.000 | xs_std 1.255
+[2026-11-29 22:47:45,567][    INFO] Iters: 75, Total loss: 0.112, Loss x: 0.078, Loss s: 0.028, Loss w_fp: 0.010, Mask ratio: 0.863 | clean_key_frac 0.538 | xs_keys_aux_frac 1.000 | plg_used 1.000 | plg_valid_classes 13.000 | hnm_mined_frac 1.000 | hnm_strict_frac 0.048 | plg_nonfinite 0.000 | lambda 0.636 | silhouette 0.636 | loss_plg 5.094 | w_plg 0.001 | n_regions 128.000 | n_pixels 2361.632 | loss_xs 0.122 | w_xs 0.500 | xs_cells 1024.000 | xs_std 1.260
+[2026-11-29 22:47:59,016][    INFO] Iters: 90, Total loss: 0.112, Loss x: 0.079, Loss s: 0.029, Loss w_fp: 0.010, Mask ratio: 0.862 | clean_key_frac 0.533 | xs_keys_aux_frac 1.000 | plg_used 0.999 | plg_valid_classes 13.000 | hnm_mined_frac 1.000 | hnm_strict_frac 0.050 | plg_nonfinite 0.000 | lambda 0.636 | silhouette 0.636 | loss_plg 5.090 | w_plg 0.001 | n_regions 128.000 | n_pixels 2355.692 | loss_xs 0.122 | w_xs 0.500 | xs_cells 1024.000 | xs_std 1.260
+[2026-11-29 22:48:12,431][    INFO] Iters: 105, Total loss: 0.113, Loss x: 0.080, Loss s: 0.029, Loss w_fp: 0.009, Mask ratio: 0.864 | clean_key_frac 0.530 | xs_keys_aux_frac 1.000 | plg_used 0.999 | plg_valid_classes 13.000 | hnm_mined_frac 1.000 | hnm_strict_frac 0.049 | plg_nonfinite 0.000 | lambda 0.636 | silhouette 0.636 | loss_plg 5.091 | w_plg 0.000 | n_regions 128.000 | n_pixels 2351.575 | loss_xs 0.121 | w_xs 0.500 | xs_cells 1024.000 | xs_std 1.258
+[2026-11-29 22:48:25,794][    INFO] Iters: 120, Total loss: 0.112, Loss x: 0.079, Loss s: 0.028, Loss w_fp: 0.010, Mask ratio: 0.865 | clean_key_frac 0.528 | xs_keys_aux_frac 1.000 | plg_used 0.999 | plg_valid_classes 13.000 | hnm_mined_frac 1.000 | hnm_strict_frac 0.051 | plg_nonfinite 0.000 | lambda 0.636 | silhouette 0.636 | loss_plg 5.088 | w_plg 0.000 | n_regions 128.000 | n_pixels 2339.074 | loss_xs 0.120 | w_xs 0.500 | xs_cells 1024.000 | xs_std 1.258
+[2026-11-29 22:48:27,749][    INFO] ===========> Epoch: 77, LR: 0.00005, Previous best: 63.35
+[2026-11-29 22:48:31,071][    INFO] Iters: 0, Total loss: 0.128, Loss x: 0.089, Loss s: 0.072, Loss w_fp: 0.007, Mask ratio: 0.877 | clean_key_frac 0.488 | xs_keys_aux_frac 1.000 | plg_used 1.000 | plg_valid_classes 13.000 | hnm_mined_frac 1.000 | hnm_strict_frac 0.053 | plg_nonfinite 0.000 | lambda 0.635 | silhouette 0.635 | loss_plg 5.077 | w_plg 0.000 | n_regions 128.000 | n_pixels 2105.000 | loss_xs 0.123 | w_xs 0.500 | xs_cells 1024.000 | xs_std 1.339
+[2026-11-29 22:48:44,483][    INFO] Iters: 15, Total loss: 0.113, Loss x: 0.083, Loss s: 0.033, Loss w_fp: 0.009, Mask ratio: 0.864 | clean_key_frac 0.523 | xs_keys_aux_frac 1.000 | plg_used 1.000 | plg_valid_classes 13.000 | hnm_mined_frac 1.000 | hnm_strict_frac 0.065 | plg_nonfinite 0.000 | lambda 0.635 | silhouette 0.635 | loss_plg 5.121 | w_plg 0.000 | n_regions 128.000 | n_pixels 2269.188 | loss_xs 0.117 | w_xs 0.500 | xs_cells 1024.000 | xs_std 1.270
+[2026-11-29 22:48:57,901][    INFO] Iters: 30, Total loss: 0.114, Loss x: 0.082, Loss s: 0.038, Loss w_fp: 0.009, Mask ratio: 0.865 | clean_key_frac 0.527 | xs_keys_aux_frac 1.000 | plg_used 1.000 | plg_valid_classes 13.000 | hnm_mined_frac 1.000 | hnm_strict_frac 0.053 | plg_nonfinite 0.000 | lambda 0.636 | silhouette 0.636 | loss_plg 5.115 | w_plg 0.000 | n_regions 128.000 | n_pixels 2263.613 | loss_xs 0.119 | w_xs 0.500 | xs_cells 1024.000 | xs_std 1.273
+[2026-11-29 22:49:12,205][    INFO] Iters: 45, Total loss: 0.115, Loss x: 0.083, Loss s: 0.037, Loss w_fp: 0.009, Mask ratio: 0.867 | clean_key_frac 0.524 | xs_keys_aux_frac 1.000 | plg_used 1.000 | plg_valid_classes 13.000 | hnm_mined_frac 1.000 | hnm_strict_frac 0.055 | plg_nonfinite 0.000 | lambda 0.635 | silhouette 0.635 | loss_plg 5.106 | w_plg 0.000 | n_regions 128.000 | n_pixels 2276.152 | loss_xs 0.121 | w_xs 0.500 | xs_cells 1024.000 | xs_std 1.267
+[2026-11-29 22:49:25,597][    INFO] Iters: 60, Total loss: 0.115, Loss x: 0.081, Loss s: 0.036, Loss w_fp: 0.009, Mask ratio: 0.867 | clean_key_frac 0.529 | xs_keys_aux_frac 1.000 | plg_used 1.000 | plg_valid_classes 13.000 | hnm_mined_frac 1.000 | hnm_strict_frac 0.050 | plg_nonfinite 0.000 | lambda 0.635 | silhouette 0.635 | loss_plg 5.098 | w_plg 0.000 | n_regions 128.000 | n_pixels 2302.098 | loss_xs 0.123 | w_xs 0.500 | xs_cells 1024.000 | xs_std 1.266
+[2026-11-29 22:49:38,985][    INFO] Iters: 75, Total loss: 0.115, Loss x: 0.080, Loss s: 0.035, Loss w_fp: 0.009, Mask ratio: 0.866 | clean_key_frac 0.530 | xs_keys_aux_frac 1.000 | plg_used 1.000 | plg_valid_classes 13.000 | hnm_mined_frac 1.000 | hnm_strict_frac 0.048 | plg_nonfinite 0.000 | lambda 0.636 | silhouette 0.636 | loss_plg 5.092 | w_plg 0.000 | n_regions 128.000 | n_pixels 2288.684 | loss_xs 0.125 | w_xs 0.500 | xs_cells 1024.000 | xs_std 1.265
+[2026-11-29 22:49:52,434][    INFO] Iters: 90, Total loss: 0.114, Loss x: 0.079, Loss s: 0.034, Loss w_fp: 0.009, Mask ratio: 0.864 | clean_key_frac 0.529 | xs_keys_aux_frac 1.000 | plg_used 1.000 | plg_valid_classes 13.000 | hnm_mined_frac 1.000 | hnm_strict_frac 0.046 | plg_nonfinite 0.000 | lambda 0.636 | silhouette 0.636 | loss_plg 5.093 | w_plg 0.000 | n_regions 128.000 | n_pixels 2291.802 | loss_xs 0.124 | w_xs 0.500 | xs_cells 1024.000 | xs_std 1.265
+[2026-11-29 22:50:05,869][    INFO] Iters: 105, Total loss: 0.113, Loss x: 0.079, Loss s: 0.034, Loss w_fp: 0.009, Mask ratio: 0.864 | clean_key_frac 0.526 | xs_keys_aux_frac 1.000 | plg_used 0.999 | plg_valid_classes 13.000 | hnm_mined_frac 1.000 | hnm_strict_frac 0.046 | plg_nonfinite 0.000 | lambda 0.636 | silhouette 0.636 | loss_plg 5.096 | w_plg 0.000 | n_regions 128.000 | n_pixels 2289.689 | loss_xs 0.123 | w_xs 0.500 | xs_cells 1024.000 | xs_std 1.266
+[2026-11-29 22:50:19,251][    INFO] Iters: 120, Total loss: 0.113, Loss x: 0.079, Loss s: 0.034, Loss w_fp: 0.009, Mask ratio: 0.863 | clean_key_frac 0.528 | xs_keys_aux_frac 1.000 | plg_used 0.999 | plg_valid_classes 13.000 | hnm_mined_frac 1.000 | hnm_strict_frac 0.045 | plg_nonfinite 0.000 | lambda 0.635 | silhouette 0.635 | loss_plg 5.093 | w_plg 0.000 | n_regions 128.000 | n_pixels 2301.504 | loss_xs 0.123 | w_xs 0.500 | xs_cells 1024.000 | xs_std 1.266
+[2026-11-29 22:50:21,348][    INFO] ===========> Epoch: 78, LR: 0.00004, Previous best: 63.35
+[2026-11-29 22:50:24,894][    INFO] Iters: 0, Total loss: 0.118, Loss x: 0.093, Loss s: 0.043, Loss w_fp: 0.008, Mask ratio: 0.849 | clean_key_frac 0.566 | xs_keys_aux_frac 1.000 | plg_used 1.000 | plg_valid_classes 13.000 | hnm_mined_frac 1.000 | hnm_strict_frac 0.037 | plg_nonfinite 0.000 | lambda 0.634 | silhouette 0.634 | loss_plg 5.016 | w_plg 0.000 | n_regions 128.000 | n_pixels 1911.000 | loss_xs 0.117 | w_xs 0.500 | xs_cells 1024.000 | xs_std 1.185
+[2026-11-29 22:50:38,256][    INFO] Iters: 15, Total loss: 0.119, Loss x: 0.087, Loss s: 0.030, Loss w_fp: 0.011, Mask ratio: 0.854 | clean_key_frac 0.551 | xs_keys_aux_frac 1.000 | plg_used 1.000 | plg_valid_classes 13.000 | hnm_mined_frac 1.000 | hnm_strict_frac 0.042 | plg_nonfinite 0.000 | lambda 0.634 | silhouette 0.634 | loss_plg 5.098 | w_plg 0.000 | n_regions 128.000 | n_pixels 2193.562 | loss_xs 0.129 | w_xs 0.500 | xs_cells 1024.000 | xs_std 1.257
+[2026-11-29 22:50:51,697][    INFO] Iters: 30, Total loss: 0.114, Loss x: 0.082, Loss s: 0.030, Loss w_fp: 0.010, Mask ratio: 0.860 | clean_key_frac 0.526 | xs_keys_aux_frac 1.000 | plg_used 0.999 | plg_valid_classes 13.000 | hnm_mined_frac 1.000 | hnm_strict_frac 0.038 | plg_nonfinite 0.000 | lambda 0.634 | silhouette 0.634 | loss_plg 5.107 | w_plg 0.000 | n_regions 128.000 | n_pixels 2222.323 | loss_xs 0.124 | w_xs 0.500 | xs_cells 1024.000 | xs_std 1.254
+[2026-11-29 22:51:05,351][    INFO] Iters: 45, Total loss: 0.110, Loss x: 0.080, Loss s: 0.030, Loss w_fp: 0.010, Mask ratio: 0.862 | clean_key_frac 0.526 | xs_keys_aux_frac 1.000 | plg_used 0.999 | plg_valid_classes 13.000 | hnm_mined_frac 1.000 | hnm_strict_frac 0.037 | plg_nonfinite 0.000 | lambda 0.634 | silhouette 0.634 | loss_plg 5.106 | w_plg 0.000 | n_regions 128.000 | n_pixels 2239.696 | loss_xs 0.119 | w_xs 0.500 | xs_cells 1024.000 | xs_std 1.256
+[2026-11-29 22:51:18,742][    INFO] Iters: 60, Total loss: 0.108, Loss x: 0.078, Loss s: 0.030, Loss w_fp: 0.010, Mask ratio: 0.862 | clean_key_frac 0.532 | xs_keys_aux_frac 1.000 | plg_used 0.999 | plg_valid_classes 13.000 | hnm_mined_frac 1.000 | hnm_strict_frac 0.037 | plg_nonfinite 0.000 | lambda 0.635 | silhouette 0.635 | loss_plg 5.090 | w_plg 0.000 | n_regions 128.000 | n_pixels 2247.000 | loss_xs 0.116 | w_xs 0.500 | xs_cells 1024.000 | xs_std 1.254
+[2026-11-29 22:51:32,150][    INFO] Iters: 75, Total loss: 0.108, Loss x: 0.079, Loss s: 0.031, Loss w_fp: 0.009, Mask ratio: 0.863 | clean_key_frac 0.529 | xs_keys_aux_frac 1.000 | plg_used 0.999 | plg_valid_classes 13.000 | hnm_mined_frac 1.000 | hnm_strict_frac 0.040 | plg_nonfinite 0.000 | lambda 0.635 | silhouette 0.635 | loss_plg 5.093 | w_plg 0.000 | n_regions 128.000 | n_pixels 2242.737 | loss_xs 0.116 | w_xs 0.500 | xs_cells 1024.000 | xs_std 1.259
+[2026-11-29 22:51:45,580][    INFO] Iters: 90, Total loss: 0.108, Loss x: 0.079, Loss s: 0.031, Loss w_fp: 0.009, Mask ratio: 0.864 | clean_key_frac 0.530 | xs_keys_aux_frac 1.000 | plg_used 0.999 | plg_valid_classes 13.000 | hnm_mined_frac 1.000 | hnm_strict_frac 0.042 | plg_nonfinite 0.000 | lambda 0.635 | silhouette 0.635 | loss_plg 5.100 | w_plg 0.000 | n_regions 128.000 | n_pixels 2252.780 | loss_xs 0.117 | w_xs 0.500 | xs_cells 1024.000 | xs_std 1.260
+[2026-11-29 22:51:58,990][    INFO] Iters: 105, Total loss: 0.109, Loss x: 0.079, Loss s: 0.031, Loss w_fp: 0.009, Mask ratio: 0.864 | clean_key_frac 0.530 | xs_keys_aux_frac 1.000 | plg_used 0.999 | plg_valid_classes 13.000 | hnm_mined_frac 1.000 | hnm_strict_frac 0.043 | plg_nonfinite 0.000 | lambda 0.635 | silhouette 0.635 | loss_plg 5.103 | w_plg 0.000 | n_regions 128.000 | n_pixels 2250.377 | loss_xs 0.117 | w_xs 0.500 | xs_cells 1024.000 | xs_std 1.257
+[2026-11-29 22:52:12,383][    INFO] Iters: 120, Total loss: 0.109, Loss x: 0.080, Loss s: 0.031, Loss w_fp: 0.009, Mask ratio: 0.863 | clean_key_frac 0.531 | xs_keys_aux_frac 1.000 | plg_used 1.000 | plg_valid_classes 13.000 | hnm_mined_frac 1.000 | hnm_strict_frac 0.046 | plg_nonfinite 0.000 | lambda 0.635 | silhouette 0.635 | loss_plg 5.105 | w_plg 0.000 | n_regions 128.000 | n_pixels 2265.256 | loss_xs 0.117 | w_xs 0.500 | xs_cells 1024.000 | xs_std 1.255
+[2026-11-29 22:52:14,351][    INFO] ===========> Epoch: 79, LR: 0.00002, Previous best: 63.35
+[2026-11-29 22:52:17,583][    INFO] Iters: 0, Total loss: 0.105, Loss x: 0.076, Loss s: 0.017, Loss w_fp: 0.014, Mask ratio: 0.839 | clean_key_frac 0.523 | xs_keys_aux_frac 1.000 | plg_used 1.000 | plg_valid_classes 13.000 | hnm_mined_frac 1.000 | hnm_strict_frac 0.083 | plg_nonfinite 0.000 | lambda 0.636 | silhouette 0.636 | loss_plg 4.990 | w_plg 0.000 | n_regions 128.000 | n_pixels 2374.000 | loss_xs 0.118 | w_xs 0.500 | xs_cells 1024.000 | xs_std 1.170
+[2026-11-29 22:52:30,976][    INFO] Iters: 15, Total loss: 0.107, Loss x: 0.074, Loss s: 0.029, Loss w_fp: 0.010, Mask ratio: 0.855 | clean_key_frac 0.532 | xs_keys_aux_frac 1.000 | plg_used 0.999 | plg_valid_classes 13.000 | hnm_mined_frac 1.000 | hnm_strict_frac 0.061 | plg_nonfinite 0.000 | lambda 0.637 | silhouette 0.637 | loss_plg 5.048 | w_plg 0.000 | n_regions 128.000 | n_pixels 2442.000 | loss_xs 0.120 | w_xs 0.500 | xs_cells 1024.000 | xs_std 1.252
+[2026-11-29 22:52:44,380][    INFO] Iters: 30, Total loss: 0.106, Loss x: 0.074, Loss s: 0.031, Loss w_fp: 0.010, Mask ratio: 0.859 | clean_key_frac 0.528 | xs_keys_aux_frac 1.000 | plg_used 1.000 | plg_valid_classes 13.000 | hnm_mined_frac 1.000 | hnm_strict_frac 0.059 | plg_nonfinite 0.000 | lambda 0.637 | silhouette 0.637 | loss_plg 5.062 | w_plg 0.000 | n_regions 128.000 | n_pixels 2362.839 | loss_xs 0.117 | w_xs 0.500 | xs_cells 1024.000 | xs_std 1.268
+[2026-11-29 22:52:57,799][    INFO] Iters: 45, Total loss: 0.108, Loss x: 0.076, Loss s: 0.029, Loss w_fp: 0.010, Mask ratio: 0.861 | clean_key_frac 0.531 | xs_keys_aux_frac 1.000 | plg_used 1.000 | plg_valid_classes 13.000 | hnm_mined_frac 1.000 | hnm_strict_frac 0.058 | plg_nonfinite 0.000 | lambda 0.637 | silhouette 0.637 | loss_plg 5.074 | w_plg 0.000 | n_regions 128.000 | n_pixels 2367.826 | loss_xs 0.121 | w_xs 0.500 | xs_cells 1024.000 | xs_std 1.262
+[2026-11-29 22:53:11,197][    INFO] Iters: 60, Total loss: 0.109, Loss x: 0.075, Loss s: 0.030, Loss w_fp: 0.010, Mask ratio: 0.863 | clean_key_frac 0.532 | xs_keys_aux_frac 1.000 | plg_used 1.000 | plg_valid_classes 13.000 | hnm_mined_frac 1.000 | hnm_strict_frac 0.058 | plg_nonfinite 0.000 | lambda 0.637 | silhouette 0.637 | loss_plg 5.074 | w_plg 0.000 | n_regions 128.000 | n_pixels 2335.016 | loss_xs 0.123 | w_xs 0.500 | xs_cells 1024.000 | xs_std 1.265
+[2026-11-29 22:53:24,614][    INFO] Iters: 75, Total loss: 0.111, Loss x: 0.077, Loss s: 0.031, Loss w_fp: 0.010, Mask ratio: 0.861 | clean_key_frac 0.531 | xs_keys_aux_frac 1.000 | plg_used 1.000 | plg_valid_classes 13.000 | hnm_mined_frac 1.000 | hnm_strict_frac 0.055 | plg_nonfinite 0.000 | lambda 0.638 | silhouette 0.638 | loss_plg 5.078 | w_plg 0.000 | n_regions 128.000 | n_pixels 2331.303 | loss_xs 0.125 | w_xs 0.500 | xs_cells 1024.000 | xs_std 1.262
+[2026-11-29 22:53:38,050][    INFO] Iters: 90, Total loss: 0.110, Loss x: 0.077, Loss s: 0.031, Loss w_fp: 0.010, Mask ratio: 0.861 | clean_key_frac 0.528 | xs_keys_aux_frac 1.000 | plg_used 0.999 | plg_valid_classes 13.000 | hnm_mined_frac 1.000 | hnm_strict_frac 0.052 | plg_nonfinite 0.000 | lambda 0.638 | silhouette 0.638 | loss_plg 5.072 | w_plg 0.000 | n_regions 128.000 | n_pixels 2348.231 | loss_xs 0.122 | w_xs 0.500 | xs_cells 1024.000 | xs_std 1.261
+[2026-11-29 22:53:51,467][    INFO] Iters: 105, Total loss: 0.109, Loss x: 0.077, Loss s: 0.031, Loss w_fp: 0.010, Mask ratio: 0.862 | clean_key_frac 0.530 | xs_keys_aux_frac 1.000 | plg_used 0.999 | plg_valid_classes 13.000 | hnm_mined_frac 1.000 | hnm_strict_frac 0.054 | plg_nonfinite 0.000 | lambda 0.638 | silhouette 0.638 | loss_plg 5.072 | w_plg 0.000 | n_regions 128.000 | n_pixels 2342.208 | loss_xs 0.122 | w_xs 0.500 | xs_cells 1024.000 | xs_std 1.260
+[2026-11-29 22:54:04,855][    INFO] Iters: 120, Total loss: 0.109, Loss x: 0.076, Loss s: 0.030, Loss w_fp: 0.010, Mask ratio: 0.864 | clean_key_frac 0.531 | xs_keys_aux_frac 1.000 | plg_used 1.000 | plg_valid_classes 13.000 | hnm_mined_frac 1.000 | hnm_strict_frac 0.056 | plg_nonfinite 0.000 | lambda 0.639 | silhouette 0.639 | loss_plg 5.076 | w_plg 0.000 | n_regions 128.000 | n_pixels 2326.000 | loss_xs 0.121 | w_xs 0.500 | xs_cells 1024.000 | xs_std 1.261
+[2026-11-29 22:54:14,152][    INFO] ***** Evaluation ***** >>>> Class [0 road] IoU: 88.37
+[2026-11-29 22:54:14,152][    INFO] ***** Evaluation ***** >>>> Class [1 sidewalk] IoU: 42.44
+[2026-11-29 22:54:14,152][    INFO] ***** Evaluation ***** >>>> Class [2 building] IoU: 86.53
+[2026-11-29 22:54:14,152][    INFO] ***** Evaluation ***** >>>> Class [3 traffic light] IoU: 47.76
+[2026-11-29 22:54:14,152][    INFO] ***** Evaluation ***** >>>> Class [4 traffic sign] IoU: 80.37
+[2026-11-29 22:54:14,152][    INFO] ***** Evaluation ***** >>>> Class [5 vegetation] IoU: 87.85
+[2026-11-29 22:54:14,152][    INFO] ***** Evaluation ***** >>>> Class [6 sky] IoU: 95.96
+[2026-11-29 22:54:14,152][    INFO] ***** Evaluation ***** >>>> Class [7 person] IoU: 54.41
+[2026-11-29 22:54:14,152][    INFO] ***** Evaluation ***** >>>> Class [8 car] IoU: 81.36
+[2026-11-29 22:54:14,152][    INFO] ***** Evaluation ***** >>>> Class [9 truck] IoU: 4.48
+[2026-11-29 22:54:14,152][    INFO] ***** Evaluation ***** >>>> Class [10 bus] IoU: 26.04
+[2026-11-29 22:54:14,152][    INFO] ***** Evaluation ***** >>>> Class [11 motorcycle] IoU: 76.07
+[2026-11-29 22:54:14,152][    INFO] ***** Evaluation ***** >>>> Class [12 bicycle] IoU: 0.00
+[2026-11-29 22:54:14,152][    INFO] ***** Evaluation ***** >>>> Class [13 pole] IoU: 51.65
+[2026-11-29 22:54:14,152][    INFO] ***** Evaluation original ***** >>>> MeanIoU: 63.33
+
+[2026-11-29 22:54:20,177][    INFO] ***** Evaluation EMA teacher ***** >>>> MeanIoU: 63.63
+[2026-11-29 22:54:20,177][    INFO] ***** FINAL (epoch 79) ***** >>>> MeanIoU: 63.33
+[2026-11-29 22:54:58,849][    INFO] ***** TEST ***** >>>> Class [0 road] IoU: 86.39
+[2026-11-29 22:54:58,849][    INFO] ***** TEST ***** >>>> Class [1 sidewalk] IoU: 39.85
+[2026-11-29 22:54:58,849][    INFO] ***** TEST ***** >>>> Class [2 building] IoU: 81.90
+[2026-11-29 22:54:58,849][    INFO] ***** TEST ***** >>>> Class [3 traffic light] IoU: 6.56
+[2026-11-29 22:54:58,849][    INFO] ***** TEST ***** >>>> Class [4 traffic sign] IoU: 73.54
+[2026-11-29 22:54:58,849][    INFO] ***** TEST ***** >>>> Class [5 vegetation] IoU: 85.30
+[2026-11-29 22:54:58,849][    INFO] ***** TEST ***** >>>> Class [6 sky] IoU: 95.14
+[2026-11-29 22:54:58,849][    INFO] ***** TEST ***** >>>> Class [7 person] IoU: 47.97
+[2026-11-29 22:54:58,849][    INFO] ***** TEST ***** >>>> Class [8 car] IoU: 76.49
+[2026-11-29 22:54:58,849][    INFO] ***** TEST ***** >>>> Class [9 truck] IoU: 1.34
+[2026-11-29 22:54:58,849][    INFO] ***** TEST ***** >>>> Class [10 bus] IoU: 17.44
+[2026-11-29 22:54:58,849][    INFO] ***** TEST ***** >>>> Class [11 motorcycle] IoU: 27.35
+[2026-11-29 22:54:58,849][    INFO] ***** TEST ***** >>>> Class [12 bicycle] IoU: 0.00
+[2026-11-29 22:54:58,849][    INFO] ***** TEST ***** >>>> Class [13 pole] IoU: 42.50
+[2026-11-29 22:54:58,849][    INFO] ***** TEST FINAL (epoch 79) ***** >>>> MeanIoU: 52.44
+[rank0]:[W1129 22:55:01.379570846 ProcessGroupNCCL.cpp:1250] Warning: WARNING: process group has NOT been destroyed before we destruct ProcessGroupNCCL. On normal program exit, the application should call destroy_process_group to ensure that any pending NCCL operations have finished in this process. In rare cases this process can exit before this point and block the progress of another member of the process group. This constraint has always been present,  but this warning has only been added since PyTorch 2.4 (function operator())
+[2026-11-29 22:55:27] finished fmb_plgjcl_s1
+[2026-11-29 22:55:30] start fmb_abl_contrastive_s0: METHOD=plgjcl SEED=0 OPTS=plg.weight_ratio=0 plg.xs.weight_ratio=0 plg.xs.weight=0.5
+run fmb_abl_contrastive_s0: fmb plgjcl streams=two seed=0 splits=splits (plg.weight_ratio=0 plg.xs.weight_ratio=0 plg.xs.weight=0.5)
+[2026-11-29 22:57:44,127][    INFO] {'amp': True,
+ 'aux_type': 'image',
+ 'aux_valid_mask': None,
+ 'backbone': 'resnet101',
+ 'batch_size': 8,
+ 'conf_thresh': 0.95,
+ 'config': 'exp/fmb_abl_contrastive_s0/config.yaml',
+ 'criterion': {'kwargs': {'ignore_index': 255}, 'name': 'CELoss'},
+ 'crop_size': 480,
+ 'data_root': '$ROOT/FMB',
+ 'dataset': 'fmb',
+ 'dilations': [6, 12, 18],
+ 'ema_momentum': 0.99,
+ 'epochs': 80,
+ 'eval_classes': [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 13],
+ 'eval_every': 10,
+ 'labeled_id_path': '$ROOT/FMB/splits/s0/labeled.txt',
+ 'local_rank': 0,
+ 'lr': 0.001,
+ 'lr_multi': 10.0,
+ 'model': 'deeplabv3plus',
+ 'nclass': 14,
+ 'ngpus': 1,
+ 'num_workers': 4,
+ 'plg': {'class_thresh': {'enable': False, 'min': 0.8, 'momentum': 0.999},
+         'clean': {'enable': True,
+                   'key_min_correct': 0.9,
+                   'protect': [],
+                   'unlabeled_keys': False,
+                   'unlabeled_keys_conf': 0.99,
+                   'unlabeled_queries': False},
+         'dense': {'enable': True,
+                   'n_per_class': 256,
+                   'pure': 0.9,
+                   'weight': 1.0},
+         'difficulty': {'context': {'enable': True,
+                                    'keys': True,
+                                    'max_keys': 16,
+                                    'max_per_image': 4,
+                                    'max_queries': 32,
+                                    'min_weight': 1.5,
+                                    'radius': 24,
+                                    'weight': 2.0,
+                                    'win': 64},
+                        'enable': False,
+                        'gamma': 1.0,
+                        'momentum': 0.99,
+                        'w_max': 3.0},
+         'dyn_thresh': {'enable': False, 'init': 0.85, 'momentum': 0.999},
+         'enable': True,
+         'fp': {'mode': 'fixed', 'p_max': 0.6},
+         'fuse': {'betas': [1.0], 'cov': True, 'enable': False, 'tau': 0.5},
+         'hard_query_frac': 0.5,
+         'hnm': {'discard': 'auto',
+                 'enable': True,
+                 'min_survivors': 8,
+                 'r': 3,
+                 'shrink': 'oas'},
+         'include_background': True,
+         'lambda_max': 1.0,
+         'lambda_mode': 'silhouette',
+         'mask_view': {'block': 32, 'enable': False, 'ratio': 0.7},
+         'max_patches': 256,
+         'max_patches_per_class_per_image': 3,
+         'min_queue': 16,
+         'min_region_px': 64,
+         'patch_size': 128,
+         'proj_dim': 128,
+         'proj_hidden': 2048,
+         'propagate': {'enable': False, 'p_min': 0.8, 'topk': 2, 'win': 7},
+         'pseudo_conf': 0.95,
+         'psi': 1,
+         'queue_len': 512,
+         'rectify': {'alpha': 1.0,
+                     'cov': True,
+                     'enable': False,
+                     'min_valid_classes': 2,
+                     'mode': 'weight',
+                     'sil_gate': True,
+                     'soft_min': 0.0,
+                     'soft_pool': 3,
+                     'start': 2600,
+                     'tau': 0.5},
+         'sa': {'a0': 0.1,
+                'enable': True,
+                'init': 'random',
+                'power': 0.6,
+                'target_frac': 0.8},
+         'sens': {'dropout': 0.0,
+                  'enable': False,
+                  'pl_ensemble': True,
+                  'sup_weight': 0.5},
+         'softconf': {'alpha': 8.0, 'enable': False},
+         'stride': 64,
+         'tau': 0.5,
+         'unreliable': {'conf': 0.95,
+                        'enable': True,
+                        'low_rank': 3,
+                        'max_per_image': 4,
+                        'n_neg': 50,
+                        'queue_len': 1024},
+         'weight': 0.1,
+         'weight_end': 1.0,
+         'weight_min': 0.0,
+         'weight_mode': 'cosine',
+         'weight_ratio': 0,
+         'weight_sil_ref': 0.6,
+         'wins': [32, 64, 128],
+         'xs': {'cells_per_image': 64,
+                'dim': 128,
+                'enable': True,
+                'hidden': 512,
+                'keys': True,
+                'mode': 'contrastive',
+                'pairs': True,
+                'tau': 0.2,
+                'var_weight': 1.0,
+                'weight': 0.5,
+                'weight_ratio': 0}},
+ 'port': 29644,
+ 'replace_stride_with_dilation': [False, False, True],
+ 'save_path': 'exp/fmb_abl_contrastive_s0',
+ 'seed': 0,
+ 'streams': 'two',
+ 'test_list': '$ROOT/FMB/splits/test.txt',
+ 'unlabeled_id_path': '$ROOT/FMB/splits/s0/unlabeled.txt',
+ 'val_list': '$ROOT/FMB/splits/holdout.txt'}
+
+$ROOT/msseg/model/backbone/resnet.py:153: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  state_dict = torch.load(pretrained_path)
+[2026-11-29 22:57:54,253][    INFO] Total params: 69.9M
+
+[2026-11-29 22:57:55,556][    INFO] ===========> Epoch: 0, LR: 0.00100, Previous best: 0.00
+[rank0]:[W1129 22:58:06.031331276 reducer.cpp:1400] Warning: find_unused_parameters=True was specified in DDP constructor, but did not find any unused parameters in the forward pass. This flag results in an extra traversal of the autograd graph every iteration,  which can adversely affect performance. If your model indeed never has any unused parameters in the forward pass, consider turning this flag off. Note that this warning may be a false positive if your model has flow control causing later iterations to have unused parameters. (function operator())
+[2026-11-29 22:58:13,884][    INFO] Iters: 0, Total loss: 1.412, Loss x: 2.778, Loss s: 0.000, Loss w_fp: 0.000, Mask ratio: 0.000 | clean_key_frac 0.000 | plg_used 0.000 | plg_valid_classes 0.000 | hnm_mined_frac 0.000 | hnm_strict_frac 0.000 | plg_nonfinite 0.000 | lambda 0.001 | silhouette 0.001 | loss_plg 0.000 | w_plg 0.001 | n_regions 128.000 | n_pixels 2519.000 | loss_xs 6.765 | w_xs 0.003 | xs_cells 1024.000 | xs_excluded_frac 0.086

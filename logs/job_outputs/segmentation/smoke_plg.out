@@ -1,0 +1,174 @@
+run smoke_plg: fmb plgjcl streams=two seed=0 splits=splits 
+[2026-11-28 22:58:12,696][    INFO] {'amp': True,
+ 'aux_type': 'image',
+ 'aux_valid_mask': None,
+ 'backbone': 'resnet101',
+ 'batch_size': 8,
+ 'conf_thresh': 0.95,
+ 'config': 'exp/smoke_plg/config.yaml',
+ 'criterion': {'kwargs': {'ignore_index': 255}, 'name': 'CELoss'},
+ 'crop_size': 480,
+ 'data_root': '$ROOT/FMB',
+ 'dataset': 'fmb',
+ 'dilations': [6, 12, 18],
+ 'ema_momentum': 0.99,
+ 'epochs': 1,
+ 'eval_classes': [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 13],
+ 'eval_every': 10,
+ 'labeled_id_path': '$ROOT/FMB/splits/s0/labeled.txt',
+ 'local_rank': 0,
+ 'lr': 0.001,
+ 'lr_multi': 10.0,
+ 'model': 'deeplabv3plus',
+ 'nclass': 14,
+ 'ngpus': 1,
+ 'num_workers': 4,
+ 'plg': {'class_thresh': {'enable': False, 'min': 0.8, 'momentum': 0.999},
+         'clean': {'enable': True,
+                   'key_min_correct': 0.9,
+                   'protect': [],
+                   'unlabeled_keys': False,
+                   'unlabeled_keys_conf': 0.99,
+                   'unlabeled_queries': False},
+         'dense': {'enable': True,
+                   'n_per_class': 256,
+                   'pure': 0.9,
+                   'weight': 1.0},
+         'difficulty': {'context': {'enable': True,
+                                    'keys': True,
+                                    'max_keys': 16,
+                                    'max_per_image': 4,
+                                    'max_queries': 32,
+                                    'min_weight': 1.5,
+                                    'radius': 24,
+                                    'weight': 2.0,
+                                    'win': 64},
+                        'enable': False,
+                        'gamma': 1.0,
+                        'momentum': 0.99,
+                        'w_max': 3.0},
+         'dyn_thresh': {'enable': False, 'init': 0.85, 'momentum': 0.999},
+         'enable': True,
+         'fp': {'mode': 'fixed', 'p_max': 0.6},
+         'fuse': {'betas': [1.0], 'cov': True, 'enable': False, 'tau': 0.5},
+         'hard_query_frac': 0.5,
+         'hnm': {'discard': 'auto',
+                 'enable': True,
+                 'min_survivors': 8,
+                 'r': 3,
+                 'shrink': 'oas'},
+         'include_background': True,
+         'lambda_max': 1.0,
+         'lambda_mode': 'silhouette',
+         'mask_view': {'block': 32, 'enable': False, 'ratio': 0.7},
+         'max_patches': 256,
+         'max_patches_per_class_per_image': 3,
+         'min_queue': 16,
+         'min_region_px': 64,
+         'patch_size': 128,
+         'proj_dim': 128,
+         'proj_hidden': 2048,
+         'propagate': {'enable': False, 'p_min': 0.8, 'topk': 2, 'win': 7},
+         'pseudo_conf': 0.95,
+         'psi': 1,
+         'queue_len': 512,
+         'rectify': {'alpha': 1.0,
+                     'cov': True,
+                     'enable': False,
+                     'min_valid_classes': 2,
+                     'mode': 'weight',
+                     'sil_gate': True,
+                     'soft_min': 0.0,
+                     'soft_pool': 3,
+                     'start': 2600,
+                     'tau': 0.5},
+         'sa': {'a0': 0.1,
+                'enable': True,
+                'init': 'random',
+                'power': 0.6,
+                'target_frac': 0.8},
+         'softconf': {'alpha': 8.0, 'enable': False},
+         'stride': 64,
+         'tau': 0.5,
+         'unreliable': {'conf': 0.95,
+                        'enable': True,
+                        'low_rank': 3,
+                        'max_per_image': 4,
+                        'n_neg': 50,
+                        'queue_len': 1024},
+         'weight': 0.1,
+         'weight_end': 1.0,
+         'weight_min': 0.0,
+         'weight_mode': 'cosine',
+         'weight_ratio': 0.2,
+         'weight_sil_ref': 0.6,
+         'wins': [32, 64, 128],
+         'xs': {'cells_per_image': 64,
+                'dim': 128,
+                'enable': True,
+                'hidden': 512,
+                'keys': True,
+                'mode': 'contrastive',
+                'pairs': True,
+                'tau': 0.2,
+                'var_weight': 1.0,
+                'weight': 0.1,
+                'weight_ratio': 0.1}},
+ 'port': 29677,
+ 'replace_stride_with_dilation': [False, False, True],
+ 'save_path': 'exp/smoke_plg',
+ 'seed': 0,
+ 'streams': 'two',
+ 'test_list': '$ROOT/FMB/splits/test.txt',
+ 'unlabeled_id_path': '$ROOT/FMB/splits/s0/unlabeled.txt',
+ 'val_list': '$ROOT/FMB/splits/holdout.txt'}
+
+$ROOT/msseg/model/backbone/resnet.py:153: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  state_dict = torch.load(pretrained_path)
+[2026-11-28 22:58:14,212][    INFO] Total params: 69.9M
+
+[2026-11-28 22:58:14,590][    INFO] ===========> Epoch: 0, LR: 0.00100, Previous best: 0.00
+[rank0]:[W1128 22:58:24.197648066 reducer.cpp:1400] Warning: find_unused_parameters=True was specified in DDP constructor, but did not find any unused parameters in the forward pass. This flag results in an extra traversal of the autograd graph every iteration,  which can adversely affect performance. If your model indeed never has any unused parameters in the forward pass, consider turning this flag off. Note that this warning may be a false positive if your model has flow control causing later iterations to have unused parameters. (function operator())
+[2026-11-28 22:58:30,653][    INFO] Iters: 0, Total loss: 1.394, Loss x: 2.778, Loss s: 0.000, Loss w_fp: 0.000, Mask ratio: 0.000 | clean_key_frac 0.000 | plg_used 0.000 | plg_valid_classes 0.000 | hnm_mined_frac 0.000 | hnm_strict_frac 0.000 | plg_nonfinite 0.000 | lambda 0.001 | silhouette 0.001 | loss_plg 0.000 | w_plg 0.001 | n_regions 128.000 | n_pixels 2519.000 | loss_xs 6.765 | w_xs 0.001 | xs_cells 1024.000 | xs_excluded_frac 0.086
+[2026-11-28 22:58:52,975][    INFO] Iters: 15, Total loss: 0.825, Loss x: 1.621, Loss s: 0.001, Loss w_fp: 0.007, Mask ratio: 0.013 | clean_key_frac 0.087 | plg_used 0.138 | plg_valid_classes 1.562 | hnm_mined_frac 0.625 | hnm_strict_frac 0.000 | plg_nonfinite 0.000 | lambda 0.006 | silhouette 0.006 | loss_plg 2.783 | w_plg 0.001 | n_regions 128.000 | n_pixels 2329.000 | loss_xs 6.721 | w_xs 0.001 | xs_cells 1024.000 | xs_excluded_frac 0.062 | xs_keys_aux_frac 1.000
+[2026-11-28 22:59:05,848][    INFO] Iters: 30, Total loss: 0.653, Loss x: 1.232, Loss s: 0.010, Loss w_fp: 0.033, Mask ratio: 0.096 | clean_key_frac 0.112 | plg_used 0.179 | plg_valid_classes 1.774 | hnm_mined_frac 0.806 | hnm_strict_frac 0.000 | plg_nonfinite 0.000 | lambda 0.007 | silhouette 0.007 | loss_plg 3.492 | w_plg 0.002 | n_regions 128.000 | n_pixels 2323.387 | loss_xs 6.694 | w_xs 0.003 | xs_cells 1024.000 | xs_excluded_frac 0.061 | xs_keys_aux_frac 1.000
+[2026-11-28 22:59:19,080][    INFO] Iters: 45, Total loss: 0.579, Loss x: 1.042, Loss s: 0.020, Loss w_fp: 0.051, Mask ratio: 0.172 | clean_key_frac 0.128 | plg_used 0.239 | plg_valid_classes 2.239 | hnm_mined_frac 0.870 | hnm_strict_frac 0.000 | plg_nonfinite 0.000 | lambda 0.007 | silhouette 0.007 | loss_plg 3.814 | w_plg 0.004 | n_regions 128.000 | n_pixels 2304.109 | loss_xs 6.673 | w_xs 0.003 | xs_cells 1024.000 | xs_excluded_frac 0.061 | xs_keys_aux_frac 1.000
+[2026-11-28 22:59:32,095][    INFO] Iters: 60, Total loss: 0.539, Loss x: 0.934, Loss s: 0.027, Loss w_fp: 0.049, Mask ratio: 0.227 | clean_key_frac 0.144 | plg_used 0.289 | plg_valid_classes 2.672 | hnm_mined_frac 0.902 | hnm_strict_frac 0.000 | plg_nonfinite 0.000 | lambda 0.007 | silhouette 0.007 | loss_plg 4.274 | w_plg 0.006 | n_regions 128.000 | n_pixels 2311.934 | loss_xs 6.661 | w_xs 0.004 | xs_cells 1024.000 | xs_excluded_frac 0.061 | xs_keys_aux_frac 1.000
+[2026-11-28 22:59:45,143][    INFO] Iters: 75, Total loss: 0.504, Loss x: 0.853, Loss s: 0.030, Loss w_fp: 0.045, Mask ratio: 0.252 | clean_key_frac 0.158 | plg_used 0.333 | plg_valid_classes 3.026 | hnm_mined_frac 0.921 | hnm_strict_frac 0.001 | plg_nonfinite 0.000 | lambda 0.006 | silhouette 0.006 | loss_plg 4.600 | w_plg 0.006 | n_regions 128.000 | n_pixels 2300.237 | loss_xs 6.646 | w_xs 0.004 | xs_cells 1024.000 | xs_excluded_frac 0.065 | xs_keys_aux_frac 1.000
+[2026-11-28 22:59:58,243][    INFO] Iters: 90, Total loss: 0.481, Loss x: 0.798, Loss s: 0.032, Loss w_fp: 0.044, Mask ratio: 0.283 | clean_key_frac 0.170 | plg_used 0.371 | plg_valid_classes 3.352 | hnm_mined_frac 0.934 | hnm_strict_frac 0.001 | plg_nonfinite 0.000 | lambda 0.005 | silhouette 0.005 | loss_plg 4.811 | w_plg 0.007 | n_regions 128.000 | n_pixels 2292.011 | loss_xs 6.627 | w_xs 0.004 | xs_cells 1024.000 | xs_excluded_frac 0.070 | xs_keys_aux_frac 1.000
+[2026-11-28 23:00:11,350][    INFO] Iters: 105, Total loss: 0.459, Loss x: 0.753, Loss s: 0.033, Loss w_fp: 0.043, Mask ratio: 0.303 | clean_key_frac 0.181 | plg_used 0.398 | plg_valid_classes 3.585 | hnm_mined_frac 0.943 | hnm_strict_frac 0.000 | plg_nonfinite 0.000 | lambda 0.005 | silhouette 0.004 | loss_plg 4.955 | w_plg 0.007 | n_regions 128.000 | n_pixels 2291.745 | loss_xs 6.612 | w_xs 0.004 | xs_cells 1024.000 | xs_excluded_frac 0.074 | xs_keys_aux_frac 1.000
+[2026-11-28 23:00:24,466][    INFO] Iters: 120, Total loss: 0.436, Loss x: 0.715, Loss s: 0.034, Loss w_fp: 0.042, Mask ratio: 0.320 | clean_key_frac 0.190 | plg_used 0.422 | plg_valid_classes 3.760 | hnm_mined_frac 0.950 | hnm_strict_frac 0.000 | plg_nonfinite 0.000 | lambda 0.004 | silhouette 0.003 | loss_plg 5.038 | w_plg 0.006 | n_regions 128.000 | n_pixels 2276.496 | loss_xs 6.597 | w_xs 0.004 | xs_cells 1024.000 | xs_excluded_frac 0.079 | xs_keys_aux_frac 1.000
+[2026-11-28 23:00:32,528][    INFO] ***** Evaluation ***** >>>> Class [0 road] IoU: 75.15
+[2026-11-28 23:00:32,528][    INFO] ***** Evaluation ***** >>>> Class [1 sidewalk] IoU: 0.00
+[2026-11-28 23:00:32,528][    INFO] ***** Evaluation ***** >>>> Class [2 building] IoU: 66.11
+[2026-11-28 23:00:32,528][    INFO] ***** Evaluation ***** >>>> Class [3 traffic light] IoU: 0.00
+[2026-11-28 23:00:32,528][    INFO] ***** Evaluation ***** >>>> Class [4 traffic sign] IoU: 0.00
+[2026-11-28 23:00:32,528][    INFO] ***** Evaluation ***** >>>> Class [5 vegetation] IoU: 73.30
+[2026-11-28 23:00:32,528][    INFO] ***** Evaluation ***** >>>> Class [6 sky] IoU: 89.10
+[2026-11-28 23:00:32,528][    INFO] ***** Evaluation ***** >>>> Class [7 person] IoU: 0.00
+[2026-11-28 23:00:32,528][    INFO] ***** Evaluation ***** >>>> Class [8 car] IoU: 51.09
+[2026-11-28 23:00:32,528][    INFO] ***** Evaluation ***** >>>> Class [9 truck] IoU: 0.00
+[2026-11-28 23:00:32,528][    INFO] ***** Evaluation ***** >>>> Class [10 bus] IoU: 0.00
+[2026-11-28 23:00:32,528][    INFO] ***** Evaluation ***** >>>> Class [11 motorcycle] IoU: 0.00
+[2026-11-28 23:00:32,528][    INFO] ***** Evaluation ***** >>>> Class [12 bicycle] IoU: 0.00
+[2026-11-28 23:00:32,528][    INFO] ***** Evaluation ***** >>>> Class [13 pole] IoU: 0.13
+[2026-11-28 23:00:32,528][    INFO] ***** Evaluation original ***** >>>> MeanIoU: 27.30
+
+[2026-11-28 23:00:38,719][    INFO] ***** Evaluation EMA teacher ***** >>>> MeanIoU: 24.28
+[2026-11-28 23:00:38,719][    INFO] ***** FINAL (epoch 0) ***** >>>> MeanIoU: 27.30
+[2026-11-28 23:00:56,462][    INFO] ***** TEST ***** >>>> Class [0 road] IoU: 70.74
+[2026-11-28 23:00:56,463][    INFO] ***** TEST ***** >>>> Class [1 sidewalk] IoU: 0.00
+[2026-11-28 23:00:56,463][    INFO] ***** TEST ***** >>>> Class [2 building] IoU: 67.04
+[2026-11-28 23:00:56,463][    INFO] ***** TEST ***** >>>> Class [3 traffic light] IoU: 0.00
+[2026-11-28 23:00:56,463][    INFO] ***** TEST ***** >>>> Class [4 traffic sign] IoU: 0.00
+[2026-11-28 23:00:56,463][    INFO] ***** TEST ***** >>>> Class [5 vegetation] IoU: 72.59
+[2026-11-28 23:00:56,463][    INFO] ***** TEST ***** >>>> Class [6 sky] IoU: 89.12
+[2026-11-28 23:00:56,463][    INFO] ***** TEST ***** >>>> Class [7 person] IoU: 0.00
+[2026-11-28 23:00:56,463][    INFO] ***** TEST ***** >>>> Class [8 car] IoU: 50.70
+[2026-11-28 23:00:56,463][    INFO] ***** TEST ***** >>>> Class [9 truck] IoU: 0.00
+[2026-11-28 23:00:56,463][    INFO] ***** TEST ***** >>>> Class [10 bus] IoU: 0.00
+[2026-11-28 23:00:56,463][    INFO] ***** TEST ***** >>>> Class [11 motorcycle] IoU: 0.00
+[2026-11-28 23:00:56,463][    INFO] ***** TEST ***** >>>> Class [12 bicycle] IoU: 0.00
+[2026-11-28 23:00:56,463][    INFO] ***** TEST ***** >>>> Class [13 pole] IoU: 0.06
+[2026-11-28 23:00:56,463][    INFO] ***** TEST FINAL (epoch 0) ***** >>>> MeanIoU: 26.94
+[rank0]:[W1128 23:00:59.240749832 ProcessGroupNCCL.cpp:1250] Warning: WARNING: process group has NOT been destroyed before we destruct ProcessGroupNCCL. On normal program exit, the application should call destroy_process_group to ensure that any pending NCCL operations have finished in this process. In rare cases this process can exit before this point and block the progress of another member of the process group. This constraint has always been present,  but this warning has only been added since PyTorch 2.4 (function operator())

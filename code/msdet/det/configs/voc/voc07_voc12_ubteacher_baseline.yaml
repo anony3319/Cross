@@ -1,0 +1,16 @@
+# Unbiased Teacher's own VOC recipe (published 77.37 AP50 / 48.69 AP50:95) through the same
+# trainer and detectron2 v0.6 port, PLGJCL off. Checks that the port reproduces the published
+# baseline. For a 40 GB card add: SOLVER.IMG_PER_BATCH_LABEL 4 SOLVER.IMG_PER_BATCH_UNLABEL 4 SOLVER.ACCUM_STEPS 2
+_BASE_: "voc07_voc12.yaml"
+SEMISUPNET:
+  Trainer: "plgjcl"
+SOLVER:
+  IMG_PER_BATCH_LABEL: 8
+  IMG_PER_BATCH_UNLABEL: 8
+  AMP:
+    ENABLED: True
+  CHECKPOINT_PERIOD: 10000
+TEST:
+  EVAL_PERIOD: 10000
+PLGJCL:
+  ENABLED: False

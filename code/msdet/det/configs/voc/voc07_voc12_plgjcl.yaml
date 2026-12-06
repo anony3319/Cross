@@ -1,0 +1,31 @@
+# Detection, main run: VOC07 trainval (labeled) + VOC12 trainval (unlabeled) -> VOC07 test,
+# Faster R-CNN R50-FPN, one 80 GB A100.
+# Base = MUM's published VOC recipe on the Unbiased Teacher code (78.94 AP50 / 50.22 AP50:95,
+# github.com/JongMokKim/mix-unmix configs/mum_configs/voc.yaml), + the PLGJCL warm-up,
+# patches, thresholds and hard negative mining.
+_BASE_: "voc07_voc12.yaml"
+SEMISUPNET:
+  Trainer: "plgjcl"
+  MIX_UNMIX: True             # [MUM]
+  NT: 4                       # [MUM]
+  NG: 4                       # [MUM]
+  BURN_UP_STEP: 2000          # supervised contrastive warm-up (MUM starts semi at 0)
+  EMA_KEEP_RATE: 0.9996       # [MUM]
+  DYNAMIC_EMA: 30000          # [MUM] keep rate ramps 0.5 -> 0.9996
+  UNSUP_LOSS_WEIGHT: 4.0      # [MUM]
+  BBOX_THRESHOLD: 0.7         # [MUM, Unbiased Teacher]
+SOLVER:
+  MAX_ITER: 45000             # [MUM]
+  STEPS: (44990, 44995)
+  BASE_LR: 0.01
+  IMG_PER_BATCH_LABEL: 8      # micro-batch; x ACCUM_STEPS = MUM's 32 + 32 per optimizer step
+  IMG_PER_BATCH_UNLABEL: 8
+  ACCUM_STEPS: 4
+  AMP:
+    ENABLED: True             # fp16 autocast + GradScaler (detectron2's AMP recipe)
+  CHECKPOINT_PERIOD: 5000
+TEST:
+  EVAL_PERIOD: 5000
+PLGJCL:
+  ENABLED: True
+  RAMPUP_ITERS: 500           # same number of images as 2,000 steps at 8 + 8

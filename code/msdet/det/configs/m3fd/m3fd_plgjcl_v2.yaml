@@ -1,0 +1,19 @@
+# M3FD: Unbiased Teacher + PLGJCL v2 (added; see plgjcl/det_v2.py).  Identical to m3fd_plgjcl.yaml (same detector,
+# data, schedule, Unbiased Teacher settings and PLGJCL weights / ramps / queues / hard negative mining) except that
+# the patch-based class term and the res5 cross-sensor term are replaced by their v2 forms:
+#   cross-sensor JEPA on the stages C3-C5 of each sensor; class-level contrast on box-head RoI features of objects
+#   (labelled GT boxes with teacher-filtered keys; PLGJCL.V2.PSEUDO adds confident pseudo-boxes).
+# Both v2 terms start after the burn-in (the EMA teacher that filters the keys is then a trained detector).
+_BASE_: "m3fd_plgjcl.yaml"
+MODEL:
+  BACKBONE:
+    NAME: "build_two_sensor_resnet_fpn_backbone_ms"
+SEMISUPNET:
+  Trainer: "plgjcl_v2"
+PLGJCL:
+  ENABLED: False      # the patch version (replaced by V2)
+  XS:
+    ENABLED: False    # the res5 version (replaced by V2); its WEIGHT, TAU, CELLS, VAR_WEIGHT, RAMPUP are used by V2
+  V2:
+    ENABLED: True
+    PSEUDO: False

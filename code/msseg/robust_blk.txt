@@ -1,0 +1,12 @@
+$ROOT/msseg/model/backbone/resnet.py:153: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  state_dict = torch.load(pretrained_path)
+fmb_blk_unimatch_s0: full = 50.28 (result.json: 50.28)
+fmb_blk_D_s0: full = 51.11 (result.json: 51.11)
+
+val mIoU | full | dark | no_ir | no_vis | vis_path | ir_path
+fmb_blk_unimatch_s0 | 50.50 | 48.84 | 43.22 | 30.42 | 42.35 | 34.73
+fmb_blk_D_s0 | 54.31 | 51.12 | 44.37 | 33.78 | 39.95 | 34.87
+
+test mIoU | full | dark | no_ir | no_vis | vis_path | ir_path
+fmb_blk_unimatch_s0 | 50.28 | 47.80 | 41.46 | 31.02 | 38.86 | 34.83
+fmb_blk_D_s0 | 51.11 | 48.47 | 42.08 | 31.95 | 40.41 | 36.36

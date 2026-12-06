@@ -1,0 +1,2868 @@
+2026/12/03 19:00:53 - mmengine - INFO - 
+------------------------------------------------------------
+System environment:
+    sys.platform: linux
+    Python: 3.10.22 (main, Oct 29 2026, 20:33:25) [GCC 14.3.0]
+    CUDA available: True
+    MUSA available: False
+    numpy_random_seed: 0
+    GPU 0: NVIDIA A100-SXM4-80GB
+    CUDA_HOME: None
+    GCC: gcc (GCC) 11.5.0 20240719 (Red Hat 11.5.0-5)
+    PyTorch: 2.1.2+cu121
+    PyTorch compiling details: PyTorch built with:
+  - GCC 9.3
+  - C++ Version: 201703
+  - Intel(R) oneAPI Math Kernel Library Version 2022.2-Product Build 20220804 for Intel(R) 64 architecture applications
+  - Intel(R) MKL-DNN v3.1.1 (Git Hash 64f6bcbcbab628e96f33a62c3e975f8535a7bde4)
+  - OpenMP 201511 (a.k.a. OpenMP 4.5)
+  - LAPACK is enabled (usually provided by MKL)
+  - NNPACK is enabled
+  - CPU capability usage: AVX2
+  - CUDA Runtime 12.1
+  - NVCC architecture flags: -gencode;arch=compute_50,code=sm_50;-gencode;arch=compute_60,code=sm_60;-gencode;arch=compute_70,code=sm_70;-gencode;arch=compute_75,code=sm_75;-gencode;arch=compute_80,code=sm_80;-gencode;arch=compute_86,code=sm_86;-gencode;arch=compute_90,code=sm_90
+  - CuDNN 8.9.2
+  - Magma 2.6.1
+  - Build settings: BLAS_INFO=mkl, BUILD_TYPE=Release, CUDA_VERSION=12.1, CUDNN_VERSION=8.9.2, CXX_COMPILER=/opt/rh/devtoolset-9/root/usr/bin/c++, CXX_FLAGS= -D_GLIBCXX_USE_CXX11_ABI=0 -fabi-version=11 -fvisibility-inlines-hidden -DUSE_PTHREADPOOL -DNDEBUG -DUSE_KINETO -DLIBKINETO_NOROCTRACER -DUSE_FBGEMM -DUSE_QNNPACK -DUSE_PYTORCH_QNNPACK -DUSE_XNNPACK -DSYMBOLICATE_MOBILE_DEBUG_HANDLE -O2 -fPIC -Wall -Wextra -Werror=return-type -Werror=non-virtual-dtor -Werror=bool-operation -Wnarrowing -Wno-missing-field-initializers -Wno-type-limits -Wno-array-bounds -Wno-unknown-pragmas -Wno-unused-parameter -Wno-unused-function -Wno-unused-result -Wno-strict-overflow -Wno-strict-aliasing -Wno-stringop-overflow -Wno-psabi -Wno-error=pedantic -Wno-error=old-style-cast -Wno-invalid-partial-specialization -Wno-unused-private-field -Wno-aligned-allocation-unavailable -Wno-missing-braces -fdiagnostics-color=always -faligned-new -Wno-unused-but-set-variable -Wno-maybe-uninitialized -fno-math-errno -fno-trapping-math -Werror=format -Werror=cast-function-type -Wno-stringop-overflow, LAPACK_INFO=mkl, PERF_WITH_AVX=1, PERF_WITH_AVX2=1, PERF_WITH_AVX512=1, TORCH_DISABLE_GPU_ASSERTS=ON, TORCH_VERSION=2.1.2, USE_CUDA=ON, USE_CUDNN=ON, USE_EXCEPTION_PTR=1, USE_GFLAGS=OFF, USE_GLOG=OFF, USE_MKL=ON, USE_MKLDNN=ON, USE_MPI=OFF, USE_NCCL=1, USE_NNPACK=ON, USE_OPENMP=ON, USE_ROCM=OFF, 
+
+    TorchVision: 0.16.2+cu121
+    OpenCV: 4.11.0
+    MMEngine: 0.10.4
+
+Runtime environment:
+    cudnn_benchmark: False
+    mp_cfg: {'mp_start_method': 'fork', 'opencv_num_threads': 0}
+    dist_cfg: {'backend': 'nccl'}
+    seed: 0
+    Distributed launcher: none
+    Distributed training: False
+    GPU number: 1
+------------------------------------------------------------
+
+2026/12/03 19:00:55 - mmengine - INFO - Config:
+MEAN6 = [
+    103.53,
+    116.28,
+    123.675,
+    103.53,
+    116.28,
+    123.675,
+]
+STD6 = [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+]
+branch_field = [
+    'sup',
+    'unsup_teacher',
+    'unsup_student',
+]
+color_space = [
+    [
+        dict(type='ColorTransform'),
+    ],
+    [
+        dict(type='AutoContrast'),
+    ],
+    [
+        dict(type='Equalize'),
+    ],
+    [
+        dict(type='Sharpness'),
+    ],
+    [
+        dict(type='Posterize'),
+    ],
+    [
+        dict(type='Solarize'),
+    ],
+    [
+        dict(type='Color'),
+    ],
+    [
+        dict(type='Contrast'),
+    ],
+    [
+        dict(type='Brightness'),
+    ],
+]
+custom_hooks = [
+    dict(gamma=4, momentum=0.0002, type='MeanTeacherHook'),
+]
+custom_imports = dict(
+    allow_failed_imports=False,
+    imports=[
+        'projects.MixPL.mixpl',
+        'projects.MSMixPL.msmixpl',
+    ])
+dataset_type = 'M3FDTwoSensorDataset'
+default_hooks = dict(
+    checkpoint=dict(
+        by_epoch=False,
+        interval=1000,
+        max_keep_ckpts=1,
+        save_last=True,
+        type='CheckpointHook'),
+    logger=dict(interval=50, type='LoggerHook'),
+    param_scheduler=dict(type='ParamSchedulerHook'),
+    sampler_seed=dict(type='DistSamplerSeedHook'),
+    timer=dict(type='IterTimerHook'),
+    visualization=dict(type='DetVisualizationHook'))
+default_scope = 'mmdet'
+detector = dict(
+    backbone=dict(
+        depth=50,
+        frozen_stages=1,
+        init_cfg=dict(checkpoint='RESNET50_MSRA', type='Pretrained'),
+        norm_cfg=dict(requires_grad=False, type='BN'),
+        norm_eval=True,
+        num_stages=4,
+        out_indices=(
+            0,
+            1,
+            2,
+            3,
+        ),
+        style='caffe',
+        type='TwoSensorResNet'),
+    data_preprocessor=dict(
+        bgr_to_rgb=False,
+        mean=[
+            103.53,
+            116.28,
+            123.675,
+            103.53,
+            116.28,
+            123.675,
+        ],
+        pad_size_divisor=32,
+        std=[
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+        ],
+        type='TwoSensorDetDataPreprocessor'),
+    neck=dict(
+        in_channels=[
+            256,
+            512,
+            1024,
+            2048,
+        ],
+        num_outs=5,
+        out_channels=256,
+        type='FPN'),
+    roi_head=dict(
+        bbox_head=dict(
+            bbox_coder=dict(
+                target_means=[
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                ],
+                target_stds=[
+                    0.1,
+                    0.1,
+                    0.2,
+                    0.2,
+                ],
+                type='DeltaXYWHBBoxCoder'),
+            fc_out_channels=1024,
+            in_channels=256,
+            loss_bbox=dict(loss_weight=1.0, type='L1Loss'),
+            loss_cls=dict(
+                loss_weight=1.0, type='CrossEntropyLoss', use_sigmoid=False),
+            num_classes=6,
+            reg_class_agnostic=False,
+            roi_feat_size=7,
+            type='Shared2FCBBoxHead'),
+        bbox_roi_extractor=dict(
+            featmap_strides=[
+                4,
+                8,
+                16,
+                32,
+            ],
+            out_channels=256,
+            roi_layer=dict(output_size=7, sampling_ratio=0, type='RoIAlign'),
+            type='SingleRoIExtractor'),
+        type='StandardRoIHead'),
+    rpn_head=dict(
+        anchor_generator=dict(
+            ratios=[
+                0.5,
+                1.0,
+                2.0,
+            ],
+            scales=[
+                8,
+            ],
+            strides=[
+                4,
+                8,
+                16,
+                32,
+                64,
+            ],
+            type='AnchorGenerator'),
+        bbox_coder=dict(
+            target_means=[
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+            ],
+            target_stds=[
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+            ],
+            type='DeltaXYWHBBoxCoder'),
+        feat_channels=256,
+        in_channels=256,
+        loss_bbox=dict(loss_weight=1.0, type='L1Loss'),
+        loss_cls=dict(
+            loss_weight=1.0, type='CrossEntropyLoss', use_sigmoid=True),
+        type='RPNHead'),
+    test_cfg=dict(
+        rcnn=dict(
+            max_per_img=100,
+            nms=dict(iou_threshold=0.5, type='nms'),
+            score_thr=0.05),
+        rpn=dict(
+            max_per_img=1000,
+            min_bbox_size=0,
+            nms=dict(iou_threshold=0.7, type='nms'),
+            nms_pre=1000)),
+    train_cfg=dict(
+        rcnn=dict(
+            assigner=dict(
+                ignore_iof_thr=-1,
+                match_low_quality=False,
+                min_pos_iou=0.5,
+                neg_iou_thr=0.5,
+                pos_iou_thr=0.5,
+                type='MaxIoUAssigner'),
+            debug=False,
+            pos_weight=-1,
+            sampler=dict(
+                add_gt_as_proposals=True,
+                neg_pos_ub=-1,
+                num=512,
+                pos_fraction=0.25,
+                type='RandomSampler')),
+        rpn=dict(
+            allowed_border=-1,
+            assigner=dict(
+                ignore_iof_thr=-1,
+                match_low_quality=True,
+                min_pos_iou=0.3,
+                neg_iou_thr=0.3,
+                pos_iou_thr=0.7,
+                type='MaxIoUAssigner'),
+            debug=False,
+            pos_weight=-1,
+            sampler=dict(
+                add_gt_as_proposals=False,
+                neg_pos_ub=-1,
+                num=256,
+                pos_fraction=0.5,
+                type='RandomSampler')),
+        rpn_proposal=dict(
+            max_per_img=1000,
+            min_bbox_size=0,
+            nms=dict(iou_threshold=0.7, type='nms'),
+            nms_pre=2000)),
+    type='FasterRCNN')
+env_cfg = dict(
+    cudnn_benchmark=False,
+    dist_cfg=dict(backend='nccl'),
+    mp_cfg=dict(mp_start_method='fork', opencv_num_threads=0))
+geometric = [
+    [
+        dict(type='Rotate'),
+    ],
+    [
+        dict(type='ShearX'),
+    ],
+    [
+        dict(type='ShearY'),
+    ],
+    [
+        dict(type='TranslateX'),
+    ],
+    [
+        dict(type='TranslateY'),
+    ],
+]
+labeled_dataset = dict(
+    ann_file='LABELED_JSON',
+    data_prefix=dict(img='M3FD_ROOT/'),
+    data_root='',
+    filter_cfg=dict(filter_empty_gt=True, min_size=32),
+    pipeline=[
+        dict(type='LoadTwoSensorImages'),
+        dict(type='LoadAnnotations', with_bbox=True),
+        dict(
+            transforms=[
+                dict(
+                    keep_ratio=True,
+                    scale=[
+                        (
+                            1066,
+                            320,
+                        ),
+                        (
+                            1066,
+                            960,
+                        ),
+                    ],
+                    type='RandomResize'),
+                dict(prob=0.5, type='RandomFlip'),
+                dict(
+                    aug_num=1,
+                    aug_space=[
+                        [
+                            dict(type='ColorTransform'),
+                        ],
+                        [
+                            dict(type='AutoContrast'),
+                        ],
+                        [
+                            dict(type='Equalize'),
+                        ],
+                        [
+                            dict(type='Sharpness'),
+                        ],
+                        [
+                            dict(type='Posterize'),
+                        ],
+                        [
+                            dict(type='Solarize'),
+                        ],
+                        [
+                            dict(type='Color'),
+                        ],
+                        [
+                            dict(type='Contrast'),
+                        ],
+                        [
+                            dict(type='Brightness'),
+                        ],
+                    ],
+                    type='RandAugment'),
+            ],
+            type='PerSensor'),
+        dict(min_gt_bbox_wh=(
+            0.01,
+            0.01,
+        ), type='FilterAnnotations'),
+        dict(
+            branch_field=[
+                'sup',
+                'unsup_teacher',
+                'unsup_student',
+            ],
+            sup=dict(type='PackDetInputs'),
+            type='MultiBranch'),
+    ],
+    type='M3FDTwoSensorDataset')
+load_from = None
+log_level = 'INFO'
+log_processor = dict(by_epoch=False, type='LogProcessor', window_size=50)
+meta = (
+    'img_id',
+    'img_path',
+    'ori_shape',
+    'img_shape',
+    'scale_factor',
+    'flip',
+    'flip_direction',
+    'homography_matrix',
+)
+model = dict(
+    data_preprocessor=dict(
+        data_preprocessor=dict(
+            bgr_to_rgb=False,
+            mean=[
+                103.53,
+                116.28,
+                123.675,
+                103.53,
+                116.28,
+                123.675,
+            ],
+            pad_size_divisor=32,
+            std=[
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+            ],
+            type='TwoSensorDetDataPreprocessor'),
+        type='MultiBranchDataPreprocessor'),
+    detector=dict(
+        backbone=dict(
+            depth=50,
+            frozen_stages=1,
+            init_cfg=dict(
+                checkpoint=
+                '$ROOT/ckpt/resnet50_msra-5891d200.pth',
+                type='Pretrained'),
+            norm_cfg=dict(requires_grad=False, type='BN'),
+            norm_eval=True,
+            num_stages=4,
+            out_indices=(
+                0,
+                1,
+                2,
+                3,
+            ),
+            style='caffe',
+            type='TwoSensorResNet'),
+        data_preprocessor=dict(
+            bgr_to_rgb=False,
+            mean=[
+                103.53,
+                116.28,
+                123.675,
+                103.53,
+                116.28,
+                123.675,
+            ],
+            pad_size_divisor=32,
+            std=[
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+            ],
+            type='TwoSensorDetDataPreprocessor'),
+        neck=dict(
+            in_channels=[
+                256,
+                512,
+                1024,
+                2048,
+            ],
+            num_outs=5,
+            out_channels=256,
+            type='FPN'),
+        roi_head=dict(
+            bbox_head=dict(
+                bbox_coder=dict(
+                    target_means=[
+                        0.0,
+                        0.0,
+                        0.0,
+                        0.0,
+                    ],
+                    target_stds=[
+                        0.1,
+                        0.1,
+                        0.2,
+                        0.2,
+                    ],
+                    type='DeltaXYWHBBoxCoder'),
+                fc_out_channels=1024,
+                in_channels=256,
+                loss_bbox=dict(loss_weight=1.0, type='L1Loss'),
+                loss_cls=dict(
+                    loss_weight=1.0,
+                    type='CrossEntropyLoss',
+                    use_sigmoid=False),
+                num_classes=6,
+                reg_class_agnostic=False,
+                roi_feat_size=7,
+                type='Shared2FCBBoxHead'),
+            bbox_roi_extractor=dict(
+                featmap_strides=[
+                    4,
+                    8,
+                    16,
+                    32,
+                ],
+                out_channels=256,
+                roi_layer=dict(
+                    output_size=7, sampling_ratio=0, type='RoIAlign'),
+                type='SingleRoIExtractor'),
+            type='StandardRoIHead'),
+        rpn_head=dict(
+            anchor_generator=dict(
+                ratios=[
+                    0.5,
+                    1.0,
+                    2.0,
+                ],
+                scales=[
+                    8,
+                ],
+                strides=[
+                    4,
+                    8,
+                    16,
+                    32,
+                    64,
+                ],
+                type='AnchorGenerator'),
+            bbox_coder=dict(
+                target_means=[
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                ],
+                target_stds=[
+                    1.0,
+                    1.0,
+                    1.0,
+                    1.0,
+                ],
+                type='DeltaXYWHBBoxCoder'),
+            feat_channels=256,
+            in_channels=256,
+            loss_bbox=dict(loss_weight=1.0, type='L1Loss'),
+            loss_cls=dict(
+                loss_weight=1.0, type='CrossEntropyLoss', use_sigmoid=True),
+            type='RPNHead'),
+        test_cfg=dict(
+            rcnn=dict(
+                max_per_img=100,
+                nms=dict(iou_threshold=0.5, type='nms'),
+                score_thr=0.05),
+            rpn=dict(
+                max_per_img=1000,
+                min_bbox_size=0,
+                nms=dict(iou_threshold=0.7, type='nms'),
+                nms_pre=1000)),
+        train_cfg=dict(
+            rcnn=dict(
+                assigner=dict(
+                    ignore_iof_thr=-1,
+                    match_low_quality=False,
+                    min_pos_iou=0.5,
+                    neg_iou_thr=0.5,
+                    pos_iou_thr=0.5,
+                    type='MaxIoUAssigner'),
+                debug=False,
+                pos_weight=-1,
+                sampler=dict(
+                    add_gt_as_proposals=True,
+                    neg_pos_ub=-1,
+                    num=512,
+                    pos_fraction=0.25,
+                    type='RandomSampler')),
+            rpn=dict(
+                allowed_border=-1,
+                assigner=dict(
+                    ignore_iof_thr=-1,
+                    match_low_quality=True,
+                    min_pos_iou=0.3,
+                    neg_iou_thr=0.3,
+                    pos_iou_thr=0.7,
+                    type='MaxIoUAssigner'),
+                debug=False,
+                pos_weight=-1,
+                sampler=dict(
+                    add_gt_as_proposals=False,
+                    neg_pos_ub=-1,
+                    num=256,
+                    pos_fraction=0.5,
+                    type='RandomSampler')),
+            rpn_proposal=dict(
+                max_per_img=1000,
+                min_bbox_size=0,
+                nms=dict(iou_threshold=0.7, type='nms'),
+                nms_pre=2000)),
+        type='FasterRCNN'),
+    semi_test_cfg=dict(predict_on='teacher'),
+    semi_train_cfg=dict(
+        cache_size=16,
+        cls_pseudo_thr=0.7,
+        compile=True,
+        erase=True,
+        erase_patches=(
+            1,
+            20,
+        ),
+        erase_ratio=(
+            0,
+            0.1,
+        ),
+        erase_thr=0.7,
+        freeze_teacher=True,
+        least_num=1,
+        min_pseudo_bbox_wh=(
+            0.01,
+            0.01,
+        ),
+        mixup=True,
+        mosaic=True,
+        mosaic_shape=[
+            (
+                400,
+                400,
+            ),
+            (
+                800,
+                800,
+            ),
+        ],
+        mosaic_weight=0.5,
+        plg=dict(
+            burn_iters=4000,
+            enabled=False,
+            fade_end=1.0,
+            hnm=True,
+            hnm_discard='auto',
+            hnm_min_survivors=8,
+            hnm_r=3,
+            hnm_shrink='oas',
+            lambda_max=2.0,
+            max_iters=20000,
+            max_patches=64,
+            min_queue=16,
+            n_key_views=2,
+            patch_size=128,
+            proj_dim=128,
+            proj_hidden=2048,
+            queue_len=512,
+            rampup=1000,
+            sa_a0=0.1,
+            sa_power=0.6,
+            sa_target=0.8,
+            seed=0,
+            tau=0.2,
+            weight=0.5,
+            weight_ratio=0.2,
+            xs_cells=64,
+            xs_dim=128,
+            xs_enabled=True,
+            xs_hidden=512,
+            xs_rampup=1000,
+            xs_tau=0.2,
+            xs_var_weight=1.0,
+            xs_weight=0.5),
+        sup_weight=1.0,
+        unsup_weight=2.0),
+    type='MSMixPL')
+optim_wrapper = dict(
+    clip_grad=dict(max_norm=20, norm_type=2),
+    optimizer=dict(lr=0.01, momentum=0.9, type='SGD', weight_decay=0.0001),
+    type='OptimWrapper')
+param_scheduler = [
+    dict(
+        begin=0, by_epoch=False, end=500, start_factor=0.001, type='LinearLR'),
+]
+randomness = dict(seed=0)
+resume = True
+scale = [
+    (
+        1066,
+        320,
+    ),
+    (
+        1066,
+        960,
+    ),
+]
+strong_pipeline = [
+    dict(
+        transforms=[
+            dict(
+                keep_ratio=True,
+                scale=[
+                    (
+                        1066,
+                        320,
+                    ),
+                    (
+                        1066,
+                        960,
+                    ),
+                ],
+                type='RandomResize'),
+            dict(prob=0.5, type='RandomFlip'),
+            dict(
+                transforms=[
+                    dict(
+                        aug_num=1,
+                        aug_space=[
+                            [
+                                dict(type='ColorTransform'),
+                            ],
+                            [
+                                dict(type='AutoContrast'),
+                            ],
+                            [
+                                dict(type='Equalize'),
+                            ],
+                            [
+                                dict(type='Sharpness'),
+                            ],
+                            [
+                                dict(type='Posterize'),
+                            ],
+                            [
+                                dict(type='Solarize'),
+                            ],
+                            [
+                                dict(type='Color'),
+                            ],
+                            [
+                                dict(type='Contrast'),
+                            ],
+                            [
+                                dict(type='Brightness'),
+                            ],
+                        ],
+                        type='RandAugment'),
+                    dict(
+                        aug_num=1,
+                        aug_space=[
+                            [
+                                dict(type='Rotate'),
+                            ],
+                            [
+                                dict(type='ShearX'),
+                            ],
+                            [
+                                dict(type='ShearY'),
+                            ],
+                            [
+                                dict(type='TranslateX'),
+                            ],
+                            [
+                                dict(type='TranslateY'),
+                            ],
+                        ],
+                        type='RandAugment'),
+                ],
+                type='RandomOrder'),
+        ],
+        type='PerSensor'),
+    dict(min_gt_bbox_wh=(
+        0.01,
+        0.01,
+    ), type='FilterAnnotations'),
+    dict(
+        meta_keys=(
+            'img_id',
+            'img_path',
+            'ori_shape',
+            'img_shape',
+            'scale_factor',
+            'flip',
+            'flip_direction',
+            'homography_matrix',
+        ),
+        type='PackDetInputs'),
+]
+sup_pipeline = [
+    dict(type='LoadTwoSensorImages'),
+    dict(type='LoadAnnotations', with_bbox=True),
+    dict(
+        transforms=[
+            dict(
+                keep_ratio=True,
+                scale=[
+                    (
+                        1066,
+                        320,
+                    ),
+                    (
+                        1066,
+                        960,
+                    ),
+                ],
+                type='RandomResize'),
+            dict(prob=0.5, type='RandomFlip'),
+            dict(
+                aug_num=1,
+                aug_space=[
+                    [
+                        dict(type='ColorTransform'),
+                    ],
+                    [
+                        dict(type='AutoContrast'),
+                    ],
+                    [
+                        dict(type='Equalize'),
+                    ],
+                    [
+                        dict(type='Sharpness'),
+                    ],
+                    [
+                        dict(type='Posterize'),
+                    ],
+                    [
+                        dict(type='Solarize'),
+                    ],
+                    [
+                        dict(type='Color'),
+                    ],
+                    [
+                        dict(type='Contrast'),
+                    ],
+                    [
+                        dict(type='Brightness'),
+                    ],
+                ],
+                type='RandAugment'),
+        ],
+        type='PerSensor'),
+    dict(min_gt_bbox_wh=(
+        0.01,
+        0.01,
+    ), type='FilterAnnotations'),
+    dict(
+        branch_field=[
+            'sup',
+            'unsup_teacher',
+            'unsup_student',
+        ],
+        sup=dict(type='PackDetInputs'),
+        type='MultiBranch'),
+]
+test_cfg = dict(type='TestLoop')
+test_dataloader = dict(
+    batch_size=1,
+    dataset=dict(
+        ann_file=
+        '$ROOT/M3FD/semi_val/test.json',
+        data_prefix=dict(
+            img='$ROOT/M3FD/'),
+        data_root='',
+        pipeline=[
+            dict(type='LoadTwoSensorImages'),
+            dict(
+                transforms=[
+                    dict(keep_ratio=True, scale=(
+                        1066,
+                        640,
+                    ), type='Resize'),
+                ],
+                type='PerSensor'),
+            dict(
+                meta_keys=(
+                    'img_id',
+                    'img_path',
+                    'ori_shape',
+                    'img_shape',
+                    'scale_factor',
+                ),
+                type='PackDetInputs'),
+        ],
+        test_mode=True,
+        type='M3FDTwoSensorDataset'),
+    drop_last=False,
+    num_workers=2,
+    persistent_workers=False,
+    sampler=dict(shuffle=False, type='DefaultSampler'))
+test_evaluator = dict(
+    ann_file=
+    '$ROOT/M3FD/semi_val/test.json',
+    format_only=False,
+    metric='bbox',
+    type='CocoMetric')
+test_pipeline = [
+    dict(type='LoadTwoSensorImages'),
+    dict(
+        transforms=[
+            dict(keep_ratio=True, scale=(
+                1066,
+                640,
+            ), type='Resize'),
+        ],
+        type='PerSensor'),
+    dict(
+        meta_keys=(
+            'img_id',
+            'img_path',
+            'ori_shape',
+            'img_shape',
+            'scale_factor',
+        ),
+        type='PackDetInputs'),
+]
+test_scale = (
+    1066,
+    640,
+)
+train_cfg = dict(max_iters=20000, type='IterBasedTrainLoop', val_interval=2000)
+train_dataloader = dict(
+    batch_size=10,
+    dataset=dict(
+        datasets=[
+            dict(
+                ann_file=
+                '$ROOT/M3FD/semi_val/labeled_p10_s0.json',
+                data_prefix=dict(
+                    img='$ROOT/M3FD/'
+                ),
+                data_root='',
+                filter_cfg=dict(filter_empty_gt=True, min_size=32),
+                pipeline=[
+                    dict(type='LoadTwoSensorImages'),
+                    dict(type='LoadAnnotations', with_bbox=True),
+                    dict(
+                        transforms=[
+                            dict(
+                                keep_ratio=True,
+                                scale=[
+                                    (
+                                        1066,
+                                        320,
+                                    ),
+                                    (
+                                        1066,
+                                        960,
+                                    ),
+                                ],
+                                type='RandomResize'),
+                            dict(prob=0.5, type='RandomFlip'),
+                            dict(
+                                aug_num=1,
+                                aug_space=[
+                                    [
+                                        dict(type='ColorTransform'),
+                                    ],
+                                    [
+                                        dict(type='AutoContrast'),
+                                    ],
+                                    [
+                                        dict(type='Equalize'),
+                                    ],
+                                    [
+                                        dict(type='Sharpness'),
+                                    ],
+                                    [
+                                        dict(type='Posterize'),
+                                    ],
+                                    [
+                                        dict(type='Solarize'),
+                                    ],
+                                    [
+                                        dict(type='Color'),
+                                    ],
+                                    [
+                                        dict(type='Contrast'),
+                                    ],
+                                    [
+                                        dict(type='Brightness'),
+                                    ],
+                                ],
+                                type='RandAugment'),
+                        ],
+                        type='PerSensor'),
+                    dict(
+                        min_gt_bbox_wh=(
+                            0.01,
+                            0.01,
+                        ),
+                        type='FilterAnnotations'),
+                    dict(
+                        branch_field=[
+                            'sup',
+                            'unsup_teacher',
+                            'unsup_student',
+                        ],
+                        sup=dict(type='PackDetInputs'),
+                        type='MultiBranch'),
+                ],
+                type='M3FDTwoSensorDataset'),
+            dict(
+                ann_file=
+                '$ROOT/M3FD/semi_val/unlabeled_p10_s0.json',
+                data_prefix=dict(
+                    img='$ROOT/M3FD/'
+                ),
+                data_root='',
+                drop_annotations=True,
+                filter_cfg=dict(filter_empty_gt=False),
+                pipeline=[
+                    dict(type='LoadTwoSensorImages'),
+                    dict(type='LoadAnnotations', with_bbox=True),
+                    dict(
+                        branch_field=[
+                            'sup',
+                            'unsup_teacher',
+                            'unsup_student',
+                        ],
+                        type='MultiBranch',
+                        unsup_student=[
+                            dict(
+                                transforms=[
+                                    dict(
+                                        keep_ratio=True,
+                                        scale=[
+                                            (
+                                                1066,
+                                                320,
+                                            ),
+                                            (
+                                                1066,
+                                                960,
+                                            ),
+                                        ],
+                                        type='RandomResize'),
+                                    dict(prob=0.5, type='RandomFlip'),
+                                    dict(
+                                        transforms=[
+                                            dict(
+                                                aug_num=1,
+                                                aug_space=[
+                                                    [
+                                                        dict(type=
+                                                             'ColorTransform'),
+                                                    ],
+                                                    [
+                                                        dict(
+                                                            type='AutoContrast'
+                                                        ),
+                                                    ],
+                                                    [
+                                                        dict(type='Equalize'),
+                                                    ],
+                                                    [
+                                                        dict(type='Sharpness'),
+                                                    ],
+                                                    [
+                                                        dict(type='Posterize'),
+                                                    ],
+                                                    [
+                                                        dict(type='Solarize'),
+                                                    ],
+                                                    [
+                                                        dict(type='Color'),
+                                                    ],
+                                                    [
+                                                        dict(type='Contrast'),
+                                                    ],
+                                                    [
+                                                        dict(
+                                                            type='Brightness'),
+                                                    ],
+                                                ],
+                                                type='RandAugment'),
+                                            dict(
+                                                aug_num=1,
+                                                aug_space=[
+                                                    [
+                                                        dict(type='Rotate'),
+                                                    ],
+                                                    [
+                                                        dict(type='ShearX'),
+                                                    ],
+                                                    [
+                                                        dict(type='ShearY'),
+                                                    ],
+                                                    [
+                                                        dict(
+                                                            type='TranslateX'),
+                                                    ],
+                                                    [
+                                                        dict(
+                                                            type='TranslateY'),
+                                                    ],
+                                                ],
+                                                type='RandAugment'),
+                                        ],
+                                        type='RandomOrder'),
+                                ],
+                                type='PerSensor'),
+                            dict(
+                                min_gt_bbox_wh=(
+                                    0.01,
+                                    0.01,
+                                ),
+                                type='FilterAnnotations'),
+                            dict(
+                                meta_keys=(
+                                    'img_id',
+                                    'img_path',
+                                    'ori_shape',
+                                    'img_shape',
+                                    'scale_factor',
+                                    'flip',
+                                    'flip_direction',
+                                    'homography_matrix',
+                                ),
+                                type='PackDetInputs'),
+                        ],
+                        unsup_teacher=[
+                            dict(
+                                transforms=[
+                                    dict(
+                                        keep_ratio=True,
+                                        scale=[
+                                            (
+                                                1066,
+                                                320,
+                                            ),
+                                            (
+                                                1066,
+                                                960,
+                                            ),
+                                        ],
+                                        type='RandomResize'),
+                                    dict(prob=0.5, type='RandomFlip'),
+                                ],
+                                type='PerSensor'),
+                            dict(
+                                meta_keys=(
+                                    'img_id',
+                                    'img_path',
+                                    'ori_shape',
+                                    'img_shape',
+                                    'scale_factor',
+                                    'flip',
+                                    'flip_direction',
+                                    'homography_matrix',
+                                ),
+                                type='PackDetInputs'),
+                        ]),
+                ],
+                type='M3FDTwoSensorDataset'),
+        ],
+        type='ConcatDataset'),
+    num_workers=6,
+    persistent_workers=True,
+    sampler=dict(
+        batch_size=10, source_ratio=[
+            1,
+            4,
+        ], type='GroupMultiSourceSampler'))
+unlabeled_dataset = dict(
+    ann_file='UNLABELED_JSON',
+    data_prefix=dict(img='M3FD_ROOT/'),
+    data_root='',
+    drop_annotations=True,
+    filter_cfg=dict(filter_empty_gt=False),
+    pipeline=[
+        dict(type='LoadTwoSensorImages'),
+        dict(type='LoadAnnotations', with_bbox=True),
+        dict(
+            branch_field=[
+                'sup',
+                'unsup_teacher',
+                'unsup_student',
+            ],
+            type='MultiBranch',
+            unsup_student=[
+                dict(
+                    transforms=[
+                        dict(
+                            keep_ratio=True,
+                            scale=[
+                                (
+                                    1066,
+                                    320,
+                                ),
+                                (
+                                    1066,
+                                    960,
+                                ),
+                            ],
+                            type='RandomResize'),
+                        dict(prob=0.5, type='RandomFlip'),
+                        dict(
+                            transforms=[
+                                dict(
+                                    aug_num=1,
+                                    aug_space=[
+                                        [
+                                            dict(type='ColorTransform'),
+                                        ],
+                                        [
+                                            dict(type='AutoContrast'),
+                                        ],
+                                        [
+                                            dict(type='Equalize'),
+                                        ],
+                                        [
+                                            dict(type='Sharpness'),
+                                        ],
+                                        [
+                                            dict(type='Posterize'),
+                                        ],
+                                        [
+                                            dict(type='Solarize'),
+                                        ],
+                                        [
+                                            dict(type='Color'),
+                                        ],
+                                        [
+                                            dict(type='Contrast'),
+                                        ],
+                                        [
+                                            dict(type='Brightness'),
+                                        ],
+                                    ],
+                                    type='RandAugment'),
+                                dict(
+                                    aug_num=1,
+                                    aug_space=[
+                                        [
+                                            dict(type='Rotate'),
+                                        ],
+                                        [
+                                            dict(type='ShearX'),
+                                        ],
+                                        [
+                                            dict(type='ShearY'),
+                                        ],
+                                        [
+                                            dict(type='TranslateX'),
+                                        ],
+                                        [
+                                            dict(type='TranslateY'),
+                                        ],
+                                    ],
+                                    type='RandAugment'),
+                            ],
+                            type='RandomOrder'),
+                    ],
+                    type='PerSensor'),
+                dict(min_gt_bbox_wh=(
+                    0.01,
+                    0.01,
+                ), type='FilterAnnotations'),
+                dict(
+                    meta_keys=(
+                        'img_id',
+                        'img_path',
+                        'ori_shape',
+                        'img_shape',
+                        'scale_factor',
+                        'flip',
+                        'flip_direction',
+                        'homography_matrix',
+                    ),
+                    type='PackDetInputs'),
+            ],
+            unsup_teacher=[
+                dict(
+                    transforms=[
+                        dict(
+                            keep_ratio=True,
+                            scale=[
+                                (
+                                    1066,
+                                    320,
+                                ),
+                                (
+                                    1066,
+                                    960,
+                                ),
+                            ],
+                            type='RandomResize'),
+                        dict(prob=0.5, type='RandomFlip'),
+                    ],
+                    type='PerSensor'),
+                dict(
+                    meta_keys=(
+                        'img_id',
+                        'img_path',
+                        'ori_shape',
+                        'img_shape',
+                        'scale_factor',
+                        'flip',
+                        'flip_direction',
+                        'homography_matrix',
+                    ),
+                    type='PackDetInputs'),
+            ]),
+    ],
+    type='M3FDTwoSensorDataset')
+unsup_pipeline = [
+    dict(type='LoadTwoSensorImages'),
+    dict(type='LoadAnnotations', with_bbox=True),
+    dict(
+        branch_field=[
+            'sup',
+            'unsup_teacher',
+            'unsup_student',
+        ],
+        type='MultiBranch',
+        unsup_student=[
+            dict(
+                transforms=[
+                    dict(
+                        keep_ratio=True,
+                        scale=[
+                            (
+                                1066,
+                                320,
+                            ),
+                            (
+                                1066,
+                                960,
+                            ),
+                        ],
+                        type='RandomResize'),
+                    dict(prob=0.5, type='RandomFlip'),
+                    dict(
+                        transforms=[
+                            dict(
+                                aug_num=1,
+                                aug_space=[
+                                    [
+                                        dict(type='ColorTransform'),
+                                    ],
+                                    [
+                                        dict(type='AutoContrast'),
+                                    ],
+                                    [
+                                        dict(type='Equalize'),
+                                    ],
+                                    [
+                                        dict(type='Sharpness'),
+                                    ],
+                                    [
+                                        dict(type='Posterize'),
+                                    ],
+                                    [
+                                        dict(type='Solarize'),
+                                    ],
+                                    [
+                                        dict(type='Color'),
+                                    ],
+                                    [
+                                        dict(type='Contrast'),
+                                    ],
+                                    [
+                                        dict(type='Brightness'),
+                                    ],
+                                ],
+                                type='RandAugment'),
+                            dict(
+                                aug_num=1,
+                                aug_space=[
+                                    [
+                                        dict(type='Rotate'),
+                                    ],
+                                    [
+                                        dict(type='ShearX'),
+                                    ],
+                                    [
+                                        dict(type='ShearY'),
+                                    ],
+                                    [
+                                        dict(type='TranslateX'),
+                                    ],
+                                    [
+                                        dict(type='TranslateY'),
+                                    ],
+                                ],
+                                type='RandAugment'),
+                        ],
+                        type='RandomOrder'),
+                ],
+                type='PerSensor'),
+            dict(min_gt_bbox_wh=(
+                0.01,
+                0.01,
+            ), type='FilterAnnotations'),
+            dict(
+                meta_keys=(
+                    'img_id',
+                    'img_path',
+                    'ori_shape',
+                    'img_shape',
+                    'scale_factor',
+                    'flip',
+                    'flip_direction',
+                    'homography_matrix',
+                ),
+                type='PackDetInputs'),
+        ],
+        unsup_teacher=[
+            dict(
+                transforms=[
+                    dict(
+                        keep_ratio=True,
+                        scale=[
+                            (
+                                1066,
+                                320,
+                            ),
+                            (
+                                1066,
+                                960,
+                            ),
+                        ],
+                        type='RandomResize'),
+                    dict(prob=0.5, type='RandomFlip'),
+                ],
+                type='PerSensor'),
+            dict(
+                meta_keys=(
+                    'img_id',
+                    'img_path',
+                    'ori_shape',
+                    'img_shape',
+                    'scale_factor',
+                    'flip',
+                    'flip_direction',
+                    'homography_matrix',
+                ),
+                type='PackDetInputs'),
+        ]),
+]
+val_cfg = dict(type='TeacherStudentValLoop')
+val_dataloader = dict(
+    batch_size=1,
+    dataset=dict(
+        ann_file=
+        '$ROOT/M3FD/semi_val/val.json',
+        data_prefix=dict(
+            img='$ROOT/M3FD/'),
+        data_root='',
+        pipeline=[
+            dict(type='LoadTwoSensorImages'),
+            dict(
+                transforms=[
+                    dict(keep_ratio=True, scale=(
+                        1066,
+                        640,
+                    ), type='Resize'),
+                ],
+                type='PerSensor'),
+            dict(
+                meta_keys=(
+                    'img_id',
+                    'img_path',
+                    'ori_shape',
+                    'img_shape',
+                    'scale_factor',
+                ),
+                type='PackDetInputs'),
+        ],
+        test_mode=True,
+        type='M3FDTwoSensorDataset'),
+    drop_last=False,
+    num_workers=2,
+    persistent_workers=True,
+    sampler=dict(shuffle=False, type='DefaultSampler'))
+val_evaluator = dict(
+    ann_file=
+    '$ROOT/M3FD/semi_val/val.json',
+    format_only=False,
+    metric='bbox',
+    type='CocoMetric')
+vis_backends = [
+    dict(type='LocalVisBackend'),
+]
+visualizer = dict(
+    name='visualizer',
+    type='DetLocalVisualizer',
+    vis_backends=[
+        dict(type='LocalVisBackend'),
+    ])
+weak_pipeline = [
+    dict(
+        transforms=[
+            dict(
+                keep_ratio=True,
+                scale=[
+                    (
+                        1066,
+                        320,
+                    ),
+                    (
+                        1066,
+                        960,
+                    ),
+                ],
+                type='RandomResize'),
+            dict(prob=0.5, type='RandomFlip'),
+        ],
+        type='PerSensor'),
+    dict(
+        meta_keys=(
+            'img_id',
+            'img_path',
+            'ori_shape',
+            'img_shape',
+            'scale_factor',
+            'flip',
+            'flip_direction',
+            'homography_matrix',
+        ),
+        type='PackDetInputs'),
+]
+work_dir = 'work_dirs/m3fd_mixpl_xsonly_p10_s0'
+
+2026/12/03 19:01:01 - mmengine - INFO - Distributed training is not used, all SyncBatchNorm (SyncBN) layers in the model will be automatically reverted to BatchNormXd layers if they are used.
+2026/12/03 19:01:01 - mmengine - INFO - Hooks will be executed in the following order:
+before_run:
+(VERY_HIGH   ) RuntimeInfoHook                    
+(BELOW_NORMAL) LoggerHook                         
+ -------------------- 
+before_train:
+(VERY_HIGH   ) RuntimeInfoHook                    
+(NORMAL      ) IterTimerHook                      
+(NORMAL      ) MeanTeacherHook                    
+(VERY_LOW    ) CheckpointHook                     
+ -------------------- 
+before_train_epoch:
+(VERY_HIGH   ) RuntimeInfoHook                    
+(NORMAL      ) IterTimerHook                      
+(NORMAL      ) DistSamplerSeedHook                
+ -------------------- 
+before_train_iter:
+(VERY_HIGH   ) RuntimeInfoHook                    
+(NORMAL      ) IterTimerHook                      
+ -------------------- 
+after_train_iter:
+(VERY_HIGH   ) RuntimeInfoHook                    
+(NORMAL      ) IterTimerHook                      
+(NORMAL      ) MeanTeacherHook                    
+(BELOW_NORMAL) LoggerHook                         
+(LOW         ) ParamSchedulerHook                 
+(VERY_LOW    ) CheckpointHook                     
+ -------------------- 
+after_train_epoch:
+(NORMAL      ) IterTimerHook                      
+(LOW         ) ParamSchedulerHook                 
+(VERY_LOW    ) CheckpointHook                     
+ -------------------- 
+before_val:
+(VERY_HIGH   ) RuntimeInfoHook                    
+ -------------------- 
+before_val_epoch:
+(NORMAL      ) IterTimerHook                      
+ -------------------- 
+before_val_iter:
+(NORMAL      ) IterTimerHook                      
+ -------------------- 
+after_val_iter:
+(NORMAL      ) IterTimerHook                      
+(NORMAL      ) DetVisualizationHook               
+(BELOW_NORMAL) LoggerHook                         
+ -------------------- 
+after_val_epoch:
+(VERY_HIGH   ) RuntimeInfoHook                    
+(NORMAL      ) IterTimerHook                      
+(BELOW_NORMAL) LoggerHook                         
+(LOW         ) ParamSchedulerHook                 
+(VERY_LOW    ) CheckpointHook                     
+ -------------------- 
+after_val:
+(VERY_HIGH   ) RuntimeInfoHook                    
+ -------------------- 
+after_train:
+(VERY_HIGH   ) RuntimeInfoHook                    
+(VERY_LOW    ) CheckpointHook                     
+ -------------------- 
+before_test:
+(VERY_HIGH   ) RuntimeInfoHook                    
+ -------------------- 
+before_test_epoch:
+(NORMAL      ) IterTimerHook                      
+ -------------------- 
+before_test_iter:
+(NORMAL      ) IterTimerHook                      
+ -------------------- 
+after_test_iter:
+(NORMAL      ) IterTimerHook                      
+(NORMAL      ) DetVisualizationHook               
+(BELOW_NORMAL) LoggerHook                         
+ -------------------- 
+after_test_epoch:
+(VERY_HIGH   ) RuntimeInfoHook                    
+(NORMAL      ) IterTimerHook                      
+(BELOW_NORMAL) LoggerHook                         
+ -------------------- 
+after_test:
+(VERY_HIGH   ) RuntimeInfoHook                    
+ -------------------- 
+after_run:
+(BELOW_NORMAL) LoggerHook                         
+ -------------------- 
+2026/12/03 19:01:07 - mmengine - INFO - load model from: $ROOT/ckpt/resnet50_msra-5891d200.pth
+2026/12/03 19:01:07 - mmengine - INFO - Loads checkpoint by local backend from path: $ROOT/ckpt/resnet50_msra-5891d200.pth
+2026/12/03 19:01:07 - mmengine - WARNING - The model and loaded state dict do not match exactly
+
+unexpected key in source state_dict: conv1.bias
+
+missing keys in source state_dict: fuse.0.weight, fuse.1.weight, fuse.2.weight, fuse.3.weight
+
+2026/12/03 19:01:08 - mmengine - INFO - load model from: $ROOT/ckpt/resnet50_msra-5891d200.pth
+2026/12/03 19:01:08 - mmengine - INFO - Loads checkpoint by local backend from path: $ROOT/ckpt/resnet50_msra-5891d200.pth
+Name of parameter - Initialization information
+
+student.backbone.conv1.weight - torch.Size([64, 3, 7, 7]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+student.backbone.bn1.weight - torch.Size([64]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+student.backbone.bn1.bias - torch.Size([64]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+student.backbone.layer1.0.conv1.weight - torch.Size([64, 64, 1, 1]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+student.backbone.layer1.0.bn1.weight - torch.Size([64]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+student.backbone.layer1.0.bn1.bias - torch.Size([64]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+student.backbone.layer1.0.conv2.weight - torch.Size([64, 64, 3, 3]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+student.backbone.layer1.0.bn2.weight - torch.Size([64]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+student.backbone.layer1.0.bn2.bias - torch.Size([64]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+student.backbone.layer1.0.conv3.weight - torch.Size([256, 64, 1, 1]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+student.backbone.layer1.0.bn3.weight - torch.Size([256]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+student.backbone.layer1.0.bn3.bias - torch.Size([256]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+student.backbone.layer1.0.downsample.0.weight - torch.Size([256, 64, 1, 1]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+student.backbone.layer1.0.downsample.1.weight - torch.Size([256]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+student.backbone.layer1.0.downsample.1.bias - torch.Size([256]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+student.backbone.layer1.1.conv1.weight - torch.Size([64, 256, 1, 1]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+student.backbone.layer1.1.bn1.weight - torch.Size([64]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+student.backbone.layer1.1.bn1.bias - torch.Size([64]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+student.backbone.layer1.1.conv2.weight - torch.Size([64, 64, 3, 3]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+student.backbone.layer1.1.bn2.weight - torch.Size([64]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+student.backbone.layer1.1.bn2.bias - torch.Size([64]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+student.backbone.layer1.1.conv3.weight - torch.Size([256, 64, 1, 1]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+student.backbone.layer1.1.bn3.weight - torch.Size([256]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+student.backbone.layer1.1.bn3.bias - torch.Size([256]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+student.backbone.layer1.2.conv1.weight - torch.Size([64, 256, 1, 1]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+student.backbone.layer1.2.bn1.weight - torch.Size([64]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+student.backbone.layer1.2.bn1.bias - torch.Size([64]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+student.backbone.layer1.2.conv2.weight - torch.Size([64, 64, 3, 3]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+student.backbone.layer1.2.bn2.weight - torch.Size([64]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+student.backbone.layer1.2.bn2.bias - torch.Size([64]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+student.backbone.layer1.2.conv3.weight - torch.Size([256, 64, 1, 1]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+student.backbone.layer1.2.bn3.weight - torch.Size([256]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+student.backbone.layer1.2.bn3.bias - torch.Size([256]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+student.backbone.layer2.0.conv1.weight - torch.Size([128, 256, 1, 1]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+student.backbone.layer2.0.bn1.weight - torch.Size([128]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+student.backbone.layer2.0.bn1.bias - torch.Size([128]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+student.backbone.layer2.0.conv2.weight - torch.Size([128, 128, 3, 3]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+student.backbone.layer2.0.bn2.weight - torch.Size([128]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+student.backbone.layer2.0.bn2.bias - torch.Size([128]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+student.backbone.layer2.0.conv3.weight - torch.Size([512, 128, 1, 1]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+student.backbone.layer2.0.bn3.weight - torch.Size([512]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+student.backbone.layer2.0.bn3.bias - torch.Size([512]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+student.backbone.layer2.0.downsample.0.weight - torch.Size([512, 256, 1, 1]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+student.backbone.layer2.0.downsample.1.weight - torch.Size([512]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+student.backbone.layer2.0.downsample.1.bias - torch.Size([512]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+student.backbone.layer2.1.conv1.weight - torch.Size([128, 512, 1, 1]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+student.backbone.layer2.1.bn1.weight - torch.Size([128]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+student.backbone.layer2.1.bn1.bias - torch.Size([128]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+student.backbone.layer2.1.conv2.weight - torch.Size([128, 128, 3, 3]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+student.backbone.layer2.1.bn2.weight - torch.Size([128]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+student.backbone.layer2.1.bn2.bias - torch.Size([128]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+student.backbone.layer2.1.conv3.weight - torch.Size([512, 128, 1, 1]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+student.backbone.layer2.1.bn3.weight - torch.Size([512]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+student.backbone.layer2.1.bn3.bias - torch.Size([512]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+student.backbone.layer2.2.conv1.weight - torch.Size([128, 512, 1, 1]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+student.backbone.layer2.2.bn1.weight - torch.Size([128]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+student.backbone.layer2.2.bn1.bias - torch.Size([128]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+student.backbone.layer2.2.conv2.weight - torch.Size([128, 128, 3, 3]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+student.backbone.layer2.2.bn2.weight - torch.Size([128]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+student.backbone.layer2.2.bn2.bias - torch.Size([128]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+student.backbone.layer2.2.conv3.weight - torch.Size([512, 128, 1, 1]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+student.backbone.layer2.2.bn3.weight - torch.Size([512]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+student.backbone.layer2.2.bn3.bias - torch.Size([512]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+student.backbone.layer2.3.conv1.weight - torch.Size([128, 512, 1, 1]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+student.backbone.layer2.3.bn1.weight - torch.Size([128]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+student.backbone.layer2.3.bn1.bias - torch.Size([128]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+student.backbone.layer2.3.conv2.weight - torch.Size([128, 128, 3, 3]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+student.backbone.layer2.3.bn2.weight - torch.Size([128]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+student.backbone.layer2.3.bn2.bias - torch.Size([128]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+student.backbone.layer2.3.conv3.weight - torch.Size([512, 128, 1, 1]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+student.backbone.layer2.3.bn3.weight - torch.Size([512]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+student.backbone.layer2.3.bn3.bias - torch.Size([512]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+student.backbone.layer3.0.conv1.weight - torch.Size([256, 512, 1, 1]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+student.backbone.layer3.0.bn1.weight - torch.Size([256]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+student.backbone.layer3.0.bn1.bias - torch.Size([256]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+student.backbone.layer3.0.conv2.weight - torch.Size([256, 256, 3, 3]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+student.backbone.layer3.0.bn2.weight - torch.Size([256]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+student.backbone.layer3.0.bn2.bias - torch.Size([256]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+student.backbone.layer3.0.conv3.weight - torch.Size([1024, 256, 1, 1]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+student.backbone.layer3.0.bn3.weight - torch.Size([1024]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+student.backbone.layer3.0.bn3.bias - torch.Size([1024]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+student.backbone.layer3.0.downsample.0.weight - torch.Size([1024, 512, 1, 1]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+student.backbone.layer3.0.downsample.1.weight - torch.Size([1024]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+student.backbone.layer3.0.downsample.1.bias - torch.Size([1024]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+student.backbone.layer3.1.conv1.weight - torch.Size([256, 1024, 1, 1]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+student.backbone.layer3.1.bn1.weight - torch.Size([256]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+student.backbone.layer3.1.bn1.bias - torch.Size([256]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+student.backbone.layer3.1.conv2.weight - torch.Size([256, 256, 3, 3]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+student.backbone.layer3.1.bn2.weight - torch.Size([256]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+student.backbone.layer3.1.bn2.bias - torch.Size([256]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+student.backbone.layer3.1.conv3.weight - torch.Size([1024, 256, 1, 1]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+student.backbone.layer3.1.bn3.weight - torch.Size([1024]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+student.backbone.layer3.1.bn3.bias - torch.Size([1024]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+student.backbone.layer3.2.conv1.weight - torch.Size([256, 1024, 1, 1]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+student.backbone.layer3.2.bn1.weight - torch.Size([256]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+student.backbone.layer3.2.bn1.bias - torch.Size([256]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+student.backbone.layer3.2.conv2.weight - torch.Size([256, 256, 3, 3]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+student.backbone.layer3.2.bn2.weight - torch.Size([256]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+student.backbone.layer3.2.bn2.bias - torch.Size([256]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+student.backbone.layer3.2.conv3.weight - torch.Size([1024, 256, 1, 1]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+student.backbone.layer3.2.bn3.weight - torch.Size([1024]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+student.backbone.layer3.2.bn3.bias - torch.Size([1024]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+student.backbone.layer3.3.conv1.weight - torch.Size([256, 1024, 1, 1]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+student.backbone.layer3.3.bn1.weight - torch.Size([256]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+student.backbone.layer3.3.bn1.bias - torch.Size([256]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+student.backbone.layer3.3.conv2.weight - torch.Size([256, 256, 3, 3]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+student.backbone.layer3.3.bn2.weight - torch.Size([256]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+student.backbone.layer3.3.bn2.bias - torch.Size([256]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+student.backbone.layer3.3.conv3.weight - torch.Size([1024, 256, 1, 1]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+student.backbone.layer3.3.bn3.weight - torch.Size([1024]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+student.backbone.layer3.3.bn3.bias - torch.Size([1024]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+student.backbone.layer3.4.conv1.weight - torch.Size([256, 1024, 1, 1]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+student.backbone.layer3.4.bn1.weight - torch.Size([256]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+student.backbone.layer3.4.bn1.bias - torch.Size([256]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+student.backbone.layer3.4.conv2.weight - torch.Size([256, 256, 3, 3]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+student.backbone.layer3.4.bn2.weight - torch.Size([256]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+student.backbone.layer3.4.bn2.bias - torch.Size([256]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+student.backbone.layer3.4.conv3.weight - torch.Size([1024, 256, 1, 1]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+student.backbone.layer3.4.bn3.weight - torch.Size([1024]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+student.backbone.layer3.4.bn3.bias - torch.Size([1024]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+student.backbone.layer3.5.conv1.weight - torch.Size([256, 1024, 1, 1]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+student.backbone.layer3.5.bn1.weight - torch.Size([256]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+student.backbone.layer3.5.bn1.bias - torch.Size([256]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+student.backbone.layer3.5.conv2.weight - torch.Size([256, 256, 3, 3]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+student.backbone.layer3.5.bn2.weight - torch.Size([256]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+student.backbone.layer3.5.bn2.bias - torch.Size([256]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+student.backbone.layer3.5.conv3.weight - torch.Size([1024, 256, 1, 1]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+student.backbone.layer3.5.bn3.weight - torch.Size([1024]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+student.backbone.layer3.5.bn3.bias - torch.Size([1024]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+student.backbone.layer4.0.conv1.weight - torch.Size([512, 1024, 1, 1]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+student.backbone.layer4.0.bn1.weight - torch.Size([512]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+student.backbone.layer4.0.bn1.bias - torch.Size([512]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+student.backbone.layer4.0.conv2.weight - torch.Size([512, 512, 3, 3]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+student.backbone.layer4.0.bn2.weight - torch.Size([512]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+student.backbone.layer4.0.bn2.bias - torch.Size([512]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+student.backbone.layer4.0.conv3.weight - torch.Size([2048, 512, 1, 1]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+student.backbone.layer4.0.bn3.weight - torch.Size([2048]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+student.backbone.layer4.0.bn3.bias - torch.Size([2048]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+student.backbone.layer4.0.downsample.0.weight - torch.Size([2048, 1024, 1, 1]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+student.backbone.layer4.0.downsample.1.weight - torch.Size([2048]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+student.backbone.layer4.0.downsample.1.bias - torch.Size([2048]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+student.backbone.layer4.1.conv1.weight - torch.Size([512, 2048, 1, 1]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+student.backbone.layer4.1.bn1.weight - torch.Size([512]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+student.backbone.layer4.1.bn1.bias - torch.Size([512]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+student.backbone.layer4.1.conv2.weight - torch.Size([512, 512, 3, 3]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+student.backbone.layer4.1.bn2.weight - torch.Size([512]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+student.backbone.layer4.1.bn2.bias - torch.Size([512]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+student.backbone.layer4.1.conv3.weight - torch.Size([2048, 512, 1, 1]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+student.backbone.layer4.1.bn3.weight - torch.Size([2048]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+student.backbone.layer4.1.bn3.bias - torch.Size([2048]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+student.backbone.layer4.2.conv1.weight - torch.Size([512, 2048, 1, 1]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+student.backbone.layer4.2.bn1.weight - torch.Size([512]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+student.backbone.layer4.2.bn1.bias - torch.Size([512]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+student.backbone.layer4.2.conv2.weight - torch.Size([512, 512, 3, 3]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+student.backbone.layer4.2.bn2.weight - torch.Size([512]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+student.backbone.layer4.2.bn2.bias - torch.Size([512]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+student.backbone.layer4.2.conv3.weight - torch.Size([2048, 512, 1, 1]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+student.backbone.layer4.2.bn3.weight - torch.Size([2048]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+student.backbone.layer4.2.bn3.bias - torch.Size([2048]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+student.backbone.fuse.0.weight - torch.Size([256, 512, 1, 1]): 
+The value is the same before and after calling `init_weights` of MSMixPL  
+
+student.backbone.fuse.1.weight - torch.Size([512, 1024, 1, 1]): 
+The value is the same before and after calling `init_weights` of MSMixPL  
+
+student.backbone.fuse.2.weight - torch.Size([1024, 2048, 1, 1]): 
+The value is the same before and after calling `init_weights` of MSMixPL  
+
+student.backbone.fuse.3.weight - torch.Size([2048, 4096, 1, 1]): 
+The value is the same before and after calling `init_weights` of MSMixPL  
+
+student.neck.lateral_convs.0.conv.weight - torch.Size([256, 256, 1, 1]): 
+XavierInit: gain=1, distribution=uniform, bias=0 
+
+student.neck.lateral_convs.0.conv.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of MSMixPL  
+
+student.neck.lateral_convs.1.conv.weight - torch.Size([256, 512, 1, 1]): 
+XavierInit: gain=1, distribution=uniform, bias=0 
+
+student.neck.lateral_convs.1.conv.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of MSMixPL  
+
+student.neck.lateral_convs.2.conv.weight - torch.Size([256, 1024, 1, 1]): 
+XavierInit: gain=1, distribution=uniform, bias=0 
+
+student.neck.lateral_convs.2.conv.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of MSMixPL  
+
+student.neck.lateral_convs.3.conv.weight - torch.Size([256, 2048, 1, 1]): 
+XavierInit: gain=1, distribution=uniform, bias=0 
+
+student.neck.lateral_convs.3.conv.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of MSMixPL  
+
+student.neck.fpn_convs.0.conv.weight - torch.Size([256, 256, 3, 3]): 
+XavierInit: gain=1, distribution=uniform, bias=0 
+
+student.neck.fpn_convs.0.conv.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of MSMixPL  
+
+student.neck.fpn_convs.1.conv.weight - torch.Size([256, 256, 3, 3]): 
+XavierInit: gain=1, distribution=uniform, bias=0 
+
+student.neck.fpn_convs.1.conv.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of MSMixPL  
+
+student.neck.fpn_convs.2.conv.weight - torch.Size([256, 256, 3, 3]): 
+XavierInit: gain=1, distribution=uniform, bias=0 
+
+student.neck.fpn_convs.2.conv.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of MSMixPL  
+
+student.neck.fpn_convs.3.conv.weight - torch.Size([256, 256, 3, 3]): 
+XavierInit: gain=1, distribution=uniform, bias=0 
+
+student.neck.fpn_convs.3.conv.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of MSMixPL  
+
+student.rpn_head.rpn_conv.weight - torch.Size([256, 256, 3, 3]): 
+NormalInit: mean=0, std=0.01, bias=0 
+
+student.rpn_head.rpn_conv.bias - torch.Size([256]): 
+NormalInit: mean=0, std=0.01, bias=0 
+
+student.rpn_head.rpn_cls.weight - torch.Size([3, 256, 1, 1]): 
+NormalInit: mean=0, std=0.01, bias=0 
+
+student.rpn_head.rpn_cls.bias - torch.Size([3]): 
+NormalInit: mean=0, std=0.01, bias=0 
+
+student.rpn_head.rpn_reg.weight - torch.Size([12, 256, 1, 1]): 
+NormalInit: mean=0, std=0.01, bias=0 
+
+student.rpn_head.rpn_reg.bias - torch.Size([12]): 
+NormalInit: mean=0, std=0.01, bias=0 
+
+student.roi_head.bbox_head.fc_cls.weight - torch.Size([7, 1024]): 
+NormalInit: mean=0, std=0.01, bias=0 
+
+student.roi_head.bbox_head.fc_cls.bias - torch.Size([7]): 
+NormalInit: mean=0, std=0.01, bias=0 
+
+student.roi_head.bbox_head.fc_reg.weight - torch.Size([24, 1024]): 
+NormalInit: mean=0, std=0.001, bias=0 
+
+student.roi_head.bbox_head.fc_reg.bias - torch.Size([24]): 
+NormalInit: mean=0, std=0.001, bias=0 
+
+student.roi_head.bbox_head.shared_fcs.0.weight - torch.Size([1024, 12544]): 
+XavierInit: gain=1, distribution=uniform, bias=0 
+
+student.roi_head.bbox_head.shared_fcs.0.bias - torch.Size([1024]): 
+XavierInit: gain=1, distribution=uniform, bias=0 
+
+student.roi_head.bbox_head.shared_fcs.1.weight - torch.Size([1024, 1024]): 
+XavierInit: gain=1, distribution=uniform, bias=0 
+
+student.roi_head.bbox_head.shared_fcs.1.bias - torch.Size([1024]): 
+XavierInit: gain=1, distribution=uniform, bias=0 
+
+student.xs_head.0.weight - torch.Size([512, 2048, 1, 1]): 
+The value is the same before and after calling `init_weights` of MSMixPL  
+
+student.xs_head.1.weight - torch.Size([512]): 
+The value is the same before and after calling `init_weights` of MSMixPL  
+
+student.xs_head.1.bias - torch.Size([512]): 
+The value is the same before and after calling `init_weights` of MSMixPL  
+
+student.xs_head.3.weight - torch.Size([128, 512, 1, 1]): 
+The value is the same before and after calling `init_weights` of MSMixPL  
+
+student.xs_head.3.bias - torch.Size([128]): 
+The value is the same before and after calling `init_weights` of MSMixPL  
+
+student.xs_pred.0.weight - torch.Size([512, 128, 1, 1]): 
+The value is the same before and after calling `init_weights` of MSMixPL  
+
+student.xs_pred.1.weight - torch.Size([512]): 
+The value is the same before and after calling `init_weights` of MSMixPL  
+
+student.xs_pred.1.bias - torch.Size([512]): 
+The value is the same before and after calling `init_weights` of MSMixPL  
+
+student.xs_pred.3.weight - torch.Size([128, 512, 1, 1]): 
+The value is the same before and after calling `init_weights` of MSMixPL  
+
+student.xs_pred.3.bias - torch.Size([128]): 
+The value is the same before and after calling `init_weights` of MSMixPL  
+
+teacher.backbone.conv1.weight - torch.Size([64, 3, 7, 7]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+teacher.backbone.bn1.weight - torch.Size([64]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+teacher.backbone.bn1.bias - torch.Size([64]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+teacher.backbone.layer1.0.conv1.weight - torch.Size([64, 64, 1, 1]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+teacher.backbone.layer1.0.bn1.weight - torch.Size([64]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+teacher.backbone.layer1.0.bn1.bias - torch.Size([64]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+teacher.backbone.layer1.0.conv2.weight - torch.Size([64, 64, 3, 3]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+teacher.backbone.layer1.0.bn2.weight - torch.Size([64]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+teacher.backbone.layer1.0.bn2.bias - torch.Size([64]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+teacher.backbone.layer1.0.conv3.weight - torch.Size([256, 64, 1, 1]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+teacher.backbone.layer1.0.bn3.weight - torch.Size([256]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+teacher.backbone.layer1.0.bn3.bias - torch.Size([256]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+teacher.backbone.layer1.0.downsample.0.weight - torch.Size([256, 64, 1, 1]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+teacher.backbone.layer1.0.downsample.1.weight - torch.Size([256]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+teacher.backbone.layer1.0.downsample.1.bias - torch.Size([256]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+teacher.backbone.layer1.1.conv1.weight - torch.Size([64, 256, 1, 1]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+teacher.backbone.layer1.1.bn1.weight - torch.Size([64]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+teacher.backbone.layer1.1.bn1.bias - torch.Size([64]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+teacher.backbone.layer1.1.conv2.weight - torch.Size([64, 64, 3, 3]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+teacher.backbone.layer1.1.bn2.weight - torch.Size([64]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+teacher.backbone.layer1.1.bn2.bias - torch.Size([64]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+teacher.backbone.layer1.1.conv3.weight - torch.Size([256, 64, 1, 1]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+teacher.backbone.layer1.1.bn3.weight - torch.Size([256]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+teacher.backbone.layer1.1.bn3.bias - torch.Size([256]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+teacher.backbone.layer1.2.conv1.weight - torch.Size([64, 256, 1, 1]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+teacher.backbone.layer1.2.bn1.weight - torch.Size([64]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+teacher.backbone.layer1.2.bn1.bias - torch.Size([64]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+teacher.backbone.layer1.2.conv2.weight - torch.Size([64, 64, 3, 3]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+teacher.backbone.layer1.2.bn2.weight - torch.Size([64]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+teacher.backbone.layer1.2.bn2.bias - torch.Size([64]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+teacher.backbone.layer1.2.conv3.weight - torch.Size([256, 64, 1, 1]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+teacher.backbone.layer1.2.bn3.weight - torch.Size([256]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+teacher.backbone.layer1.2.bn3.bias - torch.Size([256]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+teacher.backbone.layer2.0.conv1.weight - torch.Size([128, 256, 1, 1]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+teacher.backbone.layer2.0.bn1.weight - torch.Size([128]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+teacher.backbone.layer2.0.bn1.bias - torch.Size([128]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+teacher.backbone.layer2.0.conv2.weight - torch.Size([128, 128, 3, 3]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+teacher.backbone.layer2.0.bn2.weight - torch.Size([128]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+teacher.backbone.layer2.0.bn2.bias - torch.Size([128]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+teacher.backbone.layer2.0.conv3.weight - torch.Size([512, 128, 1, 1]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+teacher.backbone.layer2.0.bn3.weight - torch.Size([512]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+teacher.backbone.layer2.0.bn3.bias - torch.Size([512]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+teacher.backbone.layer2.0.downsample.0.weight - torch.Size([512, 256, 1, 1]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+teacher.backbone.layer2.0.downsample.1.weight - torch.Size([512]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+teacher.backbone.layer2.0.downsample.1.bias - torch.Size([512]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+teacher.backbone.layer2.1.conv1.weight - torch.Size([128, 512, 1, 1]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+teacher.backbone.layer2.1.bn1.weight - torch.Size([128]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+teacher.backbone.layer2.1.bn1.bias - torch.Size([128]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+teacher.backbone.layer2.1.conv2.weight - torch.Size([128, 128, 3, 3]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+teacher.backbone.layer2.1.bn2.weight - torch.Size([128]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+teacher.backbone.layer2.1.bn2.bias - torch.Size([128]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+teacher.backbone.layer2.1.conv3.weight - torch.Size([512, 128, 1, 1]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+teacher.backbone.layer2.1.bn3.weight - torch.Size([512]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+teacher.backbone.layer2.1.bn3.bias - torch.Size([512]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+teacher.backbone.layer2.2.conv1.weight - torch.Size([128, 512, 1, 1]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+teacher.backbone.layer2.2.bn1.weight - torch.Size([128]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+teacher.backbone.layer2.2.bn1.bias - torch.Size([128]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+teacher.backbone.layer2.2.conv2.weight - torch.Size([128, 128, 3, 3]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+teacher.backbone.layer2.2.bn2.weight - torch.Size([128]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+teacher.backbone.layer2.2.bn2.bias - torch.Size([128]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+teacher.backbone.layer2.2.conv3.weight - torch.Size([512, 128, 1, 1]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+teacher.backbone.layer2.2.bn3.weight - torch.Size([512]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+teacher.backbone.layer2.2.bn3.bias - torch.Size([512]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+teacher.backbone.layer2.3.conv1.weight - torch.Size([128, 512, 1, 1]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+teacher.backbone.layer2.3.bn1.weight - torch.Size([128]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+teacher.backbone.layer2.3.bn1.bias - torch.Size([128]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+teacher.backbone.layer2.3.conv2.weight - torch.Size([128, 128, 3, 3]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+teacher.backbone.layer2.3.bn2.weight - torch.Size([128]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+teacher.backbone.layer2.3.bn2.bias - torch.Size([128]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+teacher.backbone.layer2.3.conv3.weight - torch.Size([512, 128, 1, 1]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+teacher.backbone.layer2.3.bn3.weight - torch.Size([512]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+teacher.backbone.layer2.3.bn3.bias - torch.Size([512]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+teacher.backbone.layer3.0.conv1.weight - torch.Size([256, 512, 1, 1]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+teacher.backbone.layer3.0.bn1.weight - torch.Size([256]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+teacher.backbone.layer3.0.bn1.bias - torch.Size([256]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+teacher.backbone.layer3.0.conv2.weight - torch.Size([256, 256, 3, 3]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+teacher.backbone.layer3.0.bn2.weight - torch.Size([256]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+teacher.backbone.layer3.0.bn2.bias - torch.Size([256]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+teacher.backbone.layer3.0.conv3.weight - torch.Size([1024, 256, 1, 1]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+teacher.backbone.layer3.0.bn3.weight - torch.Size([1024]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+teacher.backbone.layer3.0.bn3.bias - torch.Size([1024]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+teacher.backbone.layer3.0.downsample.0.weight - torch.Size([1024, 512, 1, 1]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+teacher.backbone.layer3.0.downsample.1.weight - torch.Size([1024]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+teacher.backbone.layer3.0.downsample.1.bias - torch.Size([1024]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+teacher.backbone.layer3.1.conv1.weight - torch.Size([256, 1024, 1, 1]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+teacher.backbone.layer3.1.bn1.weight - torch.Size([256]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+teacher.backbone.layer3.1.bn1.bias - torch.Size([256]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+teacher.backbone.layer3.1.conv2.weight - torch.Size([256, 256, 3, 3]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+teacher.backbone.layer3.1.bn2.weight - torch.Size([256]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+teacher.backbone.layer3.1.bn2.bias - torch.Size([256]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+teacher.backbone.layer3.1.conv3.weight - torch.Size([1024, 256, 1, 1]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+teacher.backbone.layer3.1.bn3.weight - torch.Size([1024]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+teacher.backbone.layer3.1.bn3.bias - torch.Size([1024]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+teacher.backbone.layer3.2.conv1.weight - torch.Size([256, 1024, 1, 1]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+teacher.backbone.layer3.2.bn1.weight - torch.Size([256]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+teacher.backbone.layer3.2.bn1.bias - torch.Size([256]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+teacher.backbone.layer3.2.conv2.weight - torch.Size([256, 256, 3, 3]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+teacher.backbone.layer3.2.bn2.weight - torch.Size([256]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+teacher.backbone.layer3.2.bn2.bias - torch.Size([256]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+teacher.backbone.layer3.2.conv3.weight - torch.Size([1024, 256, 1, 1]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+teacher.backbone.layer3.2.bn3.weight - torch.Size([1024]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+teacher.backbone.layer3.2.bn3.bias - torch.Size([1024]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+teacher.backbone.layer3.3.conv1.weight - torch.Size([256, 1024, 1, 1]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+teacher.backbone.layer3.3.bn1.weight - torch.Size([256]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+teacher.backbone.layer3.3.bn1.bias - torch.Size([256]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+teacher.backbone.layer3.3.conv2.weight - torch.Size([256, 256, 3, 3]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+teacher.backbone.layer3.3.bn2.weight - torch.Size([256]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+teacher.backbone.layer3.3.bn2.bias - torch.Size([256]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+teacher.backbone.layer3.3.conv3.weight - torch.Size([1024, 256, 1, 1]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+teacher.backbone.layer3.3.bn3.weight - torch.Size([1024]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+teacher.backbone.layer3.3.bn3.bias - torch.Size([1024]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+teacher.backbone.layer3.4.conv1.weight - torch.Size([256, 1024, 1, 1]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+teacher.backbone.layer3.4.bn1.weight - torch.Size([256]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+teacher.backbone.layer3.4.bn1.bias - torch.Size([256]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+teacher.backbone.layer3.4.conv2.weight - torch.Size([256, 256, 3, 3]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+teacher.backbone.layer3.4.bn2.weight - torch.Size([256]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+teacher.backbone.layer3.4.bn2.bias - torch.Size([256]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+teacher.backbone.layer3.4.conv3.weight - torch.Size([1024, 256, 1, 1]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+teacher.backbone.layer3.4.bn3.weight - torch.Size([1024]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+teacher.backbone.layer3.4.bn3.bias - torch.Size([1024]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+teacher.backbone.layer3.5.conv1.weight - torch.Size([256, 1024, 1, 1]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+teacher.backbone.layer3.5.bn1.weight - torch.Size([256]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+teacher.backbone.layer3.5.bn1.bias - torch.Size([256]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+teacher.backbone.layer3.5.conv2.weight - torch.Size([256, 256, 3, 3]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+teacher.backbone.layer3.5.bn2.weight - torch.Size([256]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+teacher.backbone.layer3.5.bn2.bias - torch.Size([256]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+teacher.backbone.layer3.5.conv3.weight - torch.Size([1024, 256, 1, 1]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+teacher.backbone.layer3.5.bn3.weight - torch.Size([1024]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+teacher.backbone.layer3.5.bn3.bias - torch.Size([1024]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+teacher.backbone.layer4.0.conv1.weight - torch.Size([512, 1024, 1, 1]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+teacher.backbone.layer4.0.bn1.weight - torch.Size([512]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+teacher.backbone.layer4.0.bn1.bias - torch.Size([512]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+teacher.backbone.layer4.0.conv2.weight - torch.Size([512, 512, 3, 3]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+teacher.backbone.layer4.0.bn2.weight - torch.Size([512]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+teacher.backbone.layer4.0.bn2.bias - torch.Size([512]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+teacher.backbone.layer4.0.conv3.weight - torch.Size([2048, 512, 1, 1]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+teacher.backbone.layer4.0.bn3.weight - torch.Size([2048]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+teacher.backbone.layer4.0.bn3.bias - torch.Size([2048]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+teacher.backbone.layer4.0.downsample.0.weight - torch.Size([2048, 1024, 1, 1]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+teacher.backbone.layer4.0.downsample.1.weight - torch.Size([2048]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+teacher.backbone.layer4.0.downsample.1.bias - torch.Size([2048]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+teacher.backbone.layer4.1.conv1.weight - torch.Size([512, 2048, 1, 1]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+teacher.backbone.layer4.1.bn1.weight - torch.Size([512]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+teacher.backbone.layer4.1.bn1.bias - torch.Size([512]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+teacher.backbone.layer4.1.conv2.weight - torch.Size([512, 512, 3, 3]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+teacher.backbone.layer4.1.bn2.weight - torch.Size([512]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+teacher.backbone.layer4.1.bn2.bias - torch.Size([512]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+teacher.backbone.layer4.1.conv3.weight - torch.Size([2048, 512, 1, 1]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+teacher.backbone.layer4.1.bn3.weight - torch.Size([2048]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+teacher.backbone.layer4.1.bn3.bias - torch.Size([2048]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+teacher.backbone.layer4.2.conv1.weight - torch.Size([512, 2048, 1, 1]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+teacher.backbone.layer4.2.bn1.weight - torch.Size([512]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+teacher.backbone.layer4.2.bn1.bias - torch.Size([512]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+teacher.backbone.layer4.2.conv2.weight - torch.Size([512, 512, 3, 3]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+teacher.backbone.layer4.2.bn2.weight - torch.Size([512]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+teacher.backbone.layer4.2.bn2.bias - torch.Size([512]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+teacher.backbone.layer4.2.conv3.weight - torch.Size([2048, 512, 1, 1]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+teacher.backbone.layer4.2.bn3.weight - torch.Size([2048]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+teacher.backbone.layer4.2.bn3.bias - torch.Size([2048]): 
+PretrainedInit: load from $ROOT/ckpt/resnet50_msra-5891d200.pth 
+
+teacher.backbone.fuse.0.weight - torch.Size([256, 512, 1, 1]): 
+The value is the same before and after calling `init_weights` of MSMixPL  
+
+teacher.backbone.fuse.1.weight - torch.Size([512, 1024, 1, 1]): 
+The value is the same before and after calling `init_weights` of MSMixPL  
+
+teacher.backbone.fuse.2.weight - torch.Size([1024, 2048, 1, 1]): 
+The value is the same before and after calling `init_weights` of MSMixPL  
+
+teacher.backbone.fuse.3.weight - torch.Size([2048, 4096, 1, 1]): 
+The value is the same before and after calling `init_weights` of MSMixPL  
+
+teacher.neck.lateral_convs.0.conv.weight - torch.Size([256, 256, 1, 1]): 
+XavierInit: gain=1, distribution=uniform, bias=0 
+
+teacher.neck.lateral_convs.0.conv.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of MSMixPL  
+
+teacher.neck.lateral_convs.1.conv.weight - torch.Size([256, 512, 1, 1]): 
+XavierInit: gain=1, distribution=uniform, bias=0 
+
+teacher.neck.lateral_convs.1.conv.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of MSMixPL  
+
+teacher.neck.lateral_convs.2.conv.weight - torch.Size([256, 1024, 1, 1]): 
+XavierInit: gain=1, distribution=uniform, bias=0 
+
+teacher.neck.lateral_convs.2.conv.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of MSMixPL  
+
+teacher.neck.lateral_convs.3.conv.weight - torch.Size([256, 2048, 1, 1]): 
+XavierInit: gain=1, distribution=uniform, bias=0 
+
+teacher.neck.lateral_convs.3.conv.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of MSMixPL  
+
+teacher.neck.fpn_convs.0.conv.weight - torch.Size([256, 256, 3, 3]): 
+XavierInit: gain=1, distribution=uniform, bias=0 
+
+teacher.neck.fpn_convs.0.conv.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of MSMixPL  
+
+teacher.neck.fpn_convs.1.conv.weight - torch.Size([256, 256, 3, 3]): 
+XavierInit: gain=1, distribution=uniform, bias=0 
+
+teacher.neck.fpn_convs.1.conv.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of MSMixPL  
+
+teacher.neck.fpn_convs.2.conv.weight - torch.Size([256, 256, 3, 3]): 
+XavierInit: gain=1, distribution=uniform, bias=0 
+
+teacher.neck.fpn_convs.2.conv.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of MSMixPL  
+
+teacher.neck.fpn_convs.3.conv.weight - torch.Size([256, 256, 3, 3]): 
+XavierInit: gain=1, distribution=uniform, bias=0 
+
+teacher.neck.fpn_convs.3.conv.bias - torch.Size([256]): 
+The value is the same before and after calling `init_weights` of MSMixPL  
+
+teacher.rpn_head.rpn_conv.weight - torch.Size([256, 256, 3, 3]): 
+NormalInit: mean=0, std=0.01, bias=0 
+
+teacher.rpn_head.rpn_conv.bias - torch.Size([256]): 
+NormalInit: mean=0, std=0.01, bias=0 
+
+teacher.rpn_head.rpn_cls.weight - torch.Size([3, 256, 1, 1]): 
+NormalInit: mean=0, std=0.01, bias=0 
+
+teacher.rpn_head.rpn_cls.bias - torch.Size([3]): 
+NormalInit: mean=0, std=0.01, bias=0 
+
+teacher.rpn_head.rpn_reg.weight - torch.Size([12, 256, 1, 1]): 
+NormalInit: mean=0, std=0.01, bias=0 
+
+teacher.rpn_head.rpn_reg.bias - torch.Size([12]): 
+NormalInit: mean=0, std=0.01, bias=0 
+
+teacher.roi_head.bbox_head.fc_cls.weight - torch.Size([7, 1024]): 
+NormalInit: mean=0, std=0.01, bias=0 
+
+teacher.roi_head.bbox_head.fc_cls.bias - torch.Size([7]): 
+NormalInit: mean=0, std=0.01, bias=0 
+
+teacher.roi_head.bbox_head.fc_reg.weight - torch.Size([24, 1024]): 
+NormalInit: mean=0, std=0.001, bias=0 
+
+teacher.roi_head.bbox_head.fc_reg.bias - torch.Size([24]): 
+NormalInit: mean=0, std=0.001, bias=0 
+
+teacher.roi_head.bbox_head.shared_fcs.0.weight - torch.Size([1024, 12544]): 
+XavierInit: gain=1, distribution=uniform, bias=0 
+
+teacher.roi_head.bbox_head.shared_fcs.0.bias - torch.Size([1024]): 
+XavierInit: gain=1, distribution=uniform, bias=0 
+
+teacher.roi_head.bbox_head.shared_fcs.1.weight - torch.Size([1024, 1024]): 
+XavierInit: gain=1, distribution=uniform, bias=0 
+
+teacher.roi_head.bbox_head.shared_fcs.1.bias - torch.Size([1024]): 
+XavierInit: gain=1, distribution=uniform, bias=0 
+
+teacher.xs_head.0.weight - torch.Size([512, 2048, 1, 1]): 
+The value is the same before and after calling `init_weights` of MSMixPL  
+
+teacher.xs_head.1.weight - torch.Size([512]): 
+The value is the same before and after calling `init_weights` of MSMixPL  
+
+teacher.xs_head.1.bias - torch.Size([512]): 
+The value is the same before and after calling `init_weights` of MSMixPL  
+
+teacher.xs_head.3.weight - torch.Size([128, 512, 1, 1]): 
+The value is the same before and after calling `init_weights` of MSMixPL  
+
+teacher.xs_head.3.bias - torch.Size([128]): 
+The value is the same before and after calling `init_weights` of MSMixPL  
+
+teacher.xs_pred.0.weight - torch.Size([512, 128, 1, 1]): 
+The value is the same before and after calling `init_weights` of MSMixPL  
+
+teacher.xs_pred.1.weight - torch.Size([512]): 
+The value is the same before and after calling `init_weights` of MSMixPL  
+
+teacher.xs_pred.1.bias - torch.Size([512]): 
+The value is the same before and after calling `init_weights` of MSMixPL  
+
+teacher.xs_pred.3.weight - torch.Size([128, 512, 1, 1]): 
+The value is the same before and after calling `init_weights` of MSMixPL  
+
+teacher.xs_pred.3.bias - torch.Size([128]): 
+The value is the same before and after calling `init_weights` of MSMixPL  
+2026/12/03 19:01:08 - mmengine - INFO - Auto resumed from the latest checkpoint None.
+2026/12/03 19:01:09 - mmengine - WARNING - "FileClient" will be deprecated in future. Please use io functions in https://mmengine.readthedocs.io/en/latest/api/fileio.html#file-io
+2026/12/03 19:01:09 - mmengine - WARNING - "HardDiskBackend" is the alias of "LocalBackend" and the former will be deprecated in future.
+2026/12/03 19:01:09 - mmengine - INFO - Checkpoints will be saved to $ROOT/MixPL-main/work_dirs/m3fd_mixpl_xsonly_p10_s0.
+2026/12/03 19:02:26 - mmengine - INFO - Iter(train) [   50/20000]  lr: 9.9098e-04  eta: 8:34:29  time: 1.5473  data_time: 0.0204  memory: 25864  grad_norm: 12.9296  loss: 1.0793  sup_loss_rpn_cls: 0.4585  sup_loss_rpn_bbox: 0.0789  sup_loss_cls: 0.4930  sup_acc: 98.2422  sup_loss_bbox: 0.0375  mixup_unsup_loss_rpn_cls: 0.0000  mixup_unsup_loss_rpn_bbox: 0.0000  mixup_unsup_loss_cls: 0.0000  mixup_unsup_acc: 100.0000  mixup_unsup_loss_bbox: 0.0000  loss_xs: 0.0114  xs_std: 0.3473  mosaic_unsup_loss_rpn_cls: 0.0000  mosaic_unsup_loss_rpn_bbox: 0.0000  mosaic_unsup_loss_cls: 0.0000  mosaic_unsup_acc: 100.0000  mosaic_unsup_loss_bbox: 0.0000
+2026/12/03 19:03:24 - mmengine - INFO - Iter(train) [  100/20000]  lr: 1.9920e-03  eta: 7:28:32  time: 1.1574  data_time: 0.0213  memory: 25850  grad_norm: 3.9526  loss: 0.5973  sup_loss_rpn_cls: 0.1562  sup_loss_rpn_bbox: 0.0672  sup_loss_cls: 0.2087  sup_acc: 94.3359  sup_loss_bbox: 0.1469  mixup_unsup_loss_rpn_cls: 0.0000  mixup_unsup_loss_rpn_bbox: 0.0000  mixup_unsup_loss_cls: 0.0000  mixup_unsup_acc: 100.0000  mixup_unsup_loss_bbox: 0.0000  loss_xs: 0.0184  xs_std: 0.3352  mosaic_unsup_loss_rpn_cls: 0.0000  mosaic_unsup_loss_rpn_bbox: 0.0000  mosaic_unsup_loss_cls: 0.0000  mosaic_unsup_acc: 100.0000  mosaic_unsup_loss_bbox: 0.0000
+2026/12/03 19:04:23 - mmengine - INFO - Iter(train) [  150/20000]  lr: 2.9930e-03  eta: 7:08:15  time: 1.1787  data_time: 0.0195  memory: 25773  grad_norm: 4.5680  loss: 0.6282  sup_loss_rpn_cls: 0.1068  sup_loss_rpn_bbox: 0.0672  sup_loss_cls: 0.2130  sup_acc: 96.2891  sup_loss_bbox: 0.2127  mixup_unsup_loss_rpn_cls: 0.0000  mixup_unsup_loss_rpn_bbox: 0.0000  mixup_unsup_loss_cls: 0.0000  mixup_unsup_acc: 99.8535  mixup_unsup_loss_bbox: 0.0000  loss_xs: 0.0285  xs_std: 0.3414  mosaic_unsup_loss_rpn_cls: 0.0000  mosaic_unsup_loss_rpn_bbox: 0.0000  mosaic_unsup_loss_cls: 0.0000  mosaic_unsup_acc: 99.0234  mosaic_unsup_loss_bbox: 0.0000
+2026/12/03 19:05:22 - mmengine - INFO - Iter(train) [  200/20000]  lr: 3.9940e-03  eta: 6:57:34  time: 1.1780  data_time: 0.0202  memory: 26229  grad_norm: 4.9864  loss: 0.6695  sup_loss_rpn_cls: 0.0889  sup_loss_rpn_bbox: 0.0566  sup_loss_cls: 0.2384  sup_acc: 94.1406  sup_loss_bbox: 0.2440  mixup_unsup_loss_rpn_cls: 0.0000  mixup_unsup_loss_rpn_bbox: 0.0000  mixup_unsup_loss_cls: 0.0000  mixup_unsup_acc: 99.0967  mixup_unsup_loss_bbox: 0.0000  loss_xs: 0.0417  xs_std: 0.3472  mosaic_unsup_loss_rpn_cls: 0.0000  mosaic_unsup_loss_rpn_bbox: 0.0000  mosaic_unsup_loss_cls: 0.0000  mosaic_unsup_acc: 93.5547  mosaic_unsup_loss_bbox: 0.0000
+2026/12/03 19:06:20 - mmengine - INFO - Iter(train) [  250/20000]  lr: 4.9950e-03  eta: 6:50:32  time: 1.1745  data_time: 0.0200  memory: 26259  grad_norm: 5.2150  loss: 0.8191  sup_loss_rpn_cls: 0.0876  sup_loss_rpn_bbox: 0.0681  sup_loss_cls: 0.2850  sup_acc: 86.6211  sup_loss_bbox: 0.3068  mixup_unsup_loss_rpn_cls: 0.0000  mixup_unsup_loss_rpn_bbox: 0.0000  mixup_unsup_loss_cls: 0.0000  mixup_unsup_acc: 99.6582  mixup_unsup_loss_bbox: 0.0000  loss_xs: 0.0572  xs_std: 0.3542  mosaic_unsup_loss_rpn_cls: 0.0027  mosaic_unsup_loss_rpn_bbox: 0.0004  mosaic_unsup_loss_cls: 0.0092  mosaic_unsup_acc: 99.0234  mosaic_unsup_loss_bbox: 0.0021
+2026/12/03 19:07:02 - mmengine - INFO - Exp name: msmixpl_faster-rcnn_m3fd_20261203_190049
+2026/12/03 19:07:20 - mmengine - INFO - Iter(train) [  300/20000]  lr: 5.9960e-03  eta: 6:46:21  time: 1.1899  data_time: 0.0196  memory: 25860  grad_norm: 5.6464  loss: 0.9601  sup_loss_rpn_cls: 0.0827  sup_loss_rpn_bbox: 0.0743  sup_loss_cls: 0.2949  sup_acc: 95.7031  sup_loss_bbox: 0.3284  mixup_unsup_loss_rpn_cls: 0.0000  mixup_unsup_loss_rpn_bbox: 0.0000  mixup_unsup_loss_cls: 0.0000  mixup_unsup_acc: 99.2920  mixup_unsup_loss_bbox: 0.0000  loss_xs: 0.0725  xs_std: 0.3518  mosaic_unsup_loss_rpn_cls: 0.0160  mosaic_unsup_loss_rpn_bbox: 0.0047  mosaic_unsup_loss_cls: 0.0518  mosaic_unsup_acc: 98.0469  mosaic_unsup_loss_bbox: 0.0346
+2026/12/03 19:08:20 - mmengine - INFO - Iter(train) [  350/20000]  lr: 6.9970e-03  eta: 6:43:17  time: 1.1942  data_time: 0.0197  memory: 26078  grad_norm: 7.0943  loss: 1.1599  sup_loss_rpn_cls: 0.0898  sup_loss_rpn_bbox: 0.0637  sup_loss_cls: 0.2920  sup_acc: 93.3594  sup_loss_bbox: 0.3165  mixup_unsup_loss_rpn_cls: 0.0000  mixup_unsup_loss_rpn_bbox: 0.0000  mixup_unsup_loss_cls: 0.0000  mixup_unsup_acc: 98.6084  mixup_unsup_loss_bbox: 0.0000  loss_xs: 0.0901  xs_std: 0.3786  mosaic_unsup_loss_rpn_cls: 0.0615  mosaic_unsup_loss_rpn_bbox: 0.0272  mosaic_unsup_loss_cls: 0.1193  mosaic_unsup_acc: 96.8750  mosaic_unsup_loss_bbox: 0.0997
+2026/12/03 19:09:20 - mmengine - INFO - Iter(train) [  400/20000]  lr: 7.9980e-03  eta: 6:41:06  time: 1.2032  data_time: 0.0193  memory: 26285  grad_norm: 6.5141  loss: 1.1644  sup_loss_rpn_cls: 0.1254  sup_loss_rpn_bbox: 0.0761  sup_loss_cls: 0.2523  sup_acc: 95.8008  sup_loss_bbox: 0.2813  mixup_unsup_loss_rpn_cls: 0.0013  mixup_unsup_loss_rpn_bbox: 0.0004  mixup_unsup_loss_cls: 0.0048  mixup_unsup_acc: 96.7285  mixup_unsup_loss_bbox: 0.0031  loss_xs: 0.1155  xs_std: 0.5447  mosaic_unsup_loss_rpn_cls: 0.0517  mosaic_unsup_loss_rpn_bbox: 0.0223  mosaic_unsup_loss_cls: 0.1236  mosaic_unsup_acc: 97.6562  mosaic_unsup_loss_bbox: 0.1066
+2026/12/03 19:10:21 - mmengine - INFO - Iter(train) [  450/20000]  lr: 8.9990e-03  eta: 6:39:30  time: 1.2117  data_time: 0.0231  memory: 26282  grad_norm: 5.9263  loss: 1.1916  sup_loss_rpn_cls: 0.1040  sup_loss_rpn_bbox: 0.0704  sup_loss_cls: 0.2757  sup_acc: 99.1211  sup_loss_bbox: 0.2740  mixup_unsup_loss_rpn_cls: 0.0026  mixup_unsup_loss_rpn_bbox: 0.0017  mixup_unsup_loss_cls: 0.0043  mixup_unsup_acc: 97.6074  mixup_unsup_loss_bbox: 0.0039  loss_xs: 0.1228  xs_std: 0.9687  mosaic_unsup_loss_rpn_cls: 0.0636  mosaic_unsup_loss_rpn_bbox: 0.0309  mosaic_unsup_loss_cls: 0.1238  mosaic_unsup_acc: 94.9219  mosaic_unsup_loss_bbox: 0.1140
+2026/12/03 19:11:21 - mmengine - INFO - Iter(train) [  500/20000]  lr: 1.0000e-02  eta: 6:38:19  time: 1.2211  data_time: 0.0266  memory: 26062  grad_norm: 5.0235  loss: 1.1017  sup_loss_rpn_cls: 0.0978  sup_loss_rpn_bbox: 0.0690  sup_loss_cls: 0.2920  sup_acc: 95.7031  sup_loss_bbox: 0.2952  mixup_unsup_loss_rpn_cls: 0.0000  mixup_unsup_loss_rpn_bbox: 0.0000  mixup_unsup_loss_cls: 0.0000  mixup_unsup_acc: 96.5088  mixup_unsup_loss_bbox: 0.0000  loss_xs: 0.0448  xs_std: 1.5382  mosaic_unsup_loss_rpn_cls: 0.0336  mosaic_unsup_loss_rpn_bbox: 0.0216  mosaic_unsup_loss_cls: 0.1349  mosaic_unsup_acc: 94.7266  mosaic_unsup_loss_bbox: 0.1129
+2026/12/03 19:12:21 - mmengine - INFO - Iter(train) [  550/20000]  lr: 1.0000e-02  eta: 6:36:13  time: 1.1892  data_time: 0.0206  memory: 26168  grad_norm: 4.8877  loss: 1.1323  sup_loss_rpn_cls: 0.0841  sup_loss_rpn_bbox: 0.0584  sup_loss_cls: 0.2752  sup_acc: 90.2344  sup_loss_bbox: 0.3014  mixup_unsup_loss_rpn_cls: 0.0000  mixup_unsup_loss_rpn_bbox: 0.0000  mixup_unsup_loss_cls: 0.0000  mixup_unsup_acc: 98.2422  mixup_unsup_loss_bbox: 0.0000  loss_xs: 0.0225  xs_std: 1.3915  mosaic_unsup_loss_rpn_cls: 0.0319  mosaic_unsup_loss_rpn_bbox: 0.0241  mosaic_unsup_loss_cls: 0.1598  mosaic_unsup_acc: 91.6016  mosaic_unsup_loss_bbox: 0.1749
+2026/12/03 19:13:21 - mmengine - INFO - Iter(train) [  600/20000]  lr: 1.0000e-02  eta: 6:34:50  time: 1.2083  data_time: 0.0193  memory: 25664  grad_norm: 4.9665  loss: 1.1686  sup_loss_rpn_cls: 0.0798  sup_loss_rpn_bbox: 0.0644  sup_loss_cls: 0.3000  sup_acc: 88.5742  sup_loss_bbox: 0.3447  mixup_unsup_loss_rpn_cls: 0.0000  mixup_unsup_loss_rpn_bbox: 0.0000  mixup_unsup_loss_cls: 0.0000  mixup_unsup_acc: 97.6562  mixup_unsup_loss_bbox: 0.0000  loss_xs: 0.0229  xs_std: 1.3549  mosaic_unsup_loss_rpn_cls: 0.0308  mosaic_unsup_loss_rpn_bbox: 0.0203  mosaic_unsup_loss_cls: 0.1564  mosaic_unsup_acc: 95.7031  mosaic_unsup_loss_bbox: 0.1491
+2026/12/03 19:14:20 - mmengine - INFO - Iter(train) [  650/20000]  lr: 1.0000e-02  eta: 6:32:47  time: 1.1802  data_time: 0.0203  memory: 25884  grad_norm: 4.3381  loss: 1.1012  sup_loss_rpn_cls: 0.0751  sup_loss_rpn_bbox: 0.0622  sup_loss_cls: 0.2624  sup_acc: 93.0664  sup_loss_bbox: 0.3070  mixup_unsup_loss_rpn_cls: 0.0012  mixup_unsup_loss_rpn_bbox: 0.0007  mixup_unsup_loss_cls: 0.0063  mixup_unsup_acc: 98.8037  mixup_unsup_loss_bbox: 0.0078  loss_xs: 0.0552  xs_std: 1.5319  mosaic_unsup_loss_rpn_cls: 0.0408  mosaic_unsup_loss_rpn_bbox: 0.0227  mosaic_unsup_loss_cls: 0.1352  mosaic_unsup_acc: 98.8281  mosaic_unsup_loss_bbox: 0.1247
+2026/12/03 19:15:20 - mmengine - INFO - Iter(train) [  700/20000]  lr: 1.0000e-02  eta: 6:31:20  time: 1.1984  data_time: 0.0195  memory: 25606  grad_norm: 5.4426  loss: 1.3506  sup_loss_rpn_cls: 0.0794  sup_loss_rpn_bbox: 0.0597  sup_loss_cls: 0.2319  sup_acc: 90.3320  sup_loss_bbox: 0.2787  mixup_unsup_loss_rpn_cls: 0.0208  mixup_unsup_loss_rpn_bbox: 0.0089  mixup_unsup_loss_cls: 0.0346  mixup_unsup_acc: 97.2900  mixup_unsup_loss_bbox: 0.0352  loss_xs: 0.1738  xs_std: 1.5989  mosaic_unsup_loss_rpn_cls: 0.0596  mosaic_unsup_loss_rpn_bbox: 0.0394  mosaic_unsup_loss_cls: 0.1607  mosaic_unsup_acc: 86.1328  mosaic_unsup_loss_bbox: 0.1682
+2026/12/03 19:16:20 - mmengine - INFO - Iter(train) [  750/20000]  lr: 1.0000e-02  eta: 6:30:03  time: 1.2042  data_time: 0.0187  memory: 26287  grad_norm: 4.8803  loss: 1.4275  sup_loss_rpn_cls: 0.0699  sup_loss_rpn_bbox: 0.0578  sup_loss_cls: 0.2411  sup_acc: 98.4375  sup_loss_bbox: 0.2921  mixup_unsup_loss_rpn_cls: 0.0138  mixup_unsup_loss_rpn_bbox: 0.0074  mixup_unsup_loss_cls: 0.0485  mixup_unsup_acc: 95.5322  mixup_unsup_loss_bbox: 0.0496  loss_xs: 0.1712  xs_std: 1.3209  mosaic_unsup_loss_rpn_cls: 0.0442  mosaic_unsup_loss_rpn_bbox: 0.0335  mosaic_unsup_loss_cls: 0.1876  mosaic_unsup_acc: 97.0703  mosaic_unsup_loss_bbox: 0.2108
+2026/12/03 19:17:20 - mmengine - INFO - Iter(train) [  800/20000]  lr: 1.0000e-02  eta: 6:28:34  time: 1.1925  data_time: 0.0197  memory: 26172  grad_norm: 4.6671  loss: 1.2790  sup_loss_rpn_cls: 0.0769  sup_loss_rpn_bbox: 0.0630  sup_loss_cls: 0.2464  sup_acc: 93.5547  sup_loss_bbox: 0.2816  mixup_unsup_loss_rpn_cls: 0.0113  mixup_unsup_loss_rpn_bbox: 0.0042  mixup_unsup_loss_cls: 0.0314  mixup_unsup_acc: 96.3867  mixup_unsup_loss_bbox: 0.0283  loss_xs: 0.1276  xs_std: 1.6580  mosaic_unsup_loss_rpn_cls: 0.0488  mosaic_unsup_loss_rpn_bbox: 0.0360  mosaic_unsup_loss_cls: 0.1531  mosaic_unsup_acc: 96.4844  mosaic_unsup_loss_bbox: 0.1705
+2026/12/03 19:18:21 - mmengine - INFO - Iter(train) [  850/20000]  lr: 1.0000e-02  eta: 6:27:35  time: 1.2159  data_time: 0.0233  memory: 26284  grad_norm: 4.6454  loss: 1.4410  sup_loss_rpn_cls: 0.0692  sup_loss_rpn_bbox: 0.0541  sup_loss_cls: 0.2476  sup_acc: 93.1641  sup_loss_bbox: 0.2990  mixup_unsup_loss_rpn_cls: 0.0270  mixup_unsup_loss_rpn_bbox: 0.0117  mixup_unsup_loss_cls: 0.0776  mixup_unsup_acc: 95.8740  mixup_unsup_loss_bbox: 0.0763  loss_xs: 0.1219  xs_std: 1.6430  mosaic_unsup_loss_rpn_cls: 0.0425  mosaic_unsup_loss_rpn_bbox: 0.0346  mosaic_unsup_loss_cls: 0.1772  mosaic_unsup_acc: 89.2578  mosaic_unsup_loss_bbox: 0.2021
+2026/12/03 19:19:23 - mmengine - INFO - Iter(train) [  900/20000]  lr: 1.0000e-02  eta: 6:27:01  time: 1.2391  data_time: 0.0241  memory: 26091  grad_norm: 4.3773  loss: 1.4057  sup_loss_rpn_cls: 0.0470  sup_loss_rpn_bbox: 0.0507  sup_loss_cls: 0.2548  sup_acc: 87.4023  sup_loss_bbox: 0.3058  mixup_unsup_loss_rpn_cls: 0.0082  mixup_unsup_loss_rpn_bbox: 0.0050  mixup_unsup_loss_cls: 0.0367  mixup_unsup_acc: 94.7510  mixup_unsup_loss_bbox: 0.0411  loss_xs: 0.1128  xs_std: 1.5525  mosaic_unsup_loss_rpn_cls: 0.0335  mosaic_unsup_loss_rpn_bbox: 0.0349  mosaic_unsup_loss_cls: 0.2140  mosaic_unsup_acc: 90.4297  mosaic_unsup_loss_bbox: 0.2613
+2026/12/03 19:20:25 - mmengine - INFO - Iter(train) [  950/20000]  lr: 1.0000e-02  eta: 6:26:26  time: 1.2421  data_time: 0.0206  memory: 26109  grad_norm: 4.6703  loss: 1.5014  sup_loss_rpn_cls: 0.0731  sup_loss_rpn_bbox: 0.0610  sup_loss_cls: 0.2379  sup_acc: 97.9492  sup_loss_bbox: 0.2762  mixup_unsup_loss_rpn_cls: 0.0186  mixup_unsup_loss_rpn_bbox: 0.0109  mixup_unsup_loss_cls: 0.0504  mixup_unsup_acc: 96.1426  mixup_unsup_loss_bbox: 0.0482  loss_xs: 0.2229  xs_std: 1.6188  mosaic_unsup_loss_rpn_cls: 0.0704  mosaic_unsup_loss_rpn_bbox: 0.0457  mosaic_unsup_loss_cls: 0.1787  mosaic_unsup_acc: 93.3594  mosaic_unsup_loss_bbox: 0.2074
+2026/12/03 19:21:27 - mmengine - INFO - Exp name: msmixpl_faster-rcnn_m3fd_20261203_190049
+2026/12/03 19:21:27 - mmengine - INFO - Iter(train) [ 1000/20000]  lr: 1.0000e-02  eta: 6:25:42  time: 1.2343  data_time: 0.0204  memory: 25883  grad_norm: 4.6202  loss: 1.4411  sup_loss_rpn_cls: 0.0485  sup_loss_rpn_bbox: 0.0513  sup_loss_cls: 0.2261  sup_acc: 93.3594  sup_loss_bbox: 0.2818  mixup_unsup_loss_rpn_cls: 0.0312  mixup_unsup_loss_rpn_bbox: 0.0139  mixup_unsup_loss_cls: 0.0950  mixup_unsup_acc: 97.0459  mixup_unsup_loss_bbox: 0.0979  loss_xs: 0.0816  xs_std: 1.4958  mosaic_unsup_loss_rpn_cls: 0.0328  mosaic_unsup_loss_rpn_bbox: 0.0388  mosaic_unsup_loss_cls: 0.1950  mosaic_unsup_acc: 89.2578  mosaic_unsup_loss_bbox: 0.2473
+2026/12/03 19:21:27 - mmengine - INFO - Saving checkpoint at 1000 iterations
+2026/12/03 19:22:32 - mmengine - INFO - Iter(train) [ 1050/20000]  lr: 1.0000e-02  eta: 6:25:59  time: 1.3041  data_time: 0.0869  memory: 26083  grad_norm: 4.3419  loss: 1.4778  sup_loss_rpn_cls: 0.0626  sup_loss_rpn_bbox: 0.0590  sup_loss_cls: 0.2393  sup_acc: 85.8398  sup_loss_bbox: 0.2787  mixup_unsup_loss_rpn_cls: 0.0202  mixup_unsup_loss_rpn_bbox: 0.0118  mixup_unsup_loss_cls: 0.0787  mixup_unsup_acc: 95.5566  mixup_unsup_loss_bbox: 0.0894  loss_xs: 0.1435  xs_std: 1.6427  mosaic_unsup_loss_rpn_cls: 0.0351  mosaic_unsup_loss_rpn_bbox: 0.0350  mosaic_unsup_loss_cls: 0.1841  mosaic_unsup_acc: 92.5781  mosaic_unsup_loss_bbox: 0.2405
+2026/12/03 19:23:34 - mmengine - INFO - Iter(train) [ 1100/20000]  lr: 1.0000e-02  eta: 6:25:11  time: 1.2377  data_time: 0.0188  memory: 26110  grad_norm: 4.9128  loss: 1.9463  sup_loss_rpn_cls: 0.0470  sup_loss_rpn_bbox: 0.0524  sup_loss_cls: 0.2466  sup_acc: 91.0156  sup_loss_bbox: 0.3268  mixup_unsup_loss_rpn_cls: 0.0426  mixup_unsup_loss_rpn_bbox: 0.0263  mixup_unsup_loss_cls: 0.1924  mixup_unsup_acc: 95.9717  mixup_unsup_loss_bbox: 0.2331  loss_xs: 0.1918  xs_std: 1.4050  mosaic_unsup_loss_rpn_cls: 0.0328  mosaic_unsup_loss_rpn_bbox: 0.0427  mosaic_unsup_loss_cls: 0.2114  mosaic_unsup_acc: 94.1406  mosaic_unsup_loss_bbox: 0.3005
+2026/12/03 19:24:38 - mmengine - INFO - Iter(train) [ 1150/20000]  lr: 1.0000e-02  eta: 6:24:59  time: 1.2829  data_time: 0.0212  memory: 25432  grad_norm: 4.9101  loss: 1.8757  sup_loss_rpn_cls: 0.0431  sup_loss_rpn_bbox: 0.0514  sup_loss_cls: 0.2223  sup_acc: 97.3633  sup_loss_bbox: 0.3061  mixup_unsup_loss_rpn_cls: 0.0472  mixup_unsup_loss_rpn_bbox: 0.0279  mixup_unsup_loss_cls: 0.2061  mixup_unsup_acc: 93.7256  mixup_unsup_loss_bbox: 0.2449  loss_xs: 0.1496  xs_std: 1.5080  mosaic_unsup_loss_rpn_cls: 0.0309  mosaic_unsup_loss_rpn_bbox: 0.0376  mosaic_unsup_loss_cls: 0.2089  mosaic_unsup_acc: 95.5078  mosaic_unsup_loss_bbox: 0.2996
+2026/12/03 19:25:41 - mmengine - INFO - Iter(train) [ 1200/20000]  lr: 1.0000e-02  eta: 6:24:21  time: 1.2557  data_time: 0.0193  memory: 25685  grad_norm: 4.6364  loss: 1.5921  sup_loss_rpn_cls: 0.0354  sup_loss_rpn_bbox: 0.0476  sup_loss_cls: 0.2353  sup_acc: 85.5469  sup_loss_bbox: 0.2940  mixup_unsup_loss_rpn_cls: 0.0215  mixup_unsup_loss_rpn_bbox: 0.0139  mixup_unsup_loss_cls: 0.0993  mixup_unsup_acc: 94.8242  mixup_unsup_loss_bbox: 0.1172  loss_xs: 0.1476  xs_std: 1.3270  mosaic_unsup_loss_rpn_cls: 0.0272  mosaic_unsup_loss_rpn_bbox: 0.0402  mosaic_unsup_loss_cls: 0.2114  mosaic_unsup_acc: 93.5547  mosaic_unsup_loss_bbox: 0.3015
+2026/12/03 19:26:44 - mmengine - INFO - Iter(train) [ 1250/20000]  lr: 1.0000e-02  eta: 6:23:48  time: 1.2633  data_time: 0.0218  memory: 25788  grad_norm: 5.2473  loss: 1.9473  sup_loss_rpn_cls: 0.0536  sup_loss_rpn_bbox: 0.0521  sup_loss_cls: 0.2262  sup_acc: 94.2383  sup_loss_bbox: 0.3083  mixup_unsup_loss_rpn_cls: 0.0402  mixup_unsup_loss_rpn_bbox: 0.0267  mixup_unsup_loss_cls: 0.1536  mixup_unsup_acc: 92.1143  mixup_unsup_loss_bbox: 0.2026  loss_xs: 0.2026  xs_std: 1.4068  mosaic_unsup_loss_rpn_cls: 0.0686  mosaic_unsup_loss_rpn_bbox: 0.0609  mosaic_unsup_loss_cls: 0.2131  mosaic_unsup_acc: 95.3125  mosaic_unsup_loss_bbox: 0.3387
+2026/12/03 19:27:47 - mmengine - INFO - Iter(train) [ 1300/20000]  lr: 1.0000e-02  eta: 6:23:17  time: 1.2710  data_time: 0.0205  memory: 25692  grad_norm: 5.1140  loss: 2.1296  sup_loss_rpn_cls: 0.0464  sup_loss_rpn_bbox: 0.0502  sup_loss_cls: 0.2218  sup_acc: 95.8984  sup_loss_bbox: 0.2872  mixup_unsup_loss_rpn_cls: 0.0553  mixup_unsup_loss_rpn_bbox: 0.0415  mixup_unsup_loss_cls: 0.2626  mixup_unsup_acc: 94.0430  mixup_unsup_loss_bbox: 0.3362  loss_xs: 0.1841  xs_std: 1.4687  mosaic_unsup_loss_rpn_cls: 0.0379  mosaic_unsup_loss_rpn_bbox: 0.0475  mosaic_unsup_loss_cls: 0.2163  mosaic_unsup_acc: 84.3750  mosaic_unsup_loss_bbox: 0.3426
+2026/12/03 19:28:51 - mmengine - INFO - Iter(train) [ 1350/20000]  lr: 1.0000e-02  eta: 6:22:45  time: 1.2723  data_time: 0.0202  memory: 26175  grad_norm: 5.0758  loss: 1.9017  sup_loss_rpn_cls: 0.0366  sup_loss_rpn_bbox: 0.0413  sup_loss_cls: 0.2011  sup_acc: 92.8711  sup_loss_bbox: 0.2814  mixup_unsup_loss_rpn_cls: 0.0380  mixup_unsup_loss_rpn_bbox: 0.0271  mixup_unsup_loss_cls: 0.1857  mixup_unsup_acc: 92.7490  mixup_unsup_loss_bbox: 0.2464  loss_xs: 0.1451  xs_std: 1.3838  mosaic_unsup_loss_rpn_cls: 0.0373  mosaic_unsup_loss_rpn_bbox: 0.0503  mosaic_unsup_loss_cls: 0.2432  mosaic_unsup_acc: 90.8203  mosaic_unsup_loss_bbox: 0.3681
+2026/12/03 19:29:55 - mmengine - INFO - Iter(train) [ 1400/20000]  lr: 1.0000e-02  eta: 6:22:21  time: 1.2889  data_time: 0.0208  memory: 25581  grad_norm: 5.3176  loss: 2.1813  sup_loss_rpn_cls: 0.0488  sup_loss_rpn_bbox: 0.0525  sup_loss_cls: 0.2476  sup_acc: 97.7539  sup_loss_bbox: 0.3372  mixup_unsup_loss_rpn_cls: 0.0488  mixup_unsup_loss_rpn_bbox: 0.0371  mixup_unsup_loss_cls: 0.2323  mixup_unsup_acc: 94.2627  mixup_unsup_loss_bbox: 0.3115  loss_xs: 0.1558  xs_std: 1.4210  mosaic_unsup_loss_rpn_cls: 0.0454  mosaic_unsup_loss_rpn_bbox: 0.0562  mosaic_unsup_loss_cls: 0.2428  mosaic_unsup_acc: 90.2344  mosaic_unsup_loss_bbox: 0.3653
+2026/12/03 19:30:59 - mmengine - INFO - Iter(train) [ 1450/20000]  lr: 1.0000e-02  eta: 6:21:51  time: 1.2825  data_time: 0.0229  memory: 26317  grad_norm: 6.0769  loss: 2.4784  sup_loss_rpn_cls: 0.0550  sup_loss_rpn_bbox: 0.0552  sup_loss_cls: 0.2404  sup_acc: 90.1367  sup_loss_bbox: 0.3388  mixup_unsup_loss_rpn_cls: 0.0692  mixup_unsup_loss_rpn_bbox: 0.0455  mixup_unsup_loss_cls: 0.2920  mixup_unsup_acc: 90.6738  mixup_unsup_loss_bbox: 0.4054  loss_xs: 0.1848  xs_std: 1.1552  mosaic_unsup_loss_rpn_cls: 0.0616  mosaic_unsup_loss_rpn_bbox: 0.0606  mosaic_unsup_loss_cls: 0.2540  mosaic_unsup_acc: 87.8906  mosaic_unsup_loss_bbox: 0.4160
+2026/12/03 19:32:04 - mmengine - INFO - Iter(train) [ 1500/20000]  lr: 1.0000e-02  eta: 6:21:19  time: 1.2839  data_time: 0.0216  memory: 25695  grad_norm: 5.3043  loss: 2.2754  sup_loss_rpn_cls: 0.0366  sup_loss_rpn_bbox: 0.0444  sup_loss_cls: 0.2273  sup_acc: 89.4531  sup_loss_bbox: 0.3064  mixup_unsup_loss_rpn_cls: 0.0572  mixup_unsup_loss_rpn_bbox: 0.0413  mixup_unsup_loss_cls: 0.2857  mixup_unsup_acc: 91.6748  mixup_unsup_loss_bbox: 0.3826  loss_xs: 0.1980  xs_std: 1.2800  mosaic_unsup_loss_rpn_cls: 0.0344  mosaic_unsup_loss_rpn_bbox: 0.0514  mosaic_unsup_loss_cls: 0.2327  mosaic_unsup_acc: 86.3281  mosaic_unsup_loss_bbox: 0.3774
+2026/12/03 19:33:07 - mmengine - INFO - Iter(train) [ 1550/20000]  lr: 1.0000e-02  eta: 6:20:40  time: 1.2740  data_time: 0.0212  memory: 26109  grad_norm: 5.4276  loss: 2.3457  sup_loss_rpn_cls: 0.0483  sup_loss_rpn_bbox: 0.0484  sup_loss_cls: 0.2200  sup_acc: 96.4844  sup_loss_bbox: 0.3082  mixup_unsup_loss_rpn_cls: 0.0676  mixup_unsup_loss_rpn_bbox: 0.0461  mixup_unsup_loss_cls: 0.3002  mixup_unsup_acc: 93.7256  mixup_unsup_loss_bbox: 0.4044  loss_xs: 0.1972  xs_std: 1.2839  mosaic_unsup_loss_rpn_cls: 0.0425  mosaic_unsup_loss_rpn_bbox: 0.0510  mosaic_unsup_loss_cls: 0.2406  mosaic_unsup_acc: 83.5938  mosaic_unsup_loss_bbox: 0.3711
+2026/12/03 19:34:11 - mmengine - INFO - Iter(train) [ 1600/20000]  lr: 1.0000e-02  eta: 6:19:59  time: 1.2752  data_time: 0.0215  memory: 26217  grad_norm: 5.6064  loss: 2.4446  sup_loss_rpn_cls: 0.0432  sup_loss_rpn_bbox: 0.0515  sup_loss_cls: 0.2340  sup_acc: 86.3281  sup_loss_bbox: 0.3321  mixup_unsup_loss_rpn_cls: 0.0622  mixup_unsup_loss_rpn_bbox: 0.0471  mixup_unsup_loss_cls: 0.3028  mixup_unsup_acc: 93.2861  mixup_unsup_loss_bbox: 0.4646  loss_xs: 0.1683  xs_std: 1.3523  mosaic_unsup_loss_rpn_cls: 0.0399  mosaic_unsup_loss_rpn_bbox: 0.0569  mosaic_unsup_loss_cls: 0.2316  mosaic_unsup_acc: 94.3359  mosaic_unsup_loss_bbox: 0.4101
+2026/12/03 19:35:14 - mmengine - INFO - Iter(train) [ 1650/20000]  lr: 1.0000e-02  eta: 6:19:08  time: 1.2580  data_time: 0.0213  memory: 26285  grad_norm: 5.9221  loss: 2.3784  sup_loss_rpn_cls: 0.0539  sup_loss_rpn_bbox: 0.0477  sup_loss_cls: 0.2068  sup_acc: 91.6992  sup_loss_bbox: 0.2985  mixup_unsup_loss_rpn_cls: 0.0554  mixup_unsup_loss_rpn_bbox: 0.0450  mixup_unsup_loss_cls: 0.3098  mixup_unsup_acc: 92.9688  mixup_unsup_loss_bbox: 0.4521  loss_xs: 0.1674  xs_std: 1.3802  mosaic_unsup_loss_rpn_cls: 0.0365  mosaic_unsup_loss_rpn_bbox: 0.0580  mosaic_unsup_loss_cls: 0.2436  mosaic_unsup_acc: 93.1641  mosaic_unsup_loss_bbox: 0.4038
+2026/12/03 19:36:17 - mmengine - INFO - Iter(train) [ 1700/20000]  lr: 1.0000e-02  eta: 6:18:11  time: 1.2495  data_time: 0.0236  memory: 25879  grad_norm: 5.4519  loss: 2.4713  sup_loss_rpn_cls: 0.0529  sup_loss_rpn_bbox: 0.0477  sup_loss_cls: 0.2154  sup_acc: 86.5234  sup_loss_bbox: 0.2831  mixup_unsup_loss_rpn_cls: 0.0847  mixup_unsup_loss_rpn_bbox: 0.0568  mixup_unsup_loss_cls: 0.3195  mixup_unsup_acc: 92.3828  mixup_unsup_loss_bbox: 0.4611  loss_xs: 0.1806  xs_std: 1.3931  mosaic_unsup_loss_rpn_cls: 0.0382  mosaic_unsup_loss_rpn_bbox: 0.0631  mosaic_unsup_loss_cls: 0.2561  mosaic_unsup_acc: 89.8438  mosaic_unsup_loss_bbox: 0.4120
+2026/12/03 19:37:19 - mmengine - INFO - Iter(train) [ 1750/20000]  lr: 1.0000e-02  eta: 6:17:18  time: 1.2566  data_time: 0.0216  memory: 26089  grad_norm: 5.3217  loss: 2.3190  sup_loss_rpn_cls: 0.0397  sup_loss_rpn_bbox: 0.0443  sup_loss_cls: 0.2038  sup_acc: 90.3320  sup_loss_bbox: 0.2834  mixup_unsup_loss_rpn_cls: 0.0635  mixup_unsup_loss_rpn_bbox: 0.0483  mixup_unsup_loss_cls: 0.2981  mixup_unsup_acc: 93.1396  mixup_unsup_loss_bbox: 0.4293  loss_xs: 0.1591  xs_std: 1.4277  mosaic_unsup_loss_rpn_cls: 0.0412  mosaic_unsup_loss_rpn_bbox: 0.0657  mosaic_unsup_loss_cls: 0.2416  mosaic_unsup_acc: 91.7969  mosaic_unsup_loss_bbox: 0.4010
+2026/12/03 19:38:22 - mmengine - INFO - Iter(train) [ 1800/20000]  lr: 1.0000e-02  eta: 6:16:22  time: 1.2519  data_time: 0.0207  memory: 25309  grad_norm: 5.4377  loss: 2.5732  sup_loss_rpn_cls: 0.0327  sup_loss_rpn_bbox: 0.0470  sup_loss_cls: 0.2002  sup_acc: 91.6016  sup_loss_bbox: 0.2871  mixup_unsup_loss_rpn_cls: 0.0722  mixup_unsup_loss_rpn_bbox: 0.0683  mixup_unsup_loss_cls: 0.3767  mixup_unsup_acc: 92.7002  mixup_unsup_loss_bbox: 0.5876  loss_xs: 0.1554  xs_std: 1.2042  mosaic_unsup_loss_rpn_cls: 0.0401  mosaic_unsup_loss_rpn_bbox: 0.0718  mosaic_unsup_loss_cls: 0.2348  mosaic_unsup_acc: 91.0156  mosaic_unsup_loss_bbox: 0.3993

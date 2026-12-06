@@ -1,0 +1,8 @@
+# Same effective batch (32 + 32), learning rate and schedule on a 40 GB A100: 8 micro-batches
+# of 4 + 4 per optimizer step. FrozenBN backbone and BN-free heads, so accumulation matches the
+# full batch up to per-micro-batch loss averaging. NG = 4 still divides each micro-batch.
+_BASE_: "voc07_voc12_plgjcl.yaml"
+SOLVER:
+  IMG_PER_BATCH_LABEL: 4
+  IMG_PER_BATCH_UNLABEL: 4
+  ACCUM_STEPS: 8

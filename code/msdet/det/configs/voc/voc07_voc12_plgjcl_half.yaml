@@ -1,0 +1,9 @@
+# Half-length schedule for a first look (about half the GPU time). Not the schedule behind the
+# published numbers, so read it as a trend check only.
+# For a 40 GB card add: SOLVER.IMG_PER_BATCH_LABEL 4 SOLVER.IMG_PER_BATCH_UNLABEL 4 SOLVER.ACCUM_STEPS 8
+_BASE_: "voc07_voc12_plgjcl.yaml"
+SOLVER:
+  MAX_ITER: 22500
+  STEPS: (22490, 22495)
+SEMISUPNET:
+  DYNAMIC_EMA: 15000

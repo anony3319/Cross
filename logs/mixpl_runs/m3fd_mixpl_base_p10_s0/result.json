@@ -1,0 +1,30 @@
+{
+ "mode": "base",
+ "split": "p10_s0",
+ "iters": 20000,
+ "batch": 10,
+ "val_teacher": {
+  "coco/bbox_mAP": 0.21,
+  "coco/bbox_mAP_50": 0.38,
+  "coco/bbox_mAP_75": 0.205,
+  "coco/bbox_mAP_s": 0.067,
+  "coco/bbox_mAP_m": 0.228,
+  "coco/bbox_mAP_l": 0.378
+ },
+ "val_student": {
+  "coco/bbox_mAP": 0.217,
+  "coco/bbox_mAP_50": 0.389,
+  "coco/bbox_mAP_75": 0.208,
+  "coco/bbox_mAP_s": 0.088,
+  "coco/bbox_mAP_m": 0.242,
+  "coco/bbox_mAP_l": 0.384
+ },
+ "test_teacher": {
+  "coco/bbox_mAP": 0.172,
+  "coco/bbox_mAP_50": 0.349,
+  "coco/bbox_mAP_75": 0.144,
+  "coco/bbox_mAP_s": 0.09,
+  "coco/bbox_mAP_m": 0.243,
+  "coco/bbox_mAP_l": 0.34
+ }
+}

@@ -1,0 +1,5 @@
+[2026-11-29 18:21:19] start fmb_unimatch_s1: METHOD=unimatch SEED=1
+[2026-11-29 20:20:17] finished fmb_unimatch_s1
+[2026-11-29 20:20:20] start fmb_plgjcl_s1: METHOD=plgjcl SEED=1 OPTS=plg.weight_ratio=0 plg.xs.weight_ratio=0 plg.xs.weight=0.5 plg.xs.mode=jepa
+[2026-11-29 22:55:27] finished fmb_plgjcl_s1
+[2026-11-29 22:55:30] start fmb_abl_contrastive_s0: METHOD=plgjcl SEED=0 OPTS=plg.weight_ratio=0 plg.xs.weight_ratio=0 plg.xs.weight=0.5

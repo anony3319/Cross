@@ -1,0 +1,22 @@
+[2026-11-30 13:44:59] start fmb_blk_unimatch_s0: METHOD=unimatch SEED=0
+[2026-11-30 13:53:51] start fmb_blk_unimatch_s0: METHOD=unimatch SEED=0
+[2026-11-30 13:53:51] FAILED fmb_blk_unimatch_s0 (see exp/fmb_blk_unimatch_s0/train.log)
+[2026-11-30 13:56:41] start fmb_blk_unimatch_s0: METHOD=unimatch SEED=0
+[2026-11-30 13:59:46] FAILED fmb_blk_unimatch_s0 (see exp/fmb_blk_unimatch_s0/train.log)
+[2026-11-30 14:02:05] start fmb_blk_unimatch_s0: METHOD=unimatch SEED=0
+[2026-11-30 16:34:43] finished fmb_blk_unimatch_s0
+| fmb_blk_unimatch_s0 | 50.50 | 50.28 |
+[2026-11-30 16:34:47] start fmb_blk_D_s0: METHOD=plgjcl SEED=0 OPTS=plg.weight_ratio=0 plg.xs.weight_ratio=0 plg.xs.weight=0.5 plg.xs.mode=jepa
+[done] fmb_blk_unimatch_s0
+[2026-11-30 16:46:21] start fmb_blk_D_s0: METHOD=plgjcl SEED=0 OPTS=plg.weight_ratio=0 plg.xs.weight_ratio=0 plg.xs.weight=0.5 plg.xs.mode=jepa
+[2026-11-30 19:31:11] finished fmb_blk_D_s0
+| fmb_blk_D_s0 | 54.30 | 51.11 |
+| fmb_blk_unimatch_s0 | 50.50 | 50.28 |
+[2026-11-30 19:31:14] start fmb_blk_G_s0: METHOD=plgjcl SEED=0 OPTS=plg.weight_ratio=0 plg.xs.weight_ratio=0 plg.xs.weight=0.5 plg.xs.mode=jepa plg.sens.enable=true plg.sens.pl_ensemble=false plg.sens.pl_agree=true plg.sens.agree_thr=0.7
+[2026-12-01 11:35:50] start fmb_blk_unimatch_s1: METHOD=unimatch SEED=1
+[2026-12-01 13:47:06] finished fmb_blk_unimatch_s1
+| fmb_blk_D_s0 | 54.30 | 51.11 |
+| fmb_blk_Dxs1_s0 | 53.77 | 50.62 |
+| fmb_blk_unimatch_s0 | 50.50 | 50.28 |
+| fmb_blk_unimatch_s1 | 54.97 | 54.74 |
+[2026-12-01 13:47:09] start fmb_blk_D_s1: METHOD=plgjcl SEED=1 OPTS=plg.weight_ratio=0 plg.xs.weight_ratio=0 plg.xs.weight=0.5 plg.xs.mode=jepa

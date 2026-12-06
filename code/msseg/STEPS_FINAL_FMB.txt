@@ -1,0 +1,21 @@
+FMB: everything that is left, in one shared job list (run_final_fmb.sh)
+=====================================================================
+Runs (13): UniMatch V2 and PLGJCL-on-V2 seeds 0,1 | 5% labels: UniMatch, PLGJCL and JEPA-only seeds 0,1 |
+PLGJCL weight 0.05 (sensitivity, seed 0) | supervised 100% seeds 0,1.   Then, once: cost table, demo video,
+validation curves, results table.   (The two seed-1 ablations already running are separate.)
+
+1. Login node, once:
+     conda activate cross
+     cd $ROOT && unzip -o final_fmb.zip
+     python rwdata/prep_fmb_blocks.py --root FMB --out FMB/splits_blk_p5   --labeled 61     --seeds 0 1
+     python rwdata/prep_fmb_blocks.py --root FMB --out FMB/splits_blk_full --labeled 100000 --seeds 0 1
+     cd msseg && wget https://dl.fbaipublicfiles.com/dinov2/dinov2_vits14/dinov2_vits14_pretrain.pth
+2. In EVERY 1-GPU session you can get (same lines in each; start more sessions any time):
+     qsub -I -P YOUR_PROJECT -l select=1:ncpus=8:ngpus=1:mem=32gb -l walltime=15:00:00
+     conda activate cross
+     cd $ROOT/msseg
+     export DATA=$ROOT/FMB WEIGHTS=$(readlink -f pretrained/resnet101.pth) DINO=$(readlink -f dinov2_vits14_pretrain.pth)
+     bash run_final_fmb.sh 2>&1 | tee -a queue_final_$(hostname).out; exit
+   Each session closes itself when no run is left to start.  If a session is killed, start one again: the
+   unfinished run is taken over after 20 min and resumes from its checkpoint.
+3. Progress:  cat queue_final.log      Results:  cat results_fmb.md   cost_table.txt

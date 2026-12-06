@@ -1,0 +1,172 @@
+run smoke_base: fmb unimatch streams=two seed=0 splits=splits 
+[2026-11-28 22:46:34,273][    INFO] {'amp': True,
+ 'aux_type': 'image',
+ 'aux_valid_mask': None,
+ 'backbone': 'resnet101',
+ 'batch_size': 8,
+ 'conf_thresh': 0.95,
+ 'config': 'exp/smoke_base/config.yaml',
+ 'criterion': {'kwargs': {'ignore_index': 255}, 'name': 'CELoss'},
+ 'crop_size': 480,
+ 'data_root': '$ROOT/FMB',
+ 'dataset': 'fmb',
+ 'dilations': [6, 12, 18],
+ 'ema_momentum': 0.99,
+ 'epochs': 1,
+ 'eval_classes': [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 13],
+ 'eval_every': 10,
+ 'labeled_id_path': '$ROOT/FMB/splits/s0/labeled.txt',
+ 'local_rank': 0,
+ 'lr': 0.001,
+ 'lr_multi': 10.0,
+ 'model': 'deeplabv3plus',
+ 'nclass': 14,
+ 'ngpus': 1,
+ 'num_workers': 4,
+ 'plg': {'class_thresh': {'enable': False, 'min': 0.8, 'momentum': 0.999},
+         'clean': {'enable': True,
+                   'key_min_correct': 0.9,
+                   'protect': [],
+                   'unlabeled_keys': False,
+                   'unlabeled_keys_conf': 0.99,
+                   'unlabeled_queries': False},
+         'dense': {'enable': True,
+                   'n_per_class': 256,
+                   'pure': 0.9,
+                   'weight': 1.0},
+         'difficulty': {'context': {'enable': True,
+                                    'keys': True,
+                                    'max_keys': 16,
+                                    'max_per_image': 4,
+                                    'max_queries': 32,
+                                    'min_weight': 1.5,
+                                    'radius': 24,
+                                    'weight': 2.0,
+                                    'win': 64},
+                        'enable': False,
+                        'gamma': 1.0,
+                        'momentum': 0.99,
+                        'w_max': 3.0},
+         'dyn_thresh': {'enable': False, 'init': 0.85, 'momentum': 0.999},
+         'enable': False,
+         'fp': {'mode': 'fixed', 'p_max': 0.6},
+         'fuse': {'betas': [1.0], 'cov': True, 'enable': False, 'tau': 0.5},
+         'hard_query_frac': 0.5,
+         'hnm': {'discard': 'auto',
+                 'enable': True,
+                 'min_survivors': 8,
+                 'r': 3,
+                 'shrink': 'oas'},
+         'include_background': True,
+         'lambda_max': 1.0,
+         'lambda_mode': 'silhouette',
+         'mask_view': {'block': 32, 'enable': False, 'ratio': 0.7},
+         'max_patches': 256,
+         'max_patches_per_class_per_image': 3,
+         'min_queue': 16,
+         'min_region_px': 64,
+         'patch_size': 128,
+         'proj_dim': 128,
+         'proj_hidden': 2048,
+         'propagate': {'enable': False, 'p_min': 0.8, 'topk': 2, 'win': 7},
+         'pseudo_conf': 0.95,
+         'psi': 1,
+         'queue_len': 512,
+         'rectify': {'alpha': 1.0,
+                     'cov': True,
+                     'enable': False,
+                     'min_valid_classes': 2,
+                     'mode': 'weight',
+                     'sil_gate': True,
+                     'soft_min': 0.0,
+                     'soft_pool': 3,
+                     'start': 2600,
+                     'tau': 0.5},
+         'sa': {'a0': 0.1,
+                'enable': True,
+                'init': 'random',
+                'power': 0.6,
+                'target_frac': 0.8},
+         'softconf': {'alpha': 8.0, 'enable': False},
+         'stride': 64,
+         'tau': 0.5,
+         'unreliable': {'conf': 0.95,
+                        'enable': True,
+                        'low_rank': 3,
+                        'max_per_image': 4,
+                        'n_neg': 50,
+                        'queue_len': 1024},
+         'weight': 0.1,
+         'weight_end': 1.0,
+         'weight_min': 0.0,
+         'weight_mode': 'cosine',
+         'weight_ratio': 0.2,
+         'weight_sil_ref': 0.6,
+         'wins': [32, 64, 128],
+         'xs': {'cells_per_image': 64,
+                'dim': 128,
+                'enable': True,
+                'hidden': 512,
+                'keys': True,
+                'mode': 'contrastive',
+                'pairs': True,
+                'tau': 0.2,
+                'var_weight': 1.0,
+                'weight': 0.1,
+                'weight_ratio': 0.1}},
+ 'port': 29676,
+ 'replace_stride_with_dilation': [False, False, True],
+ 'save_path': 'exp/smoke_base',
+ 'seed': 0,
+ 'streams': 'two',
+ 'test_list': '$ROOT/FMB/splits/test.txt',
+ 'unlabeled_id_path': '$ROOT/FMB/splits/s0/unlabeled.txt',
+ 'val_list': '$ROOT/FMB/splits/holdout.txt'}
+
+$ROOT/msseg/model/backbone/resnet.py:153: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  state_dict = torch.load(pretrained_path)
+[2026-11-28 22:46:48,981][    INFO] Total params: 68.0M
+
+[2026-11-28 22:46:50,572][    INFO] ===========> Epoch: 0, LR: 0.00100, Previous best: 0.00
+[2026-11-28 22:47:09,481][    INFO] Iters: 0, Total loss: 1.374, Loss x: 2.747, Loss s: 0.000, Loss w_fp: 0.000, Mask ratio: 0.000
+[2026-11-28 22:47:19,805][    INFO] Iters: 15, Total loss: 0.820, Loss x: 1.634, Loss s: 0.001, Loss w_fp: 0.008, Mask ratio: 0.010
+[2026-11-28 22:47:30,002][    INFO] Iters: 30, Total loss: 0.635, Loss x: 1.238, Loss s: 0.016, Loss w_fp: 0.047, Mask ratio: 0.111
+[2026-11-28 22:47:40,223][    INFO] Iters: 45, Total loss: 0.541, Loss x: 1.046, Loss s: 0.024, Loss w_fp: 0.049, Mask ratio: 0.174
+[2026-11-28 22:47:50,476][    INFO] Iters: 60, Total loss: 0.487, Loss x: 0.935, Loss s: 0.030, Loss w_fp: 0.050, Mask ratio: 0.230
+[2026-11-28 22:48:00,746][    INFO] Iters: 75, Total loss: 0.445, Loss x: 0.849, Loss s: 0.034, Loss w_fp: 0.048, Mask ratio: 0.260
+[2026-11-28 22:48:11,040][    INFO] Iters: 90, Total loss: 0.422, Loss x: 0.804, Loss s: 0.035, Loss w_fp: 0.044, Mask ratio: 0.285
+[2026-11-28 22:48:21,313][    INFO] Iters: 105, Total loss: 0.399, Loss x: 0.760, Loss s: 0.035, Loss w_fp: 0.042, Mask ratio: 0.301
+[2026-11-28 22:48:31,600][    INFO] Iters: 120, Total loss: 0.383, Loss x: 0.729, Loss s: 0.035, Loss w_fp: 0.041, Mask ratio: 0.318
+[2026-11-28 22:49:02,629][    INFO] ***** Evaluation ***** >>>> Class [0 road] IoU: 75.14
+[2026-11-28 22:49:02,629][    INFO] ***** Evaluation ***** >>>> Class [1 sidewalk] IoU: 0.00
+[2026-11-28 22:49:02,629][    INFO] ***** Evaluation ***** >>>> Class [2 building] IoU: 66.10
+[2026-11-28 22:49:02,629][    INFO] ***** Evaluation ***** >>>> Class [3 traffic light] IoU: 0.00
+[2026-11-28 22:49:02,629][    INFO] ***** Evaluation ***** >>>> Class [4 traffic sign] IoU: 0.00
+[2026-11-28 22:49:02,629][    INFO] ***** Evaluation ***** >>>> Class [5 vegetation] IoU: 72.22
+[2026-11-28 22:49:02,629][    INFO] ***** Evaluation ***** >>>> Class [6 sky] IoU: 89.23
+[2026-11-28 22:49:02,629][    INFO] ***** Evaluation ***** >>>> Class [7 person] IoU: 0.00
+[2026-11-28 22:49:02,629][    INFO] ***** Evaluation ***** >>>> Class [8 car] IoU: 53.18
+[2026-11-28 22:49:02,629][    INFO] ***** Evaluation ***** >>>> Class [9 truck] IoU: 0.00
+[2026-11-28 22:49:02,629][    INFO] ***** Evaluation ***** >>>> Class [10 bus] IoU: 0.00
+[2026-11-28 22:49:02,629][    INFO] ***** Evaluation ***** >>>> Class [11 motorcycle] IoU: 0.00
+[2026-11-28 22:49:02,629][    INFO] ***** Evaluation ***** >>>> Class [12 bicycle] IoU: 0.00
+[2026-11-28 22:49:02,629][    INFO] ***** Evaluation ***** >>>> Class [13 pole] IoU: 0.35
+[2026-11-28 22:49:02,629][    INFO] ***** Evaluation original ***** >>>> MeanIoU: 27.40
+
+[2026-11-28 22:49:02,629][    INFO] ***** FINAL (epoch 0) ***** >>>> MeanIoU: 27.40
+[2026-11-28 22:49:31,510][    INFO] ***** TEST ***** >>>> Class [0 road] IoU: 72.64
+[2026-11-28 22:49:31,510][    INFO] ***** TEST ***** >>>> Class [1 sidewalk] IoU: 0.00
+[2026-11-28 22:49:31,510][    INFO] ***** TEST ***** >>>> Class [2 building] IoU: 66.76
+[2026-11-28 22:49:31,510][    INFO] ***** TEST ***** >>>> Class [3 traffic light] IoU: 0.00
+[2026-11-28 22:49:31,510][    INFO] ***** TEST ***** >>>> Class [4 traffic sign] IoU: 0.00
+[2026-11-28 22:49:31,510][    INFO] ***** TEST ***** >>>> Class [5 vegetation] IoU: 71.69
+[2026-11-28 22:49:31,510][    INFO] ***** TEST ***** >>>> Class [6 sky] IoU: 88.82
+[2026-11-28 22:49:31,510][    INFO] ***** TEST ***** >>>> Class [7 person] IoU: 0.00
+[2026-11-28 22:49:31,510][    INFO] ***** TEST ***** >>>> Class [8 car] IoU: 55.78
+[2026-11-28 22:49:31,510][    INFO] ***** TEST ***** >>>> Class [9 truck] IoU: 0.00
+[2026-11-28 22:49:31,510][    INFO] ***** TEST ***** >>>> Class [10 bus] IoU: 0.00
+[2026-11-28 22:49:31,510][    INFO] ***** TEST ***** >>>> Class [11 motorcycle] IoU: 0.00
+[2026-11-28 22:49:31,510][    INFO] ***** TEST ***** >>>> Class [12 bicycle] IoU: 0.00
+[2026-11-28 22:49:31,510][    INFO] ***** TEST ***** >>>> Class [13 pole] IoU: 0.22
+[2026-11-28 22:49:31,511][    INFO] ***** TEST FINAL (epoch 0) ***** >>>> MeanIoU: 27.38
+[rank0]:[W1128 22:49:33.516038569 ProcessGroupNCCL.cpp:1250] Warning: WARNING: process group has NOT been destroyed before we destruct ProcessGroupNCCL. On normal program exit, the application should call destroy_process_group to ensure that any pending NCCL operations have finished in this process. In rare cases this process can exit before this point and block the progress of another member of the process group. This constraint has always been present,  but this warning has only been added since PyTorch 2.4 (function operator())

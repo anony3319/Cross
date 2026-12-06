@@ -1,0 +1,63 @@
+# M3FD (visible + infrared, 6 classes) semi-supervised detection (added). Unbiased Teacher, Faster R-CNN
+# R50-FPN with the two-sensor backbone (one shared ResNet-50, stage-wise 1x1 fusion initialised to the average),
+# one GPU.  Same settings for the baseline and PLGJCL; datasets and the split are set by scripts/run_m3fd.sh.
+_BASE_: "../Base-RCNN-FPN.yaml"
+MODEL:
+  META_ARCHITECTURE: "TwoStagePseudoLabGeneralizedRCNN"
+  WEIGHTS: "detectron2://ImageNetPretrained/MSRA/R-50.pkl"
+  MASK_ON: False
+  BACKBONE:
+    NAME: "build_two_sensor_resnet_fpn_backbone"
+  PIXEL_MEAN: [103.530, 116.280, 123.675, 103.530, 116.280, 123.675]   # visible BGR, infrared BGR
+  PIXEL_STD: [1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+  RESNETS:
+    DEPTH: 50
+  PROPOSAL_GENERATOR:
+    NAME: "PseudoLabRPN"
+  RPN:
+    POSITIVE_FRACTION: 0.25
+    LOSS: "CrossEntropy"
+  ROI_HEADS:
+    NAME: "StandardROIHeadsPseudoLab"
+    LOSS: "FocalLoss"
+    NUM_CLASSES: 6
+INPUT:
+  TWO_SENSOR: True
+  MIN_SIZE_TRAIN: (480, 512, 544, 576, 608, 640)   # M3FD images are 1024x768
+  MAX_SIZE_TRAIN: 960
+  MIN_SIZE_TEST: 640
+  MAX_SIZE_TEST: 960
+SOLVER:
+  LR_SCHEDULER_NAME: "WarmupMultiStepLR"
+  MAX_ITER: 15000
+  STEPS: (14990, 14995)
+  IMG_PER_BATCH_LABEL: 8
+  IMG_PER_BATCH_UNLABEL: 8
+  BASE_LR: 0.01
+  CHECKPOINT_PERIOD: 2500
+  AMP:
+    ENABLED: False   # fp32, as the upstream Unbiased Teacher step
+DATALOADER:
+  SUP_PERCENT: 100.0
+  NUM_WORKERS: 6
+DATASETS:
+  CROSS_DATASET: True
+  TRAIN: ("m3fd_l_p10_s0",)
+  TRAIN_LABEL: ("m3fd_l_p10_s0",)
+  TRAIN_UNLABEL: ("m3fd_u_p10_s0",)
+  TEST: ("m3fd_val",)
+SEMISUPNET:
+  Trainer: "plgjcl"          # the PLGJCL trainer with PLGJCL and XS off is Unbiased Teacher (+ AMP)
+  BBOX_THRESHOLD: 0.7
+  TEACHER_UPDATE_ITER: 1
+  BURN_UP_STEP: 3000
+  EMA_KEEP_RATE: 0.9996
+  UNSUP_LOSS_WEIGHT: 4.0
+  MIX_UNMIX: False
+PLGJCL:
+  ENABLED: False
+  XS:
+    ENABLED: False
+TEST:
+  EVAL_PERIOD: 2500           # on the validation blocks (m3fd_val); the test set is evaluated once at the end
+  EVALUATOR: "COCOeval"

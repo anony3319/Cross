@@ -1,0 +1,12 @@
+{
+ "run_a": "fmb_blk_unimatch_s1",
+ "run_b": "fmb_blk_D_s1",
+ "frames": 280,
+ "fps": 6,
+ "modes": [
+  "full",
+  "dark"
+ ],
+ "test_miou_a_reported": 54.74329878124491,
+ "test_miou_b_reported": 55.19072886605186
+}

@@ -1,0 +1,22 @@
+{
+ "mode": "v2gt",
+ "split": "p10_s0",
+ "iters": 20000,
+ "batch": 10,
+ "val_teacher": {
+  "coco/bbox_mAP": 0.192,
+  "coco/bbox_mAP_50": 0.369,
+  "coco/bbox_mAP_75": 0.177,
+  "coco/bbox_mAP_s": 0.064,
+  "coco/bbox_mAP_m": 0.212,
+  "coco/bbox_mAP_l": 0.331
+ },
+ "val_student": {
+  "coco/bbox_mAP": 0.216,
+  "coco/bbox_mAP_50": 0.384,
+  "coco/bbox_mAP_75": 0.221,
+  "coco/bbox_mAP_s": 0.071,
+  "coco/bbox_mAP_m": 0.245,
+  "coco/bbox_mAP_l": 0.378
+ }
+}

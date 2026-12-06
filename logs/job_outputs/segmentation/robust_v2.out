@@ -1,0 +1,45 @@
+xFormers not available
+xFormers not available
+ROBUST fmb_blk_v2_unimatch_s0     val   full    mIoU 58.19
+ROBUST fmb_blk_v2_unimatch_s0     val   dark    mIoU 57.17
+ROBUST fmb_blk_v2_unimatch_s0     val   no_ir   mIoU 41.91
+ROBUST fmb_blk_v2_unimatch_s0     val   no_vis  mIoU 30.53
+ROBUST fmb_blk_v2_unimatch_s0     test  full    mIoU 63.35
+ROBUST fmb_blk_v2_unimatch_s0     test  dark    mIoU 60.23
+ROBUST fmb_blk_v2_unimatch_s0     test  no_ir   mIoU 46.72
+ROBUST fmb_blk_v2_unimatch_s0     test  no_vis  mIoU 29.99
+CHECK fmb_blk_v2_unimatch_s0 clean test 63.35 vs result.json 63.32 -> OK
+ROBUST fmb_blk_v2_plgjcl_s0       val   full    mIoU 58.57
+ROBUST fmb_blk_v2_plgjcl_s0       val   dark    mIoU 57.51
+ROBUST fmb_blk_v2_plgjcl_s0       val   no_ir   mIoU 44.66
+ROBUST fmb_blk_v2_plgjcl_s0       val   no_vis  mIoU 35.99
+ROBUST fmb_blk_v2_plgjcl_s0       test  full    mIoU 63.19
+ROBUST fmb_blk_v2_plgjcl_s0       test  dark    mIoU 61.17
+ROBUST fmb_blk_v2_plgjcl_s0       test  no_ir   mIoU 47.77
+ROBUST fmb_blk_v2_plgjcl_s0       test  no_vis  mIoU 33.17
+CHECK fmb_blk_v2_plgjcl_s0 clean test 63.19 vs result.json 63.13 -> MISMATCH
+ROBUST fmb_blk_v2_unimatch_s1     val   full    mIoU 62.67
+ROBUST fmb_blk_v2_unimatch_s1     val   dark    mIoU 62.69
+ROBUST fmb_blk_v2_unimatch_s1     val   no_ir   mIoU 47.92
+ROBUST fmb_blk_v2_unimatch_s1     val   no_vis  mIoU 28.65
+ROBUST fmb_blk_v2_unimatch_s1     test  full    mIoU 65.02
+ROBUST fmb_blk_v2_unimatch_s1     test  dark    mIoU 62.27
+ROBUST fmb_blk_v2_unimatch_s1     test  no_ir   mIoU 50.29
+ROBUST fmb_blk_v2_unimatch_s1     test  no_vis  mIoU 29.41
+CHECK fmb_blk_v2_unimatch_s1 clean test 65.02 vs result.json 64.98 -> OK
+ROBUST fmb_blk_v2_plgjcl_s1       val   full    mIoU 66.47
+ROBUST fmb_blk_v2_plgjcl_s1       val   dark    mIoU 64.47
+ROBUST fmb_blk_v2_plgjcl_s1       val   no_ir   mIoU 45.14
+ROBUST fmb_blk_v2_plgjcl_s1       val   no_vis  mIoU 27.24
+ROBUST fmb_blk_v2_plgjcl_s1       test  full    mIoU 66.91
+ROBUST fmb_blk_v2_plgjcl_s1       test  dark    mIoU 64.22
+ROBUST fmb_blk_v2_plgjcl_s1       test  no_ir   mIoU 47.52
+ROBUST fmb_blk_v2_plgjcl_s1       test  no_vis  mIoU 26.44
+CHECK fmb_blk_v2_plgjcl_s1 clean test 66.91 vs result.json 66.92 -> OK
+
+test mIoU per condition
+run                       full     dark     no_ir    no_vis   
+fmb_blk_v2_unimatch_s0    63.35    60.23    46.72    29.99    
+fmb_blk_v2_plgjcl_s0      63.19    61.17    47.77    33.17    
+fmb_blk_v2_unimatch_s1    65.02    62.27    50.29    29.41    
+fmb_blk_v2_plgjcl_s1      66.91    64.22    47.52    26.44    

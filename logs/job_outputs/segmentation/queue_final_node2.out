@@ -1,0 +1,3 @@
+[2026-12-02 16:41:35] node start fmb_blk_abl_jepaonly_p5_s0: SPLITS=splits_blk_p5 SEED=0 METHOD=plgjcl  OPTS=plg.weight_ratio=0 plg.xs.weight_ratio=0 plg.xs.weight=0.5 plg.xs.mode=jepa plg.weight=0
+[2026-12-02 19:22:59] node finished fmb_blk_abl_jepaonly_p5_s0
+[2026-12-02 19:22:59] node: nothing left to start (1 runs still running elsewhere or failed); exiting

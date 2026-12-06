@@ -1,0 +1,400 @@
+    )
+  )
+  (roi_heads): StandardROIHeadsPseudoLab(
+    (box_pooler): ROIPooler(
+      (level_poolers): ModuleList(
+        (0): ROIAlign(output_size=(7, 7), spatial_scale=0.25, sampling_ratio=0, aligned=True)
+        (1): ROIAlign(output_size=(7, 7), spatial_scale=0.125, sampling_ratio=0, aligned=True)
+        (2): ROIAlign(output_size=(7, 7), spatial_scale=0.0625, sampling_ratio=0, aligned=True)
+        (3): ROIAlign(output_size=(7, 7), spatial_scale=0.03125, sampling_ratio=0, aligned=True)
+      )
+    )
+    (box_head): FastRCNNConvFCHead(
+      (flatten): Flatten(start_dim=1, end_dim=-1)
+      (fc1): Linear(in_features=12544, out_features=1024, bias=True)
+      (fc_relu1): ReLU()
+      (fc2): Linear(in_features=1024, out_features=1024, bias=True)
+      (fc_relu2): ReLU()
+    )
+    (box_predictor): FastRCNNFocaltLossOutputLayers(
+      (cls_score): Linear(in_features=1024, out_features=7, bias=True)
+      (bbox_pred): Linear(in_features=1024, out_features=24, bias=True)
+    )
+  )
+)
+WARNING [12/04 07:58:47 d2.solver.lr_scheduler]: WarmupMultiStepLR is deprecated! Use LRMultipilier with fvcore ParamScheduler instead!
+[12/04 07:58:47 d2.checkpoint.detection_checkpoint]: [DetectionCheckpointer] Loading from $ROOT/msdet/R-50.pkl ...
+[12/04 07:58:47 fvcore.common.checkpoint]: [Checkpointer] Loading from $ROOT/msdet/R-50.pkl ...
+[12/04 07:58:48 d2.checkpoint.c2_model_loading]: Renaming Caffe2 weights ......
+[12/04 07:58:48 d2.checkpoint.c2_model_loading]: Following weights matched with submodule backbone.bottom_up - Total num: 54
+WARNING [12/04 07:58:48 fvcore.common.checkpoint]: Some model parameters or buffers are not found in the checkpoint:
+backbone.bottom_up.fuse.res2.weight
+backbone.bottom_up.fuse.res3.weight
+backbone.bottom_up.fuse.res4.weight
+backbone.bottom_up.fuse.res5.weight
+backbone.fpn_lateral2.{bias, weight}
+backbone.fpn_lateral3.{bias, weight}
+backbone.fpn_lateral4.{bias, weight}
+backbone.fpn_lateral5.{bias, weight}
+backbone.fpn_output2.{bias, weight}
+backbone.fpn_output3.{bias, weight}
+backbone.fpn_output4.{bias, weight}
+backbone.fpn_output5.{bias, weight}
+plg_proj.net.0.{bias, weight}
+plg_proj.net.2.{bias, weight}
+proposal_generator.rpn_head.anchor_deltas.{bias, weight}
+proposal_generator.rpn_head.conv.{bias, weight}
+proposal_generator.rpn_head.objectness_logits.{bias, weight}
+roi_heads.box_head.fc1.{bias, weight}
+roi_heads.box_head.fc2.{bias, weight}
+roi_heads.box_predictor.bbox_pred.{bias, weight}
+roi_heads.box_predictor.cls_score.{bias, weight}
+xs_head.0.weight
+xs_head.1.{bias, running_mean, running_var, weight}
+xs_head.3.{bias, weight}
+xs_pred.0.weight
+xs_pred.1.{bias, running_mean, running_var, weight}
+xs_pred.3.{bias, weight}
+WARNING [12/04 07:58:48 fvcore.common.checkpoint]: The checkpoint state_dict contains keys that are not used by the model:
+  fc1000.{bias, weight}
+  stem.conv1.bias
+$HOME/anaconda3/envs/ltp/lib/python3.10/site-packages/torchvision/transforms/functional.py:154: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at ../torch/csrc/utils/tensor_numpy.cpp:206.)
+  img = torch.from_numpy(pic.transpose((2, 0, 1))).contiguous()
+$HOME/anaconda3/envs/ltp/lib/python3.10/site-packages/torchvision/transforms/functional.py:154: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at ../torch/csrc/utils/tensor_numpy.cpp:206.)
+  img = torch.from_numpy(pic.transpose((2, 0, 1))).contiguous()
+$HOME/anaconda3/envs/ltp/lib/python3.10/site-packages/torchvision/transforms/functional.py:154: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at ../torch/csrc/utils/tensor_numpy.cpp:206.)
+  img = torch.from_numpy(pic.transpose((2, 0, 1))).contiguous()
+$HOME/anaconda3/envs/ltp/lib/python3.10/site-packages/torchvision/transforms/functional.py:154: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at ../torch/csrc/utils/tensor_numpy.cpp:206.)
+  img = torch.from_numpy(pic.transpose((2, 0, 1))).contiguous()
+$HOME/anaconda3/envs/ltp/lib/python3.10/site-packages/torchvision/transforms/functional.py:154: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at ../torch/csrc/utils/tensor_numpy.cpp:206.)
+  img = torch.from_numpy(pic.transpose((2, 0, 1))).contiguous()
+$HOME/anaconda3/envs/ltp/lib/python3.10/site-packages/torchvision/transforms/functional.py:154: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at ../torch/csrc/utils/tensor_numpy.cpp:206.)
+  img = torch.from_numpy(pic.transpose((2, 0, 1))).contiguous()
+$HOME/anaconda3/envs/ltp/lib/python3.10/site-packages/torchvision/transforms/functional.py:154: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at ../torch/csrc/utils/tensor_numpy.cpp:206.)
+  img = torch.from_numpy(pic.transpose((2, 0, 1))).contiguous()
+$HOME/anaconda3/envs/ltp/lib/python3.10/site-packages/torchvision/transforms/functional.py:154: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at ../torch/csrc/utils/tensor_numpy.cpp:206.)
+  img = torch.from_numpy(pic.transpose((2, 0, 1))).contiguous()
+$HOME/anaconda3/envs/ltp/lib/python3.10/site-packages/torchvision/transforms/functional.py:154: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at ../torch/csrc/utils/tensor_numpy.cpp:206.)
+  img = torch.from_numpy(pic.transpose((2, 0, 1))).contiguous()
+$HOME/anaconda3/envs/ltp/lib/python3.10/site-packages/torchvision/transforms/functional.py:154: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at ../torch/csrc/utils/tensor_numpy.cpp:206.)
+  img = torch.from_numpy(pic.transpose((2, 0, 1))).contiguous()
+$HOME/anaconda3/envs/ltp/lib/python3.10/site-packages/torchvision/transforms/functional.py:154: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at ../torch/csrc/utils/tensor_numpy.cpp:206.)
+  img = torch.from_numpy(pic.transpose((2, 0, 1))).contiguous()
+$HOME/anaconda3/envs/ltp/lib/python3.10/site-packages/torchvision/transforms/functional.py:154: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at ../torch/csrc/utils/tensor_numpy.cpp:206.)
+  img = torch.from_numpy(pic.transpose((2, 0, 1))).contiguous()
+$HOME/anaconda3/envs/ltp/lib/python3.10/site-packages/torch/functional.py:534: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at ../aten/src/ATen/native/TensorShape.cpp:3595.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+[12/04 07:59:14 d2.utils.events]:  eta: 2:49:52  iter: 19  total_loss: 1.222  loss_cls: 0.1834  loss_box_reg: 0.03129  loss_rpn_cls: 0.7092  loss_rpn_loc: 0.2188  loss_plgjcl: 0.02515    time: 0.7178  last_time: 0.6753  data_time: 0.1195  last_data_time: 0.0414   lr: 0.00019981  max_mem: 17134M
+[12/04 07:59:35 d2.utils.events]:  eta: 2:55:27  iter: 39  total_loss: 1.11  loss_cls: 0.2044  loss_box_reg: 0.04647  loss_rpn_cls: 0.5883  loss_rpn_loc: 0.2014  loss_plgjcl: 0.0343    time: 0.7144  last_time: 0.7352  data_time: 0.0772  last_data_time: 0.1129   lr: 0.00039961  max_mem: 17134M
+[12/04 07:59:49 d2.utils.events]:  eta: 2:55:47  iter: 59  total_loss: 0.7685  loss_cls: 0.1007  loss_box_reg: 0.0417  loss_rpn_cls: 0.4119  loss_rpn_loc: 0.1464  loss_plgjcl: 0.04154    time: 0.7137  last_time: 0.7328  data_time: 0.0740  last_data_time: 0.0309   lr: 0.00059941  max_mem: 17134M
+[12/04 08:00:03 d2.utils.events]:  eta: 2:56:01  iter: 79  total_loss: 0.6359  loss_cls: 0.07914  loss_box_reg: 0.04104  loss_rpn_cls: 0.2782  loss_rpn_loc: 0.1505  loss_plgjcl: 0.05003    time: 0.7110  last_time: 0.6852  data_time: 0.0841  last_data_time: 0.0838   lr: 0.00079921  max_mem: 17136M
+[12/04 08:00:17 d2.utils.events]:  eta: 2:53:59  iter: 99  total_loss: 0.57  loss_cls: 0.07289  loss_box_reg: 0.04334  loss_rpn_cls: 0.2082  loss_rpn_loc: 0.167  loss_plgjcl: 0.06    time: 0.7032  last_time: 0.6914  data_time: 0.0758  last_data_time: 0.0763   lr: 0.00099901  max_mem: 17136M
+[12/04 08:00:30 d2.utils.events]:  eta: 2:52:49  iter: 119  total_loss: 0.5617  loss_cls: 0.07699  loss_box_reg: 0.06365  loss_rpn_cls: 0.1712  loss_rpn_loc: 0.1728  loss_plgjcl: 0.07087    time: 0.6997  last_time: 0.6947  data_time: 0.0826  last_data_time: 0.0708   lr: 0.0011988  max_mem: 17136M
+[12/04 08:00:44 d2.utils.events]:  eta: 2:52:06  iter: 139  total_loss: 0.5662  loss_cls: 0.073  loss_box_reg: 0.08433  loss_rpn_cls: 0.1398  loss_rpn_loc: 0.1617  loss_plgjcl: 0.08222    time: 0.6973  last_time: 0.5841  data_time: 0.0762  last_data_time: 0.0299   lr: 0.0013986  max_mem: 17136M
+[12/04 08:00:57 d2.utils.events]:  eta: 2:51:22  iter: 159  total_loss: 0.6462  loss_cls: 0.08692  loss_box_reg: 0.1578  loss_rpn_cls: 0.134  loss_rpn_loc: 0.1602  loss_plgjcl: 0.0971    time: 0.6937  last_time: 0.5853  data_time: 0.0746  last_data_time: 0.0501   lr: 0.0015984  max_mem: 17136M
+[12/04 08:01:11 d2.utils.events]:  eta: 2:50:10  iter: 179  total_loss: 0.6517  loss_cls: 0.1005  loss_box_reg: 0.1734  loss_rpn_cls: 0.103  loss_rpn_loc: 0.1354  loss_plgjcl: 0.108    time: 0.6909  last_time: 0.7094  data_time: 0.0670  last_data_time: 0.0897   lr: 0.0017982  max_mem: 17136M
+[12/04 08:01:24 d2.utils.events]:  eta: 2:49:37  iter: 199  total_loss: 0.722  loss_cls: 0.1001  loss_box_reg: 0.2103  loss_rpn_cls: 0.09902  loss_rpn_loc: 0.1449  loss_plgjcl: 0.1203    time: 0.6897  last_time: 0.7118  data_time: 0.0828  last_data_time: 0.1173   lr: 0.001998  max_mem: 17136M
+[12/04 08:01:38 d2.utils.events]:  eta: 2:49:24  iter: 219  total_loss: 0.6797  loss_cls: 0.08711  loss_box_reg: 0.234  loss_rpn_cls: 0.09112  loss_rpn_loc: 0.1362  loss_plgjcl: 0.1133    time: 0.6887  last_time: 0.7195  data_time: 0.0767  last_data_time: 0.0704   lr: 0.0021978  max_mem: 17136M
+[12/04 08:01:51 d2.utils.events]:  eta: 2:48:48  iter: 239  total_loss: 0.7284  loss_cls: 0.103  loss_box_reg: 0.2347  loss_rpn_cls: 0.08743  loss_rpn_loc: 0.1512  loss_plgjcl: 0.1214    time: 0.6874  last_time: 0.7672  data_time: 0.0796  last_data_time: 0.1584   lr: 0.0023976  max_mem: 17136M
+[12/04 08:02:07 d2.utils.events]:  eta: 2:48:20  iter: 259  total_loss: 0.7275  loss_cls: 0.09807  loss_box_reg: 0.2954  loss_rpn_cls: 0.08133  loss_rpn_loc: 0.137  loss_plgjcl: 0.1212    time: 0.6924  last_time: 0.6642  data_time: 0.1527  last_data_time: 0.0732   lr: 0.0025974  max_mem: 17136M
+[12/04 08:02:20 d2.utils.events]:  eta: 2:48:26  iter: 279  total_loss: 0.7499  loss_cls: 0.108  loss_box_reg: 0.2874  loss_rpn_cls: 0.08898  loss_rpn_loc: 0.1352  loss_plgjcl: 0.125    time: 0.6923  last_time: 0.6884  data_time: 0.0836  last_data_time: 0.1013   lr: 0.0027972  max_mem: 17136M
+[12/04 08:02:36 d2.utils.events]:  eta: 2:48:17  iter: 299  total_loss: 0.8078  loss_cls: 0.106  loss_box_reg: 0.3328  loss_rpn_cls: 0.08774  loss_rpn_loc: 0.1341  loss_plgjcl: 0.1346    time: 0.6971  last_time: 0.7200  data_time: 0.1524  last_data_time: 0.0561   lr: 0.002997  max_mem: 17136M
+[12/04 08:02:49 d2.utils.events]:  eta: 2:47:52  iter: 319  total_loss: 0.7573  loss_cls: 0.1097  loss_box_reg: 0.3373  loss_rpn_cls: 0.06868  loss_rpn_loc: 0.1338  loss_plgjcl: 0.1262    time: 0.6958  last_time: 0.7188  data_time: 0.0799  last_data_time: 0.1151   lr: 0.0031968  max_mem: 17136M
+[12/04 08:03:03 d2.utils.events]:  eta: 2:47:24  iter: 339  total_loss: 0.8043  loss_cls: 0.1064  loss_box_reg: 0.3459  loss_rpn_cls: 0.07168  loss_rpn_loc: 0.1197  loss_plgjcl: 0.134    time: 0.6946  last_time: 0.6456  data_time: 0.0686  last_data_time: 0.0524   lr: 0.0033966  max_mem: 17136M
+[12/04 08:03:16 d2.utils.events]:  eta: 2:46:46  iter: 359  total_loss: 0.791  loss_cls: 0.103  loss_box_reg: 0.3245  loss_rpn_cls: 0.06862  loss_rpn_loc: 0.1445  loss_plgjcl: 0.1318    time: 0.6925  last_time: 0.6519  data_time: 0.0627  last_data_time: 0.0452   lr: 0.0035964  max_mem: 17136M
+[12/04 08:03:29 d2.utils.events]:  eta: 2:46:23  iter: 379  total_loss: 0.8031  loss_cls: 0.1045  loss_box_reg: 0.3545  loss_rpn_cls: 0.06776  loss_rpn_loc: 0.1183  loss_plgjcl: 0.1339    time: 0.6919  last_time: 0.6827  data_time: 0.0821  last_data_time: 0.0664   lr: 0.0037962  max_mem: 17136M
+[12/04 08:03:43 d2.utils.events]:  eta: 2:45:46  iter: 399  total_loss: 0.7609  loss_cls: 0.1076  loss_box_reg: 0.3313  loss_rpn_cls: 0.06561  loss_rpn_loc: 0.119  loss_plgjcl: 0.1268    time: 0.6911  last_time: 0.6944  data_time: 0.0769  last_data_time: 0.1112   lr: 0.003996  max_mem: 17136M
+[12/04 08:03:57 d2.utils.events]:  eta: 2:45:32  iter: 419  total_loss: 0.7462  loss_cls: 0.1003  loss_box_reg: 0.3286  loss_rpn_cls: 0.05833  loss_rpn_loc: 0.1266  loss_plgjcl: 0.1244    time: 0.6905  last_time: 0.7251  data_time: 0.0747  last_data_time: 0.1264   lr: 0.0041958  max_mem: 17136M
+[12/04 08:04:10 d2.utils.events]:  eta: 2:45:24  iter: 439  total_loss: 0.7224  loss_cls: 0.1025  loss_box_reg: 0.3375  loss_rpn_cls: 0.0595  loss_rpn_loc: 0.1026  loss_plgjcl: 0.1204    time: 0.6903  last_time: 0.6993  data_time: 0.0855  last_data_time: 0.1069   lr: 0.0043956  max_mem: 17136M
+[12/04 08:04:24 d2.utils.events]:  eta: 2:44:59  iter: 459  total_loss: 0.809  loss_cls: 0.1027  loss_box_reg: 0.3571  loss_rpn_cls: 0.0595  loss_rpn_loc: 0.112  loss_plgjcl: 0.1348    time: 0.6895  last_time: 0.7300  data_time: 0.0727  last_data_time: 0.1361   lr: 0.0045954  max_mem: 17136M
+[12/04 08:04:37 d2.utils.events]:  eta: 2:44:46  iter: 479  total_loss: 0.7501  loss_cls: 0.09416  loss_box_reg: 0.3332  loss_rpn_cls: 0.06047  loss_rpn_loc: 0.124  loss_plgjcl: 0.125    time: 0.6893  last_time: 0.6833  data_time: 0.0813  last_data_time: 0.0993   lr: 0.0047952  max_mem: 17136M
+[12/04 08:04:51 d2.utils.events]:  eta: 2:44:29  iter: 499  total_loss: 0.7849  loss_cls: 0.09405  loss_box_reg: 0.3619  loss_rpn_cls: 0.05426  loss_rpn_loc: 0.1146  loss_plgjcl: 0.1308    time: 0.6889  last_time: 0.6179  data_time: 0.0732  last_data_time: 0.0577   lr: 0.004995  max_mem: 17136M
+[12/04 08:05:05 d2.utils.events]:  eta: 2:44:16  iter: 519  total_loss: 0.7307  loss_cls: 0.09874  loss_box_reg: 0.3439  loss_rpn_cls: 0.05811  loss_rpn_loc: 0.1277  loss_plgjcl: 0.1218    time: 0.6889  last_time: 0.6737  data_time: 0.0892  last_data_time: 0.0510   lr: 0.0051948  max_mem: 17136M
+[12/04 08:05:19 d2.utils.events]:  eta: 2:44:05  iter: 539  total_loss: 0.744  loss_cls: 0.0982  loss_box_reg: 0.3732  loss_rpn_cls: 0.04915  loss_rpn_loc: 0.1162  loss_plgjcl: 0.124    time: 0.6887  last_time: 0.7018  data_time: 0.0754  last_data_time: 0.0891   lr: 0.0053946  max_mem: 17136M
+[12/04 08:05:32 d2.utils.events]:  eta: 2:43:48  iter: 559  total_loss: 0.7452  loss_cls: 0.09685  loss_box_reg: 0.3413  loss_rpn_cls: 0.05144  loss_rpn_loc: 0.1105  loss_plgjcl: 0.1242    time: 0.6884  last_time: 0.6544  data_time: 0.0723  last_data_time: 0.0482   lr: 0.0055944  max_mem: 17136M
+[12/04 08:05:46 d2.utils.events]:  eta: 2:43:34  iter: 579  total_loss: 0.8087  loss_cls: 0.1083  loss_box_reg: 0.3905  loss_rpn_cls: 0.05459  loss_rpn_loc: 0.1068  loss_plgjcl: 0.1348    time: 0.6878  last_time: 0.6659  data_time: 0.0695  last_data_time: 0.0952   lr: 0.0057942  max_mem: 17136M
+[12/04 08:05:59 d2.utils.events]:  eta: 2:43:18  iter: 599  total_loss: 0.7209  loss_cls: 0.08703  loss_box_reg: 0.3509  loss_rpn_cls: 0.04957  loss_rpn_loc: 0.1135  loss_plgjcl: 0.1201    time: 0.6875  last_time: 0.6691  data_time: 0.0704  last_data_time: 0.0903   lr: 0.005994  max_mem: 17136M
+[12/04 08:06:13 d2.utils.events]:  eta: 2:43:00  iter: 619  total_loss: 0.7278  loss_cls: 0.08867  loss_box_reg: 0.3278  loss_rpn_cls: 0.05518  loss_rpn_loc: 0.1181  loss_plgjcl: 0.1213    time: 0.6871  last_time: 0.6246  data_time: 0.0620  last_data_time: 0.0467   lr: 0.0061938  max_mem: 17136M
+[12/04 08:06:26 d2.utils.events]:  eta: 2:42:39  iter: 639  total_loss: 0.7102  loss_cls: 0.08758  loss_box_reg: 0.323  loss_rpn_cls: 0.05291  loss_rpn_loc: 0.1173  loss_plgjcl: 0.1184    time: 0.6865  last_time: 0.6041  data_time: 0.0757  last_data_time: 0.0974   lr: 0.0063936  max_mem: 17136M
+[12/04 08:06:40 d2.utils.events]:  eta: 2:42:27  iter: 659  total_loss: 0.7395  loss_cls: 0.1004  loss_box_reg: 0.3637  loss_rpn_cls: 0.04736  loss_rpn_loc: 0.1087  loss_plgjcl: 0.1232    time: 0.6863  last_time: 0.7408  data_time: 0.0769  last_data_time: 0.0973   lr: 0.0065934  max_mem: 17136M
+[12/04 08:06:53 d2.utils.events]:  eta: 2:41:55  iter: 679  total_loss: 0.6987  loss_cls: 0.08609  loss_box_reg: 0.3105  loss_rpn_cls: 0.05324  loss_rpn_loc: 0.1286  loss_plgjcl: 0.1165    time: 0.6858  last_time: 0.6580  data_time: 0.0701  last_data_time: 0.0697   lr: 0.0067932  max_mem: 17136M
+[12/04 08:07:07 d2.utils.events]:  eta: 2:41:58  iter: 699  total_loss: 0.7109  loss_cls: 0.09199  loss_box_reg: 0.3505  loss_rpn_cls: 0.04844  loss_rpn_loc: 0.1042  loss_plgjcl: 0.1185    time: 0.6857  last_time: 0.6761  data_time: 0.0798  last_data_time: 0.0502   lr: 0.006993  max_mem: 17136M
+[12/04 08:07:20 d2.utils.events]:  eta: 2:41:46  iter: 719  total_loss: 0.6798  loss_cls: 0.08708  loss_box_reg: 0.3369  loss_rpn_cls: 0.04662  loss_rpn_loc: 0.1012  loss_plgjcl: 0.1133    time: 0.6857  last_time: 0.6881  data_time: 0.0815  last_data_time: 0.0490   lr: 0.0071928  max_mem: 17136M
+[12/04 08:07:34 d2.utils.events]:  eta: 2:41:14  iter: 739  total_loss: 0.6943  loss_cls: 0.08305  loss_box_reg: 0.3288  loss_rpn_cls: 0.05859  loss_rpn_loc: 0.09806  loss_plgjcl: 0.1157    time: 0.6853  last_time: 0.6320  data_time: 0.0745  last_data_time: 0.0376   lr: 0.0073926  max_mem: 17136M
+[12/04 08:07:48 d2.utils.events]:  eta: 2:41:04  iter: 759  total_loss: 0.6593  loss_cls: 0.08335  loss_box_reg: 0.3434  loss_rpn_cls: 0.03916  loss_rpn_loc: 0.1152  loss_plgjcl: 0.1099    time: 0.6852  last_time: 0.6958  data_time: 0.0736  last_data_time: 0.1019   lr: 0.0075924  max_mem: 17136M
+[12/04 08:08:01 d2.utils.events]:  eta: 2:40:39  iter: 779  total_loss: 0.6526  loss_cls: 0.08118  loss_box_reg: 0.3061  loss_rpn_cls: 0.04153  loss_rpn_loc: 0.107  loss_plgjcl: 0.1088    time: 0.6848  last_time: 0.6809  data_time: 0.0696  last_data_time: 0.0474   lr: 0.0077922  max_mem: 17136M
+[12/04 08:08:14 d2.utils.events]:  eta: 2:40:24  iter: 799  total_loss: 0.6809  loss_cls: 0.08025  loss_box_reg: 0.3236  loss_rpn_cls: 0.04754  loss_rpn_loc: 0.1081  loss_plgjcl: 0.1135    time: 0.6846  last_time: 0.6556  data_time: 0.0758  last_data_time: 0.0684   lr: 0.007992  max_mem: 17136M
+[12/04 08:08:28 d2.utils.events]:  eta: 2:40:09  iter: 819  total_loss: 0.6809  loss_cls: 0.08953  loss_box_reg: 0.3158  loss_rpn_cls: 0.04369  loss_rpn_loc: 0.115  loss_plgjcl: 0.1135    time: 0.6844  last_time: 0.6331  data_time: 0.0710  last_data_time: 0.0402   lr: 0.0081918  max_mem: 17136M
+[12/04 08:08:42 d2.utils.events]:  eta: 2:39:56  iter: 839  total_loss: 0.6422  loss_cls: 0.07431  loss_box_reg: 0.3243  loss_rpn_cls: 0.04214  loss_rpn_loc: 0.0905  loss_plgjcl: 0.107    time: 0.6843  last_time: 0.7361  data_time: 0.0752  last_data_time: 0.1189   lr: 0.0083916  max_mem: 17136M
+[12/04 08:08:56 d2.utils.events]:  eta: 2:39:44  iter: 859  total_loss: 0.6853  loss_cls: 0.08433  loss_box_reg: 0.3457  loss_rpn_cls: 0.04543  loss_rpn_loc: 0.1001  loss_plgjcl: 0.1142    time: 0.6850  last_time: 0.6194  data_time: 0.0766  last_data_time: 0.0352   lr: 0.0085914  max_mem: 17136M
+[12/04 08:09:10 d2.utils.events]:  eta: 2:39:29  iter: 879  total_loss: 0.5952  loss_cls: 0.07361  loss_box_reg: 0.3072  loss_rpn_cls: 0.04131  loss_rpn_loc: 0.08668  loss_plgjcl: 0.09921    time: 0.6848  last_time: 0.6686  data_time: 0.0752  last_data_time: 0.0935   lr: 0.0087912  max_mem: 17136M
+[12/04 08:09:23 d2.utils.events]:  eta: 2:39:05  iter: 899  total_loss: 0.6038  loss_cls: 0.0697  loss_box_reg: 0.3234  loss_rpn_cls: 0.04338  loss_rpn_loc: 0.08869  loss_plgjcl: 0.1006    time: 0.6845  last_time: 0.6760  data_time: 0.0655  last_data_time: 0.0443   lr: 0.008991  max_mem: 17136M
+[12/04 08:09:36 d2.utils.events]:  eta: 2:38:49  iter: 919  total_loss: 0.6757  loss_cls: 0.07432  loss_box_reg: 0.3131  loss_rpn_cls: 0.04413  loss_rpn_loc: 0.1141  loss_plgjcl: 0.1126    time: 0.6842  last_time: 0.6161  data_time: 0.0679  last_data_time: 0.0280   lr: 0.0091908  max_mem: 17136M
+[12/04 08:09:50 d2.utils.events]:  eta: 2:38:31  iter: 939  total_loss: 0.6656  loss_cls: 0.08271  loss_box_reg: 0.3492  loss_rpn_cls: 0.04067  loss_rpn_loc: 0.09297  loss_plgjcl: 0.1109    time: 0.6838  last_time: 0.6592  data_time: 0.0642  last_data_time: 0.0864   lr: 0.0093906  max_mem: 17136M
+[12/04 08:10:04 d2.utils.events]:  eta: 2:38:19  iter: 959  total_loss: 0.6325  loss_cls: 0.07473  loss_box_reg: 0.3004  loss_rpn_cls: 0.04376  loss_rpn_loc: 0.1115  loss_plgjcl: 0.1054    time: 0.6840  last_time: 0.8358  data_time: 0.0740  last_data_time: 0.1268   lr: 0.0095904  max_mem: 17136M
+[12/04 08:10:17 d2.utils.events]:  eta: 2:38:11  iter: 979  total_loss: 0.6443  loss_cls: 0.07893  loss_box_reg: 0.3198  loss_rpn_cls: 0.04011  loss_rpn_loc: 0.09092  loss_plgjcl: 0.1074    time: 0.6842  last_time: 0.7015  data_time: 0.0849  last_data_time: 0.1187   lr: 0.0097902  max_mem: 17136M
+[12/04 08:10:31 d2.utils.events]:  eta: 2:37:55  iter: 999  total_loss: 0.6297  loss_cls: 0.07567  loss_box_reg: 0.3159  loss_rpn_cls: 0.03632  loss_rpn_loc: 0.1067  loss_plgjcl: 0.105    time: 0.6839  last_time: 0.6366  data_time: 0.0632  last_data_time: 0.0516   lr: 0.00999  max_mem: 17136M
+[12/04 08:10:45 d2.utils.events]:  eta: 2:37:40  iter: 1019  total_loss: 0.5956  loss_cls: 0.06746  loss_box_reg: 0.2774  loss_rpn_cls: 0.03908  loss_rpn_loc: 0.0972  loss_plgjcl: 0.09926    time: 0.6839  last_time: 0.7103  data_time: 0.0827  last_data_time: 0.1177   lr: 0.01  max_mem: 17136M
+[12/04 08:10:58 d2.utils.events]:  eta: 2:37:08  iter: 1039  total_loss: 0.6023  loss_cls: 0.06596  loss_box_reg: 0.2789  loss_rpn_cls: 0.0411  loss_rpn_loc: 0.104  loss_plgjcl: 0.1004    time: 0.6833  last_time: 0.6638  data_time: 0.0557  last_data_time: 0.0556   lr: 0.01  max_mem: 17136M
+[12/04 08:11:11 d2.utils.events]:  eta: 2:36:39  iter: 1059  total_loss: 0.632  loss_cls: 0.07679  loss_box_reg: 0.3074  loss_rpn_cls: 0.03382  loss_rpn_loc: 0.1077  loss_plgjcl: 0.1053    time: 0.6830  last_time: 0.6544  data_time: 0.0645  last_data_time: 0.0660   lr: 0.01  max_mem: 17136M
+[12/04 08:11:25 d2.utils.events]:  eta: 2:36:18  iter: 1079  total_loss: 0.6157  loss_cls: 0.07146  loss_box_reg: 0.3054  loss_rpn_cls: 0.03548  loss_rpn_loc: 0.1027  loss_plgjcl: 0.1026    time: 0.6828  last_time: 0.7100  data_time: 0.0751  last_data_time: 0.0998   lr: 0.01  max_mem: 17136M
+[12/04 08:11:38 d2.utils.events]:  eta: 2:36:04  iter: 1099  total_loss: 0.5745  loss_cls: 0.06794  loss_box_reg: 0.2821  loss_rpn_cls: 0.03608  loss_rpn_loc: 0.09898  loss_plgjcl: 0.09575    time: 0.6826  last_time: 0.6860  data_time: 0.0722  last_data_time: 0.0990   lr: 0.01  max_mem: 17136M
+[12/04 08:11:51 d2.utils.events]:  eta: 2:35:50  iter: 1119  total_loss: 0.5861  loss_cls: 0.06962  loss_box_reg: 0.2715  loss_rpn_cls: 0.04267  loss_rpn_loc: 0.1081  loss_plgjcl: 0.09769    time: 0.6823  last_time: 0.6771  data_time: 0.0665  last_data_time: 0.0416   lr: 0.01  max_mem: 17136M
+[12/04 08:12:04 d2.utils.events]:  eta: 2:35:31  iter: 1139  total_loss: 0.6149  loss_cls: 0.0682  loss_box_reg: 0.274  loss_rpn_cls: 0.03884  loss_rpn_loc: 0.1106  loss_plgjcl: 0.1025    time: 0.6818  last_time: 0.6713  data_time: 0.0697  last_data_time: 0.0456   lr: 0.01  max_mem: 17136M
+[12/04 08:12:18 d2.utils.events]:  eta: 2:35:12  iter: 1159  total_loss: 0.6286  loss_cls: 0.06847  loss_box_reg: 0.3033  loss_rpn_cls: 0.02779  loss_rpn_loc: 0.1075  loss_plgjcl: 0.1048    time: 0.6817  last_time: 0.6663  data_time: 0.0649  last_data_time: 0.0267   lr: 0.01  max_mem: 17136M
+[12/04 08:12:31 d2.utils.events]:  eta: 2:34:58  iter: 1179  total_loss: 0.6124  loss_cls: 0.06681  loss_box_reg: 0.3073  loss_rpn_cls: 0.03053  loss_rpn_loc: 0.08618  loss_plgjcl: 0.1021    time: 0.6814  last_time: 0.6675  data_time: 0.0645  last_data_time: 0.0498   lr: 0.01  max_mem: 17136M
+[12/04 08:12:45 d2.utils.events]:  eta: 2:34:48  iter: 1199  total_loss: 0.6146  loss_cls: 0.06753  loss_box_reg: 0.305  loss_rpn_cls: 0.03049  loss_rpn_loc: 0.09165  loss_plgjcl: 0.1024    time: 0.6813  last_time: 0.6818  data_time: 0.0699  last_data_time: 0.0507   lr: 0.01  max_mem: 17136M
+[12/04 08:12:58 d2.utils.events]:  eta: 2:34:32  iter: 1219  total_loss: 0.5415  loss_cls: 0.06041  loss_box_reg: 0.2711  loss_rpn_cls: 0.03475  loss_rpn_loc: 0.08135  loss_plgjcl: 0.09026    time: 0.6813  last_time: 0.6463  data_time: 0.0787  last_data_time: 0.0466   lr: 0.01  max_mem: 17136M
+[12/04 08:13:12 d2.utils.events]:  eta: 2:34:21  iter: 1239  total_loss: 0.662  loss_cls: 0.073  loss_box_reg: 0.3305  loss_rpn_cls: 0.03369  loss_rpn_loc: 0.09015  loss_plgjcl: 0.1103    time: 0.6814  last_time: 0.7054  data_time: 0.0839  last_data_time: 0.0403   lr: 0.01  max_mem: 17136M
+[12/04 08:13:26 d2.utils.events]:  eta: 2:34:12  iter: 1259  total_loss: 0.6347  loss_cls: 0.07463  loss_box_reg: 0.3238  loss_rpn_cls: 0.03736  loss_rpn_loc: 0.09284  loss_plgjcl: 0.1058    time: 0.6813  last_time: 0.6514  data_time: 0.0757  last_data_time: 0.0542   lr: 0.01  max_mem: 17136M
+[12/04 08:13:39 d2.utils.events]:  eta: 2:33:52  iter: 1279  total_loss: 0.5439  loss_cls: 0.0573  loss_box_reg: 0.2647  loss_rpn_cls: 0.03552  loss_rpn_loc: 0.08896  loss_plgjcl: 0.09065    time: 0.6812  last_time: 0.6968  data_time: 0.0811  last_data_time: 0.1117   lr: 0.01  max_mem: 17136M
+[12/04 08:13:52 d2.utils.events]:  eta: 2:33:32  iter: 1299  total_loss: 0.5711  loss_cls: 0.06798  loss_box_reg: 0.2886  loss_rpn_cls: 0.03295  loss_rpn_loc: 0.09433  loss_plgjcl: 0.09518    time: 0.6808  last_time: 0.6312  data_time: 0.0601  last_data_time: 0.0294   lr: 0.01  max_mem: 17136M
+[12/04 08:14:06 d2.utils.events]:  eta: 2:33:24  iter: 1319  total_loss: 0.5635  loss_cls: 0.06152  loss_box_reg: 0.2936  loss_rpn_cls: 0.03653  loss_rpn_loc: 0.09145  loss_plgjcl: 0.09392    time: 0.6809  last_time: 0.7085  data_time: 0.0804  last_data_time: 0.1136   lr: 0.01  max_mem: 17136M
+[12/04 08:14:19 d2.utils.events]:  eta: 2:33:08  iter: 1339  total_loss: 0.5313  loss_cls: 0.05872  loss_box_reg: 0.2651  loss_rpn_cls: 0.02852  loss_rpn_loc: 0.08645  loss_plgjcl: 0.08855    time: 0.6805  last_time: 0.6682  data_time: 0.0643  last_data_time: 0.0855   lr: 0.01  max_mem: 17136M
+[12/04 08:14:33 d2.utils.events]:  eta: 2:33:05  iter: 1359  total_loss: 0.5871  loss_cls: 0.06182  loss_box_reg: 0.2818  loss_rpn_cls: 0.03491  loss_rpn_loc: 0.1037  loss_plgjcl: 0.09786    time: 0.6809  last_time: 0.7750  data_time: 0.0811  last_data_time: 0.1542   lr: 0.01  max_mem: 17136M
+[12/04 08:14:47 d2.utils.events]:  eta: 2:32:55  iter: 1379  total_loss: 0.5705  loss_cls: 0.0657  loss_box_reg: 0.2821  loss_rpn_cls: 0.03223  loss_rpn_loc: 0.09207  loss_plgjcl: 0.09509    time: 0.6812  last_time: 0.7488  data_time: 0.0842  last_data_time: 0.1187   lr: 0.01  max_mem: 17136M
+[12/04 08:15:01 d2.utils.events]:  eta: 2:32:41  iter: 1399  total_loss: 0.5266  loss_cls: 0.05497  loss_box_reg: 0.2566  loss_rpn_cls: 0.02739  loss_rpn_loc: 0.08926  loss_plgjcl: 0.08777    time: 0.6811  last_time: 0.7213  data_time: 0.0696  last_data_time: 0.0818   lr: 0.01  max_mem: 17136M
+[12/04 08:15:14 d2.utils.events]:  eta: 2:32:29  iter: 1419  total_loss: 0.6013  loss_cls: 0.06391  loss_box_reg: 0.2928  loss_rpn_cls: 0.03937  loss_rpn_loc: 0.08621  loss_plgjcl: 0.1002    time: 0.6811  last_time: 0.7690  data_time: 0.0831  last_data_time: 0.1483   lr: 0.01  max_mem: 17136M
+[12/04 08:15:28 d2.utils.events]:  eta: 2:32:11  iter: 1439  total_loss: 0.5458  loss_cls: 0.0553  loss_box_reg: 0.254  loss_rpn_cls: 0.03531  loss_rpn_loc: 0.08695  loss_plgjcl: 0.09096    time: 0.6809  last_time: 0.6419  data_time: 0.0644  last_data_time: 0.0634   lr: 0.01  max_mem: 17136M
+[12/04 08:15:41 d2.utils.events]:  eta: 2:31:55  iter: 1459  total_loss: 0.5647  loss_cls: 0.06418  loss_box_reg: 0.2844  loss_rpn_cls: 0.02914  loss_rpn_loc: 0.0818  loss_plgjcl: 0.09412    time: 0.6807  last_time: 0.6664  data_time: 0.0652  last_data_time: 0.0600   lr: 0.01  max_mem: 17136M
+[12/04 08:15:55 d2.utils.events]:  eta: 2:31:41  iter: 1479  total_loss: 0.5568  loss_cls: 0.06057  loss_box_reg: 0.2776  loss_rpn_cls: 0.02949  loss_rpn_loc: 0.08973  loss_plgjcl: 0.09281    time: 0.6808  last_time: 0.6657  data_time: 0.0837  last_data_time: 0.0436   lr: 0.01  max_mem: 17136M
+[12/04 08:16:09 d2.utils.events]:  eta: 2:31:30  iter: 1499  total_loss: 0.5667  loss_cls: 0.06161  loss_box_reg: 0.2857  loss_rpn_cls: 0.03455  loss_rpn_loc: 0.08533  loss_plgjcl: 0.09446    time: 0.6808  last_time: 0.6915  data_time: 0.0756  last_data_time: 0.0918   lr: 0.01  max_mem: 17136M
+[12/04 08:16:22 d2.utils.events]:  eta: 2:31:18  iter: 1519  total_loss: 0.5658  loss_cls: 0.06033  loss_box_reg: 0.284  loss_rpn_cls: 0.0326  loss_rpn_loc: 0.08696  loss_plgjcl: 0.0943    time: 0.6809  last_time: 0.6816  data_time: 0.0854  last_data_time: 0.0790   lr: 0.01  max_mem: 17136M
+[12/04 08:16:36 d2.utils.events]:  eta: 2:31:06  iter: 1539  total_loss: 0.5386  loss_cls: 0.0627  loss_box_reg: 0.2803  loss_rpn_cls: 0.02617  loss_rpn_loc: 0.08406  loss_plgjcl: 0.08976    time: 0.6810  last_time: 0.7439  data_time: 0.0797  last_data_time: 0.1044   lr: 0.01  max_mem: 17136M
+[12/04 08:16:50 d2.utils.events]:  eta: 2:30:55  iter: 1559  total_loss: 0.5139  loss_cls: 0.05716  loss_box_reg: 0.2643  loss_rpn_cls: 0.03115  loss_rpn_loc: 0.07797  loss_plgjcl: 0.08565    time: 0.6810  last_time: 0.6493  data_time: 0.0782  last_data_time: 0.0343   lr: 0.01  max_mem: 17136M
+[12/04 08:17:03 d2.utils.events]:  eta: 2:30:46  iter: 1579  total_loss: 0.5529  loss_cls: 0.05873  loss_box_reg: 0.2491  loss_rpn_cls: 0.02942  loss_rpn_loc: 0.09076  loss_plgjcl: 0.09216    time: 0.6810  last_time: 0.6686  data_time: 0.0824  last_data_time: 0.0488   lr: 0.01  max_mem: 17136M
+[12/04 08:17:17 d2.utils.events]:  eta: 2:30:31  iter: 1599  total_loss: 0.5659  loss_cls: 0.06265  loss_box_reg: 0.2755  loss_rpn_cls: 0.03071  loss_rpn_loc: 0.09703  loss_plgjcl: 0.09431    time: 0.6808  last_time: 0.6240  data_time: 0.0657  last_data_time: 0.0538   lr: 0.01  max_mem: 17136M
+[12/04 08:17:30 d2.utils.events]:  eta: 2:30:19  iter: 1619  total_loss: 0.5326  loss_cls: 0.05475  loss_box_reg: 0.2626  loss_rpn_cls: 0.02677  loss_rpn_loc: 0.0889  loss_plgjcl: 0.08877    time: 0.6808  last_time: 0.6492  data_time: 0.0761  last_data_time: 0.0725   lr: 0.01  max_mem: 17136M
+[12/04 08:17:44 d2.utils.events]:  eta: 2:30:08  iter: 1639  total_loss: 0.5239  loss_cls: 0.05625  loss_box_reg: 0.2599  loss_rpn_cls: 0.02617  loss_rpn_loc: 0.09829  loss_plgjcl: 0.08731    time: 0.6808  last_time: 0.7079  data_time: 0.0805  last_data_time: 0.0513   lr: 0.01  max_mem: 17136M
+[12/04 08:17:58 d2.utils.events]:  eta: 2:29:58  iter: 1659  total_loss: 0.5414  loss_cls: 0.05662  loss_box_reg: 0.2754  loss_rpn_cls: 0.02766  loss_rpn_loc: 0.1014  loss_plgjcl: 0.09023    time: 0.6809  last_time: 0.6647  data_time: 0.0884  last_data_time: 0.0454   lr: 0.01  max_mem: 17136M
+[12/04 08:18:11 d2.utils.events]:  eta: 2:29:52  iter: 1679  total_loss: 0.4748  loss_cls: 0.05505  loss_box_reg: 0.2543  loss_rpn_cls: 0.02448  loss_rpn_loc: 0.07584  loss_plgjcl: 0.07914    time: 0.6809  last_time: 0.6751  data_time: 0.0739  last_data_time: 0.0666   lr: 0.01  max_mem: 17136M
+[12/04 08:18:25 d2.utils.events]:  eta: 2:29:29  iter: 1699  total_loss: 0.4827  loss_cls: 0.05194  loss_box_reg: 0.2405  loss_rpn_cls: 0.02862  loss_rpn_loc: 0.08328  loss_plgjcl: 0.08045    time: 0.6809  last_time: 0.6384  data_time: 0.0807  last_data_time: 0.0915   lr: 0.01  max_mem: 17136M
+[12/04 08:18:39 d2.utils.events]:  eta: 2:29:16  iter: 1719  total_loss: 0.558  loss_cls: 0.05921  loss_box_reg: 0.2849  loss_rpn_cls: 0.02703  loss_rpn_loc: 0.09271  loss_plgjcl: 0.093    time: 0.6809  last_time: 0.6860  data_time: 0.0772  last_data_time: 0.0793   lr: 0.01  max_mem: 17136M
+[12/04 08:18:53 d2.utils.events]:  eta: 2:29:09  iter: 1739  total_loss: 0.4899  loss_cls: 0.05045  loss_box_reg: 0.2518  loss_rpn_cls: 0.02657  loss_rpn_loc: 0.07928  loss_plgjcl: 0.08165    time: 0.6813  last_time: 0.6638  data_time: 0.0777  last_data_time: 0.0742   lr: 0.01  max_mem: 17136M
+[12/04 08:19:07 d2.utils.events]:  eta: 2:28:53  iter: 1759  total_loss: 0.4756  loss_cls: 0.05248  loss_box_reg: 0.2377  loss_rpn_cls: 0.02505  loss_rpn_loc: 0.08262  loss_plgjcl: 0.07926    time: 0.6814  last_time: 0.6676  data_time: 0.0719  last_data_time: 0.0546   lr: 0.01  max_mem: 17136M
+[12/04 08:19:21 d2.utils.events]:  eta: 2:28:45  iter: 1779  total_loss: 0.5023  loss_cls: 0.05137  loss_box_reg: 0.2459  loss_rpn_cls: 0.0238  loss_rpn_loc: 0.08098  loss_plgjcl: 0.08371    time: 0.6814  last_time: 0.6868  data_time: 0.0774  last_data_time: 0.0604   lr: 0.01  max_mem: 17136M
+[12/04 08:19:34 d2.utils.events]:  eta: 2:28:37  iter: 1799  total_loss: 0.4874  loss_cls: 0.05579  loss_box_reg: 0.2508  loss_rpn_cls: 0.02414  loss_rpn_loc: 0.07652  loss_plgjcl: 0.08123    time: 0.6815  last_time: 0.6417  data_time: 0.0799  last_data_time: 0.0413   lr: 0.01  max_mem: 17136M
+[12/04 08:19:48 d2.utils.events]:  eta: 2:28:30  iter: 1819  total_loss: 0.4853  loss_cls: 0.05181  loss_box_reg: 0.2467  loss_rpn_cls: 0.0243  loss_rpn_loc: 0.09402  loss_plgjcl: 0.08089    time: 0.6815  last_time: 0.6691  data_time: 0.0754  last_data_time: 0.0488   lr: 0.01  max_mem: 17136M
+[12/04 08:20:02 d2.utils.events]:  eta: 2:28:21  iter: 1839  total_loss: 0.4853  loss_cls: 0.04957  loss_box_reg: 0.2436  loss_rpn_cls: 0.02741  loss_rpn_loc: 0.08454  loss_plgjcl: 0.08089    time: 0.6816  last_time: 0.6494  data_time: 0.0935  last_data_time: 0.0491   lr: 0.01  max_mem: 17136M
+[12/04 08:20:16 d2.utils.events]:  eta: 2:28:09  iter: 1859  total_loss: 0.4864  loss_cls: 0.05128  loss_box_reg: 0.2407  loss_rpn_cls: 0.02895  loss_rpn_loc: 0.08368  loss_plgjcl: 0.08107    time: 0.6816  last_time: 0.7199  data_time: 0.0925  last_data_time: 0.1478   lr: 0.01  max_mem: 17136M
+[12/04 08:20:29 d2.utils.events]:  eta: 2:27:54  iter: 1879  total_loss: 0.4385  loss_cls: 0.04626  loss_box_reg: 0.2331  loss_rpn_cls: 0.02408  loss_rpn_loc: 0.06979  loss_plgjcl: 0.07309    time: 0.6816  last_time: 0.7040  data_time: 0.0735  last_data_time: 0.1128   lr: 0.01  max_mem: 17136M
+[12/04 08:20:43 d2.utils.events]:  eta: 2:27:41  iter: 1899  total_loss: 0.5796  loss_cls: 0.06228  loss_box_reg: 0.2871  loss_rpn_cls: 0.02736  loss_rpn_loc: 0.102  loss_plgjcl: 0.0966    time: 0.6815  last_time: 0.6336  data_time: 0.0657  last_data_time: 0.0630   lr: 0.01  max_mem: 17136M
+[12/04 08:20:56 d2.utils.events]:  eta: 2:27:27  iter: 1919  total_loss: 0.4847  loss_cls: 0.05012  loss_box_reg: 0.2362  loss_rpn_cls: 0.02262  loss_rpn_loc: 0.07276  loss_plgjcl: 0.08079    time: 0.6814  last_time: 0.7086  data_time: 0.0749  last_data_time: 0.0788   lr: 0.01  max_mem: 17136M
+[12/04 08:21:10 d2.utils.events]:  eta: 2:27:15  iter: 1939  total_loss: 0.4824  loss_cls: 0.05137  loss_box_reg: 0.2465  loss_rpn_cls: 0.02528  loss_rpn_loc: 0.07712  loss_plgjcl: 0.0804    time: 0.6813  last_time: 0.6759  data_time: 0.0737  last_data_time: 0.0568   lr: 0.01  max_mem: 17137M
+[12/04 08:21:23 d2.utils.events]:  eta: 2:27:02  iter: 1959  total_loss: 0.5411  loss_cls: 0.05843  loss_box_reg: 0.2603  loss_rpn_cls: 0.02477  loss_rpn_loc: 0.08551  loss_plgjcl: 0.09018    time: 0.6813  last_time: 0.6971  data_time: 0.0827  last_data_time: 0.0981   lr: 0.01  max_mem: 17137M
+[12/04 08:21:37 d2.utils.events]:  eta: 2:26:40  iter: 1979  total_loss: 0.4435  loss_cls: 0.05048  loss_box_reg: 0.2298  loss_rpn_cls: 0.02174  loss_rpn_loc: 0.08366  loss_plgjcl: 0.07392    time: 0.6812  last_time: 0.6716  data_time: 0.0674  last_data_time: 0.0693   lr: 0.01  max_mem: 17137M
+[12/04 08:21:50 d2.utils.events]:  eta: 2:26:28  iter: 1999  total_loss: 0.4895  loss_cls: 0.05147  loss_box_reg: 0.2458  loss_rpn_cls: 0.02208  loss_rpn_loc: 0.08648  loss_plgjcl: 0.08159    time: 0.6812  last_time: 0.6858  data_time: 0.0706  last_data_time: 0.0557   lr: 0.01  max_mem: 17137M
+[12/04 08:22:04 d2.utils.events]:  eta: 2:26:19  iter: 2019  total_loss: 0.508  loss_cls: 0.05371  loss_box_reg: 0.2381  loss_rpn_cls: 0.02331  loss_rpn_loc: 0.09738  loss_plgjcl: 0.08467    time: 0.6812  last_time: 0.7167  data_time: 0.0799  last_data_time: 0.1022   lr: 0.01  max_mem: 17137M
+[12/04 08:22:18 d2.utils.events]:  eta: 2:26:08  iter: 2039  total_loss: 0.5007  loss_cls: 0.056  loss_box_reg: 0.2471  loss_rpn_cls: 0.02732  loss_rpn_loc: 0.08254  loss_plgjcl: 0.08345    time: 0.6813  last_time: 0.6743  data_time: 0.0742  last_data_time: 0.0655   lr: 0.01  max_mem: 17137M
+[12/04 08:22:31 d2.utils.events]:  eta: 2:25:55  iter: 2059  total_loss: 0.4812  loss_cls: 0.05332  loss_box_reg: 0.2373  loss_rpn_cls: 0.02578  loss_rpn_loc: 0.09345  loss_plgjcl: 0.0802    time: 0.6812  last_time: 0.6759  data_time: 0.0775  last_data_time: 0.0761   lr: 0.01  max_mem: 17137M
+[12/04 08:22:45 d2.utils.events]:  eta: 2:25:42  iter: 2079  total_loss: 0.4667  loss_cls: 0.04992  loss_box_reg: 0.2323  loss_rpn_cls: 0.02292  loss_rpn_loc: 0.07689  loss_plgjcl: 0.07778    time: 0.6812  last_time: 0.7385  data_time: 0.0843  last_data_time: 0.1303   lr: 0.01  max_mem: 17137M
+[12/04 08:22:58 d2.utils.events]:  eta: 2:25:28  iter: 2099  total_loss: 0.4607  loss_cls: 0.04793  loss_box_reg: 0.2235  loss_rpn_cls: 0.02097  loss_rpn_loc: 0.06574  loss_plgjcl: 0.07678    time: 0.6811  last_time: 0.6609  data_time: 0.0746  last_data_time: 0.0789   lr: 0.01  max_mem: 17137M
+[12/04 08:23:12 d2.utils.events]:  eta: 2:25:15  iter: 2119  total_loss: 0.4751  loss_cls: 0.04955  loss_box_reg: 0.2386  loss_rpn_cls: 0.02379  loss_rpn_loc: 0.08453  loss_plgjcl: 0.07918    time: 0.6810  last_time: 0.6350  data_time: 0.0732  last_data_time: 0.0641   lr: 0.01  max_mem: 17137M
+[12/04 08:23:25 d2.utils.events]:  eta: 2:25:16  iter: 2139  total_loss: 0.4624  loss_cls: 0.05121  loss_box_reg: 0.2278  loss_rpn_cls: 0.02352  loss_rpn_loc: 0.07344  loss_plgjcl: 0.07707    time: 0.6810  last_time: 0.7033  data_time: 0.0769  last_data_time: 0.0717   lr: 0.01  max_mem: 17137M
+[12/04 08:23:39 d2.utils.events]:  eta: 2:25:13  iter: 2159  total_loss: 0.4667  loss_cls: 0.05269  loss_box_reg: 0.2229  loss_rpn_cls: 0.02226  loss_rpn_loc: 0.07613  loss_plgjcl: 0.07779    time: 0.6810  last_time: 0.6707  data_time: 0.0817  last_data_time: 0.0631   lr: 0.01  max_mem: 17137M
+[12/04 08:23:53 d2.utils.events]:  eta: 2:25:01  iter: 2179  total_loss: 0.4972  loss_cls: 0.05663  loss_box_reg: 0.2412  loss_rpn_cls: 0.02618  loss_rpn_loc: 0.07982  loss_plgjcl: 0.08287    time: 0.6810  last_time: 0.7556  data_time: 0.0786  last_data_time: 0.1352   lr: 0.01  max_mem: 17137M
+[12/04 08:24:06 d2.utils.events]:  eta: 2:24:50  iter: 2199  total_loss: 0.4984  loss_cls: 0.04807  loss_box_reg: 0.2359  loss_rpn_cls: 0.02275  loss_rpn_loc: 0.08167  loss_plgjcl: 0.08307    time: 0.6811  last_time: 0.6438  data_time: 0.0776  last_data_time: 0.0427   lr: 0.01  max_mem: 17137M
+[12/04 08:24:20 d2.utils.events]:  eta: 2:24:29  iter: 2219  total_loss: 0.4613  loss_cls: 0.04995  loss_box_reg: 0.2229  loss_rpn_cls: 0.02634  loss_rpn_loc: 0.08435  loss_plgjcl: 0.07689    time: 0.6809  last_time: 0.6440  data_time: 0.0615  last_data_time: 0.0407   lr: 0.01  max_mem: 17137M
+[12/04 08:24:33 d2.utils.events]:  eta: 2:24:11  iter: 2239  total_loss: 0.4685  loss_cls: 0.05048  loss_box_reg: 0.2281  loss_rpn_cls: 0.02768  loss_rpn_loc: 0.07824  loss_plgjcl: 0.07808    time: 0.6809  last_time: 0.6786  data_time: 0.0674  last_data_time: 0.0622   lr: 0.01  max_mem: 17137M
+[12/04 08:24:47 d2.utils.events]:  eta: 2:23:55  iter: 2259  total_loss: 0.4403  loss_cls: 0.04494  loss_box_reg: 0.2195  loss_rpn_cls: 0.02462  loss_rpn_loc: 0.0674  loss_plgjcl: 0.07339    time: 0.6809  last_time: 0.6671  data_time: 0.0708  last_data_time: 0.0803   lr: 0.01  max_mem: 17137M
+[12/04 08:25:00 d2.utils.events]:  eta: 2:23:41  iter: 2279  total_loss: 0.478  loss_cls: 0.04894  loss_box_reg: 0.2429  loss_rpn_cls: 0.02243  loss_rpn_loc: 0.06828  loss_plgjcl: 0.07966    time: 0.6808  last_time: 0.6963  data_time: 0.0707  last_data_time: 0.0642   lr: 0.01  max_mem: 17137M
+[12/04 08:25:14 d2.utils.events]:  eta: 2:23:30  iter: 2299  total_loss: 0.4614  loss_cls: 0.04664  loss_box_reg: 0.2357  loss_rpn_cls: 0.02206  loss_rpn_loc: 0.07593  loss_plgjcl: 0.0769    time: 0.6807  last_time: 0.6639  data_time: 0.0574  last_data_time: 0.0517   lr: 0.01  max_mem: 17137M
+[12/04 08:25:27 d2.utils.events]:  eta: 2:23:10  iter: 2319  total_loss: 0.4119  loss_cls: 0.04466  loss_box_reg: 0.2193  loss_rpn_cls: 0.02189  loss_rpn_loc: 0.06152  loss_plgjcl: 0.06865    time: 0.6805  last_time: 0.6978  data_time: 0.0661  last_data_time: 0.0706   lr: 0.01  max_mem: 17137M
+[12/04 08:25:40 d2.utils.events]:  eta: 2:23:00  iter: 2339  total_loss: 0.4646  loss_cls: 0.04797  loss_box_reg: 0.2334  loss_rpn_cls: 0.02743  loss_rpn_loc: 0.0836  loss_plgjcl: 0.07743    time: 0.6804  last_time: 0.7105  data_time: 0.0589  last_data_time: 0.1125   lr: 0.01  max_mem: 17137M
+[12/04 08:25:54 d2.utils.events]:  eta: 2:22:37  iter: 2359  total_loss: 0.4392  loss_cls: 0.04706  loss_box_reg: 0.2303  loss_rpn_cls: 0.02335  loss_rpn_loc: 0.06686  loss_plgjcl: 0.0732    time: 0.6804  last_time: 0.6587  data_time: 0.0791  last_data_time: 0.0292   lr: 0.01  max_mem: 17137M
+[12/04 08:26:08 d2.utils.events]:  eta: 2:22:20  iter: 2379  total_loss: 0.4282  loss_cls: 0.04548  loss_box_reg: 0.2022  loss_rpn_cls: 0.0226  loss_rpn_loc: 0.07843  loss_plgjcl: 0.07137    time: 0.6805  last_time: 0.6596  data_time: 0.0876  last_data_time: 0.0554   lr: 0.01  max_mem: 17137M
+[12/04 08:26:21 d2.utils.events]:  eta: 2:22:08  iter: 2399  total_loss: 0.4535  loss_cls: 0.04658  loss_box_reg: 0.2291  loss_rpn_cls: 0.02212  loss_rpn_loc: 0.07746  loss_plgjcl: 0.07558    time: 0.6805  last_time: 0.7267  data_time: 0.0789  last_data_time: 0.1017   lr: 0.01  max_mem: 17137M
+[12/04 08:26:34 d2.utils.events]:  eta: 2:21:49  iter: 2419  total_loss: 0.4624  loss_cls: 0.04979  loss_box_reg: 0.2305  loss_rpn_cls: 0.02495  loss_rpn_loc: 0.07963  loss_plgjcl: 0.07707    time: 0.6803  last_time: 0.6465  data_time: 0.0598  last_data_time: 0.0325   lr: 0.01  max_mem: 17137M
+[12/04 08:26:48 d2.utils.events]:  eta: 2:21:44  iter: 2439  total_loss: 0.4101  loss_cls: 0.04716  loss_box_reg: 0.1935  loss_rpn_cls: 0.02171  loss_rpn_loc: 0.06821  loss_plgjcl: 0.06835    time: 0.6804  last_time: 0.6829  data_time: 0.0958  last_data_time: 0.1084   lr: 0.01  max_mem: 17137M
+[12/04 08:27:02 d2.utils.events]:  eta: 2:21:39  iter: 2459  total_loss: 0.4437  loss_cls: 0.04723  loss_box_reg: 0.2236  loss_rpn_cls: 0.0222  loss_rpn_loc: 0.08178  loss_plgjcl: 0.07396    time: 0.6805  last_time: 0.7080  data_time: 0.0815  last_data_time: 0.1137   lr: 0.01  max_mem: 17137M
+[12/04 08:27:16 d2.utils.events]:  eta: 2:21:18  iter: 2479  total_loss: 0.453  loss_cls: 0.04862  loss_box_reg: 0.2256  loss_rpn_cls: 0.02055  loss_rpn_loc: 0.07733  loss_plgjcl: 0.07551    time: 0.6805  last_time: 0.6479  data_time: 0.0750  last_data_time: 0.0502   lr: 0.01  max_mem: 17137M
+[12/04 08:27:30 fvcore.common.checkpoint]: Saving checkpoint to output/m3fd_plg_p10_s1/model_0002499.pth
+[12/04 08:27:31 d2.data.datasets.coco]: Loaded 390 images in COCO format from $ROOT/M3FD/semi_val/val.json
+[12/04 08:27:31 d2.data.build]: Distribution of instances among all 6 categories:
+|  category  | #instances   |  category  | #instances   |  category  | #instances   |
+|:----------:|:-------------|:----------:|:-------------|:----------:|:-------------|
+|   People   | 1061         |    Car     | 1922         |    Bus     | 88           |
+|    Lamp    | 29           | Motorcycle | 84           |   Truck    | 63           |
+|            |              |            |              |            |              |
+|   total    | 3247         |            |              |            |              |
+[12/04 08:27:31 d2.data.common]: Serializing the dataset using: <class 'detectron2.data.common._TorchSerializedList'>
+[12/04 08:27:31 d2.data.common]: Serializing 390 elements to byte tensors and concatenating them all ...
+[12/04 08:27:31 d2.data.common]: Serialized dataset takes 0.29 MiB
+[12/04 08:27:31 d2.evaluation.coco_evaluation]: Fast COCO eval is not built. Falling back to official COCO eval.
+[12/04 08:27:31 d2.evaluation.evaluator]: Start inference on 390 batches
+[12/04 08:27:33 d2.evaluation.evaluator]: Inference done 11/390. Dataloading: 0.0014 s/iter. Inference: 0.0256 s/iter. Eval: 0.0003 s/iter. Total: 0.0273 s/iter. ETA=0:00:10
+[12/04 08:27:38 d2.evaluation.evaluator]: Inference done 161/390. Dataloading: 0.0076 s/iter. Inference: 0.0252 s/iter. Eval: 0.0003 s/iter. Total: 0.0331 s/iter. ETA=0:00:07
+[12/04 08:27:43 d2.evaluation.evaluator]: Inference done 352/390. Dataloading: 0.0045 s/iter. Inference: 0.0245 s/iter. Eval: 0.0003 s/iter. Total: 0.0293 s/iter. ETA=0:00:01
+[12/04 08:27:44 d2.evaluation.evaluator]: Total inference time: 0:00:11.187355 (0.029058 s / iter per device, on 1 devices)
+[12/04 08:27:44 d2.evaluation.evaluator]: Total inference pure compute time: 0:00:09 (0.024406 s / iter per device, on 1 devices)
+[12/04 08:27:44 d2.evaluation.coco_evaluation]: Preparing results for COCO format ...
+[12/04 08:27:44 d2.evaluation.coco_evaluation]: Saving results to output/m3fd_plg_p10_s1/inference/coco_instances_results.json
+[12/04 08:27:44 d2.evaluation.coco_evaluation]: Evaluating predictions with official COCO API...
+Loading and preparing results...
+DONE (t=0.02s)
+creating index...
+index created!
+Running per image evaluation...
+Evaluate annotation type *bbox*
+DONE (t=2.06s).
+Accumulating evaluation results...
+DONE (t=0.24s).
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.241
+ Average Precision  (AP) @[ IoU=0.50      | area=   all | maxDets=100 ] = 0.448
+ Average Precision  (AP) @[ IoU=0.75      | area=   all | maxDets=100 ] = 0.216
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.087
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.207
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.380
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=  1 ] = 0.216
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets= 10 ] = 0.352
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.362
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.175
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.319
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.520
+[12/04 08:27:47 d2.evaluation.coco_evaluation]: Evaluation results for bbox: 
+|   AP   |  AP50  |  AP75  |  APs  |  APm   |  APl   |
+|:------:|:------:|:------:|:-----:|:------:|:------:|
+| 24.092 | 44.751 | 21.646 | 8.698 | 20.682 | 38.038 |
+[12/04 08:27:47 d2.evaluation.coco_evaluation]: Per-category bbox AP: 
+| category   | AP     | category   | AP     | category   | AP     |
+|:-----------|:-------|:-----------|:-------|:-----------|:-------|
+| People     | 35.819 | Car        | 44.785 | Bus        | 41.718 |
+| Lamp       | 5.633  | Motorcycle | 8.537  | Truck      | 8.061  |
+[12/04 08:27:47 d2.engine.defaults]: Evaluation results for m3fd_val in csv format:
+[12/04 08:27:47 d2.evaluation.testing]: copypaste: Task: bbox
+[12/04 08:27:47 d2.evaluation.testing]: copypaste: AP,AP50,AP75,APs,APm,APl
+[12/04 08:27:47 d2.evaluation.testing]: copypaste: 24.0920,44.7505,21.6457,8.6981,20.6822,38.0377
+[12/04 08:27:47 d2.data.datasets.coco]: Loaded 390 images in COCO format from $ROOT/M3FD/semi_val/val.json
+[12/04 08:27:47 d2.data.common]: Serializing the dataset using: <class 'detectron2.data.common._TorchSerializedList'>
+[12/04 08:27:47 d2.data.common]: Serializing 390 elements to byte tensors and concatenating them all ...
+[12/04 08:27:47 d2.data.common]: Serialized dataset takes 0.29 MiB
+[12/04 08:27:47 d2.evaluation.coco_evaluation]: Fast COCO eval is not built. Falling back to official COCO eval.
+[12/04 08:27:47 d2.evaluation.evaluator]: Start inference on 390 batches
+[12/04 08:27:48 d2.evaluation.evaluator]: Inference done 32/390. Dataloading: 0.0011 s/iter. Inference: 0.0241 s/iter. Eval: 0.0003 s/iter. Total: 0.0255 s/iter. ETA=0:00:09
+[12/04 08:27:53 d2.evaluation.evaluator]: Inference done 229/390. Dataloading: 0.0013 s/iter. Inference: 0.0239 s/iter. Eval: 0.0003 s/iter. Total: 0.0255 s/iter. ETA=0:00:04
+[12/04 08:27:57 d2.evaluation.evaluator]: Total inference time: 0:00:09.864052 (0.025621 s / iter per device, on 1 devices)
+[12/04 08:27:57 d2.evaluation.evaluator]: Total inference pure compute time: 0:00:09 (0.023883 s / iter per device, on 1 devices)
+[12/04 08:27:57 d2.evaluation.coco_evaluation]: Preparing results for COCO format ...
+[12/04 08:27:57 d2.evaluation.coco_evaluation]: Saving results to output/m3fd_plg_p10_s1/inference/coco_instances_results.json
+[12/04 08:27:57 d2.evaluation.coco_evaluation]: Evaluating predictions with official COCO API...
+Loading and preparing results...
+DONE (t=0.17s)
+creating index...
+index created!
+Running per image evaluation...
+Evaluate annotation type *bbox*
+DONE (t=2.65s).
+Accumulating evaluation results...
+DONE (t=0.26s).
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.230
+ Average Precision  (AP) @[ IoU=0.50      | area=   all | maxDets=100 ] = 0.428
+ Average Precision  (AP) @[ IoU=0.75      | area=   all | maxDets=100 ] = 0.224
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.092
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.203
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.362
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=  1 ] = 0.199
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets= 10 ] = 0.349
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.364
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.169
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.338
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.527
+[12/04 08:28:01 d2.evaluation.coco_evaluation]: Evaluation results for bbox: 
+|   AP   |  AP50  |  AP75  |  APs  |  APm   |  APl   |
+|:------:|:------:|:------:|:-----:|:------:|:------:|
+| 22.960 | 42.805 | 22.382 | 9.243 | 20.315 | 36.201 |
+[12/04 08:28:01 d2.evaluation.coco_evaluation]: Per-category bbox AP: 
+| category   | AP     | category   | AP     | category   | AP     |
+|:-----------|:-------|:-----------|:-------|:-----------|:-------|
+| People     | 36.435 | Car        | 42.948 | Bus        | 37.816 |
+| Lamp       | 5.709  | Motorcycle | 7.955  | Truck      | 6.893  |
+[12/04 08:28:01 d2.engine.defaults]: Evaluation results for m3fd_val in csv format:
+[12/04 08:28:01 d2.evaluation.testing]: copypaste: Task: bbox
+[12/04 08:28:01 d2.evaluation.testing]: copypaste: AP,AP50,AP75,APs,APm,APl
+[12/04 08:28:01 d2.evaluation.testing]: copypaste: 22.9595,42.8048,22.3823,9.2431,20.3154,36.2012
+[12/04 08:28:01 d2.utils.events]:  eta: 2:21:04  iter: 2499  total_loss: 0.4637  loss_cls: 0.04969  loss_box_reg: 0.2321  loss_rpn_cls: 0.02605  loss_rpn_loc: 0.07506  loss_plgjcl: 0.07728    time: 0.6806  last_time: 0.6899  data_time: 0.0758  last_data_time: 0.0707   lr: 0.01  max_mem: 17137M
+[12/04 08:28:14 d2.utils.events]:  eta: 2:20:47  iter: 2519  total_loss: 0.4135  loss_cls: 0.04222  loss_box_reg: 0.2186  loss_rpn_cls: 0.01986  loss_rpn_loc: 0.07985  loss_plgjcl: 0.06891    time: 0.6807  last_time: 0.6604  data_time: 0.0852  last_data_time: 0.0557   lr: 0.01  max_mem: 17137M
+[12/04 08:28:28 d2.utils.events]:  eta: 2:20:27  iter: 2539  total_loss: 0.4463  loss_cls: 0.04691  loss_box_reg: 0.2174  loss_rpn_cls: 0.02285  loss_rpn_loc: 0.0821  loss_plgjcl: 0.07439    time: 0.6806  last_time: 0.6431  data_time: 0.0631  last_data_time: 0.0508   lr: 0.01  max_mem: 17137M
+[12/04 08:28:41 d2.utils.events]:  eta: 2:20:12  iter: 2559  total_loss: 0.4233  loss_cls: 0.04816  loss_box_reg: 0.2137  loss_rpn_cls: 0.02215  loss_rpn_loc: 0.08001  loss_plgjcl: 0.07054    time: 0.6805  last_time: 0.6827  data_time: 0.0719  last_data_time: 0.0772   lr: 0.01  max_mem: 17137M
+[12/04 08:28:55 d2.utils.events]:  eta: 2:19:54  iter: 2579  total_loss: 0.4231  loss_cls: 0.04085  loss_box_reg: 0.2143  loss_rpn_cls: 0.01657  loss_rpn_loc: 0.07303  loss_plgjcl: 0.07051    time: 0.6805  last_time: 0.6470  data_time: 0.0638  last_data_time: 0.0655   lr: 0.01  max_mem: 17137M
+[12/04 08:29:08 d2.utils.events]:  eta: 2:19:42  iter: 2599  total_loss: 0.473  loss_cls: 0.04812  loss_box_reg: 0.2266  loss_rpn_cls: 0.02242  loss_rpn_loc: 0.07577  loss_plgjcl: 0.07884    time: 0.6805  last_time: 0.6636  data_time: 0.0713  last_data_time: 0.0716   lr: 0.01  max_mem: 17137M
+[12/04 08:29:22 d2.utils.events]:  eta: 2:19:28  iter: 2619  total_loss: 0.4541  loss_cls: 0.04847  loss_box_reg: 0.2218  loss_rpn_cls: 0.02261  loss_rpn_loc: 0.07325  loss_plgjcl: 0.07568    time: 0.6805  last_time: 0.6571  data_time: 0.0753  last_data_time: 0.0452   lr: 0.01  max_mem: 17137M
+[12/04 08:29:36 d2.utils.events]:  eta: 2:19:16  iter: 2639  total_loss: 0.4342  loss_cls: 0.04233  loss_box_reg: 0.2218  loss_rpn_cls: 0.01998  loss_rpn_loc: 0.07319  loss_plgjcl: 0.07237    time: 0.6805  last_time: 0.6446  data_time: 0.0811  last_data_time: 0.0437   lr: 0.01  max_mem: 17137M
+[12/04 08:29:49 d2.utils.events]:  eta: 2:19:00  iter: 2659  total_loss: 0.4317  loss_cls: 0.04356  loss_box_reg: 0.2173  loss_rpn_cls: 0.01974  loss_rpn_loc: 0.07166  loss_plgjcl: 0.07195    time: 0.6805  last_time: 0.7211  data_time: 0.0793  last_data_time: 0.0925   lr: 0.01  max_mem: 17137M
+[12/04 08:30:03 d2.utils.events]:  eta: 2:18:48  iter: 2679  total_loss: 0.4091  loss_cls: 0.04715  loss_box_reg: 0.2183  loss_rpn_cls: 0.02246  loss_rpn_loc: 0.07486  loss_plgjcl: 0.06819    time: 0.6805  last_time: 0.6713  data_time: 0.0860  last_data_time: 0.0675   lr: 0.01  max_mem: 17137M
+[12/04 08:30:17 d2.utils.events]:  eta: 2:18:39  iter: 2699  total_loss: 0.4401  loss_cls: 0.04396  loss_box_reg: 0.2095  loss_rpn_cls: 0.02007  loss_rpn_loc: 0.07576  loss_plgjcl: 0.07335    time: 0.6806  last_time: 0.7030  data_time: 0.0757  last_data_time: 0.1219   lr: 0.01  max_mem: 17137M
+[12/04 08:30:30 d2.utils.events]:  eta: 2:18:24  iter: 2719  total_loss: 0.4342  loss_cls: 0.04626  loss_box_reg: 0.1919  loss_rpn_cls: 0.02608  loss_rpn_loc: 0.08142  loss_plgjcl: 0.07237    time: 0.6805  last_time: 0.6677  data_time: 0.0772  last_data_time: 0.0587   lr: 0.01  max_mem: 17137M
+[12/04 08:30:44 d2.utils.events]:  eta: 2:18:06  iter: 2739  total_loss: 0.4448  loss_cls: 0.04531  loss_box_reg: 0.2216  loss_rpn_cls: 0.01877  loss_rpn_loc: 0.06857  loss_plgjcl: 0.07414    time: 0.6805  last_time: 0.7137  data_time: 0.0748  last_data_time: 0.1289   lr: 0.01  max_mem: 17137M
+[12/04 08:30:57 d2.utils.events]:  eta: 2:17:53  iter: 2759  total_loss: 0.4471  loss_cls: 0.04597  loss_box_reg: 0.2198  loss_rpn_cls: 0.02419  loss_rpn_loc: 0.0825  loss_plgjcl: 0.07452    time: 0.6805  last_time: 0.6844  data_time: 0.0796  last_data_time: 0.0816   lr: 0.01  max_mem: 17137M
+[12/04 08:31:11 d2.utils.events]:  eta: 2:17:40  iter: 2779  total_loss: 0.4358  loss_cls: 0.04257  loss_box_reg: 0.2098  loss_rpn_cls: 0.01822  loss_rpn_loc: 0.07068  loss_plgjcl: 0.07263    time: 0.6805  last_time: 0.6747  data_time: 0.0771  last_data_time: 0.1012   lr: 0.01  max_mem: 17137M
+[12/04 08:31:25 d2.utils.events]:  eta: 2:17:24  iter: 2799  total_loss: 0.4426  loss_cls: 0.04513  loss_box_reg: 0.2203  loss_rpn_cls: 0.02398  loss_rpn_loc: 0.08695  loss_plgjcl: 0.07377    time: 0.6805  last_time: 0.6683  data_time: 0.0791  last_data_time: 0.0393   lr: 0.01  max_mem: 17137M
+[12/04 08:31:38 d2.utils.events]:  eta: 2:17:09  iter: 2819  total_loss: 0.3917  loss_cls: 0.04082  loss_box_reg: 0.2038  loss_rpn_cls: 0.01835  loss_rpn_loc: 0.0629  loss_plgjcl: 0.06528    time: 0.6805  last_time: 0.6780  data_time: 0.0909  last_data_time: 0.1198   lr: 0.01  max_mem: 17137M
+[12/04 08:31:52 d2.utils.events]:  eta: 2:16:45  iter: 2839  total_loss: 0.4561  loss_cls: 0.04797  loss_box_reg: 0.2294  loss_rpn_cls: 0.01982  loss_rpn_loc: 0.07767  loss_plgjcl: 0.07602    time: 0.6804  last_time: 0.6396  data_time: 0.0620  last_data_time: 0.0499   lr: 0.01  max_mem: 17137M
+[12/04 08:32:05 d2.utils.events]:  eta: 2:16:29  iter: 2859  total_loss: 0.4488  loss_cls: 0.04424  loss_box_reg: 0.2166  loss_rpn_cls: 0.02117  loss_rpn_loc: 0.08671  loss_plgjcl: 0.0748    time: 0.6803  last_time: 0.6839  data_time: 0.0695  last_data_time: 0.0588   lr: 0.01  max_mem: 17137M
+[12/04 08:32:19 d2.utils.events]:  eta: 2:16:16  iter: 2879  total_loss: 0.4118  loss_cls: 0.04487  loss_box_reg: 0.2166  loss_rpn_cls: 0.02082  loss_rpn_loc: 0.06976  loss_plgjcl: 0.06863    time: 0.6803  last_time: 0.6413  data_time: 0.0730  last_data_time: 0.0645   lr: 0.01  max_mem: 17137M
+[12/04 08:32:32 d2.utils.events]:  eta: 2:16:13  iter: 2899  total_loss: 0.4244  loss_cls: 0.04249  loss_box_reg: 0.2104  loss_rpn_cls: 0.02341  loss_rpn_loc: 0.07907  loss_plgjcl: 0.07073    time: 0.6803  last_time: 0.6084  data_time: 0.0814  last_data_time: 0.0513   lr: 0.01  max_mem: 17137M
+[12/04 08:32:46 d2.utils.events]:  eta: 2:16:04  iter: 2919  total_loss: 0.3864  loss_cls: 0.0382  loss_box_reg: 0.1947  loss_rpn_cls: 0.01607  loss_rpn_loc: 0.06452  loss_plgjcl: 0.0644    time: 0.6804  last_time: 0.6721  data_time: 0.0850  last_data_time: 0.0631   lr: 0.01  max_mem: 17137M
+[12/04 08:33:00 d2.utils.events]:  eta: 2:15:51  iter: 2939  total_loss: 0.4042  loss_cls: 0.04235  loss_box_reg: 0.2072  loss_rpn_cls: 0.0196  loss_rpn_loc: 0.06589  loss_plgjcl: 0.06736    time: 0.6804  last_time: 0.6676  data_time: 0.0859  last_data_time: 0.0730   lr: 0.01  max_mem: 17137M
+[12/04 08:33:13 d2.utils.events]:  eta: 2:15:34  iter: 2959  total_loss: 0.4258  loss_cls: 0.044  loss_box_reg: 0.2144  loss_rpn_cls: 0.02021  loss_rpn_loc: 0.078  loss_plgjcl: 0.07097    time: 0.6803  last_time: 0.6607  data_time: 0.0583  last_data_time: 0.0441   lr: 0.01  max_mem: 17137M
+[12/04 08:33:27 d2.utils.events]:  eta: 2:15:22  iter: 2979  total_loss: 0.4039  loss_cls: 0.04167  loss_box_reg: 0.2135  loss_rpn_cls: 0.01687  loss_rpn_loc: 0.06444  loss_plgjcl: 0.06732    time: 0.6804  last_time: 0.6686  data_time: 0.0771  last_data_time: 0.0477   lr: 0.01  max_mem: 17137M
+[12/04 08:33:40 d2.utils.events]:  eta: 2:15:07  iter: 2999  total_loss: 0.4112  loss_cls: 0.04015  loss_box_reg: 0.2102  loss_rpn_cls: 0.01663  loss_rpn_loc: 0.07799  loss_plgjcl: 0.06854    time: 0.6803  last_time: 0.6519  data_time: 0.0660  last_data_time: 0.0400   lr: 0.01  max_mem: 17137M
+[12/04 08:34:08 d2.utils.events]:  eta: 2:14:59  iter: 3019  total_loss: 3.455  loss_cls: 0.05793  loss_box_reg: 0.2232  loss_rpn_cls: 0.04653  loss_rpn_loc: 0.07878  loss_plgjcl: 0.1873  loss_cls_pseudo: 0.05753  loss_box_reg_pseudo: 0.1832  loss_rpn_cls_pseudo: 0.07148  loss_rpn_loc_pseudo: 0.05549  loss_xs: 2.501    time: 0.6848  last_time: 1.0600  data_time: 0.0790  last_data_time: 0.1109   lr: 0.01  max_mem: 22974M
+Exception during training:
+Traceback (most recent call last):
+  File "$ROOT/msdet/det/ubteacher/engine/trainer.py", line 393, in train_loop
+    self.run_step_full_semisup()
+  File "$ROOT/msdet/det/ubteacher/engine/plgjcl_trainer.py", line 280, in run_step_full_semisup
+    loss_dict, record_dict = self._micro_losses(data, burn)
+  File "$ROOT/msdet/det/ubteacher/engine/plgjcl_trainer.py", line 192, in _micro_losses
+    _, proposals_rpn_unsup_k, proposals_roih_unsup_k, _ = self.model_teacher(
+  File "$HOME/anaconda3/envs/ltp/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "$HOME/anaconda3/envs/ltp/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1747, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "$ROOT/msdet/det/ubteacher/modeling/meta_arch/rcnn.py", line 80, in forward
+    proposals_rpn, _ = self.proposal_generator(
+  File "$HOME/anaconda3/envs/ltp/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "$HOME/anaconda3/envs/ltp/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1747, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "$ROOT/msdet/det/ubteacher/modeling/proposal_generator/rpn.py", line 52, in forward
+    proposals = self.predict_proposals(
+  File "$ROOT/msdet/detectron2/modeling/proposal_generator/rpn.py", line 503, in predict_proposals
+    return find_top_rpn_proposals(
+  File "$ROOT/msdet/detectron2/modeling/proposal_generator/proposal_utils.py", line 108, in find_top_rpn_proposals
+    raise FloatingPointError(
+FloatingPointError: Predicted boxes or scores contain Inf/NaN. Training has diverged.
+[12/04 08:34:23 d2.engine.hooks]: Overall training speed: 3032 iterations in 0:34:41 (0.6866 s / it)
+[12/04 08:34:23 d2.engine.hooks]: Total training time: 0:35:21 (0:00:39 on hooks)
+[12/04 08:34:23 d2.utils.events]:  eta: 2:14:57  iter: 3034  total_loss: 4.131  loss_cls: 0.1619  loss_box_reg: 0.2209  loss_rpn_cls: 0.1607  loss_rpn_loc: 0.1675  loss_plgjcl: 0.3444  loss_cls_pseudo: 0.1244  loss_box_reg_pseudo: 0.1757  loss_rpn_cls_pseudo: 0.1604  loss_rpn_loc_pseudo: 0.09112  loss_xs: 2.496    time: 0.6865  last_time: 0.9109  data_time: 0.0882  last_data_time: 0.1161   lr: 0.01  max_mem: 22974M
+Traceback (most recent call last):
+  File "$ROOT/msdet/det/train_net.py", line 80, in <module>
+    launch(
+  File "$ROOT/msdet/detectron2/engine/launch.py", line 84, in launch
+    main_func(*args)
+  File "$ROOT/msdet/det/train_net.py", line 73, in main
+    return trainer.train()
+  File "$ROOT/msdet/det/ubteacher/engine/plgjcl_trainer.py", line 126, in train
+    self.train_loop(self.start_iter, self.max_iter)
+  File "$ROOT/msdet/det/ubteacher/engine/trainer.py", line 393, in train_loop
+    self.run_step_full_semisup()
+  File "$ROOT/msdet/det/ubteacher/engine/plgjcl_trainer.py", line 280, in run_step_full_semisup
+    loss_dict, record_dict = self._micro_losses(data, burn)
+  File "$ROOT/msdet/det/ubteacher/engine/plgjcl_trainer.py", line 192, in _micro_losses
+    _, proposals_rpn_unsup_k, proposals_roih_unsup_k, _ = self.model_teacher(
+  File "$HOME/anaconda3/envs/ltp/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "$HOME/anaconda3/envs/ltp/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1747, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "$ROOT/msdet/det/ubteacher/modeling/meta_arch/rcnn.py", line 80, in forward
+    proposals_rpn, _ = self.proposal_generator(
+  File "$HOME/anaconda3/envs/ltp/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "$HOME/anaconda3/envs/ltp/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1747, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "$ROOT/msdet/det/ubteacher/modeling/proposal_generator/rpn.py", line 52, in forward
+    proposals = self.predict_proposals(
+  File "$ROOT/msdet/detectron2/modeling/proposal_generator/rpn.py", line 503, in predict_proposals
+    return find_top_rpn_proposals(
+  File "$ROOT/msdet/detectron2/modeling/proposal_generator/proposal_utils.py", line 108, in find_top_rpn_proposals
+    raise FloatingPointError(
+FloatingPointError: Predicted boxes or scores contain Inf/NaN. Training has diverged.

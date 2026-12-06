@@ -1,0 +1,17 @@
+  state_dict = torch.load(pretrained_path)
+fmb_blk_D_s0 [EMA teacher]: val full = 54.65 (compare with the log line "Evaluation EMA teacher")
+fmb_blk_Dxs1_s0 [EMA teacher]: val full = 54.07 (compare with the log line "Evaluation EMA teacher")
+fmb_blk_Dxs025_s0 [EMA teacher]: val full = 54.31 (compare with the log line "Evaluation EMA teacher")
+fmb_blk_Dplg02_s0 [EMA teacher]: val full = 54.00 (compare with the log line "Evaluation EMA teacher")
+
+val mIoU | full | dark | no_ir | no_vis | vis_path | ir_path
+fmb_blk_D_s0 [teacher] | 54.65 | 51.52 | 42.56 | 30.98 | 39.84 | 34.68
+fmb_blk_Dxs1_s0 [teacher] | 54.07 | 52.01 | 42.69 | 36.54 | 40.79 | 36.56
+fmb_blk_Dxs025_s0 [teacher] | 54.31 | 51.68 | 43.63 | 36.10 | 36.28 | 33.46
+fmb_blk_Dplg02_s0 [teacher] | 54.00 | 50.75 | 42.41 | 39.78 | 36.65 | 34.69
+
+test mIoU | full | dark | no_ir | no_vis | vis_path | ir_path
+fmb_blk_D_s0 [teacher] | 51.29 | 48.61 | 40.43 | 29.70 | 40.18 | 36.25
+fmb_blk_Dxs1_s0 [teacher] | 50.86 | 48.42 | 41.52 | 33.10 | 39.64 | 34.57
+fmb_blk_Dxs025_s0 [teacher] | 51.10 | 48.77 | 41.96 | 34.12 | 37.24 | 33.45
+fmb_blk_Dplg02_s0 [teacher] | 50.88 | 48.83 | 41.60 | 34.18 | 37.39 | 33.07

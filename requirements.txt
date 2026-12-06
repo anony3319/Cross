@@ -1,0 +1,13 @@
+# Environment 1 (install torch==2.5.1 and torchvision==0.20.1 from the PyTorch CUDA 12.1 index first)
+numpy==1.26.4
+pillow==10.4.0
+opencv-python==4.10.0.84
+fvcore==0.1.5.post20221221
+iopath==0.1.10
+pyyaml
+pycocotools
+matplotlib
+scipy
+tqdm
+# optional: video encoding for the comparison videos
+imageio-ffmpeg
