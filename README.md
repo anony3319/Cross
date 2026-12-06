@@ -3,6 +3,8 @@
 Code, configurations, data splits, training logs and per-run results for the RA-L submission
 *"Your Second Camera Is a Free Teacher: Label-Efficient Cross-Sensor Robot Perception"*.
 
+**Project page with interactive test-set comparisons and the video:** https://anony3319.github.io/cross_demo/
+
 CroSS is a **training-only** objective added to existing semi-supervised frameworks. A robot's visible and infrared
 cameras observe the same scene at the same moment, so each camera supervises the other:
 
